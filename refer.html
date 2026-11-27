@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <style id="auth-guard-style">html { display: none !important; }</style>
+  <script>
+    (function() {
+      try {
+        var token = localStorage.getItem('cheapest-smm_auth_token');
+        var user = localStorage.getItem('cheapest-smm_user');
+        if (!token || !user) {
+          var dest = encodeURIComponent(window.location.pathname + window.location.search);
+          window.location.replace('login.html?redirect=' + dest);
+          return;
+        }
+        var s = document.getElementById('auth-guard-style');
+        if (s) s.remove();
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
+  <title>Refer & Earn ₹50 — CheapestSMM</title>
+  <meta name="description" content="Invite your friends to CheapestSMM and earn ₹50 for every referred user who spends ₹200. Withdraw instantly to any UPI ID." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://cheapest-smm.github.io/refer.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2.2" />
+  <link rel="dns-prefetch" href="https://quicksmm-api.tivitji.workers.dev" />
+  <link rel="preconnect" href="https://quicksmm-api.tivitji.workers.dev" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" href="favicon.ico" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="navigation-bar-color" content="#FFFFFF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="msapplication-navbutton-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+
+  <style>
+    /* Refer & Earn Page Dedicated Bright Styling */
+    .refer-hero-card {
+      background: linear-gradient(135deg, #1E40AF 0%, #059669 50%, #10B981 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px -12px rgba(5, 150, 105, 0.35);
+    }
+    .refer-hero-card::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .refer-hero-card,
+    .refer-hero-card * {
+      color: #FFFFFF;
+    }
+    .refer-hero-title {
+      color: #FFFFFF !important;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .refer-hero-desc {
+      color: #FFFFFF !important;
+      font-size: 0.95rem;
+      opacity: 0.95;
+      max-width: 600px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .refer-hero-card .btn-copy-ref {
+      color: #1E40AF !important;
+    }
+    .refer-hero-card .btn-copy-ref * {
+      color: #1E40AF !important;
+    }
+    .refer-hero-card .btn-share-whatsapp {
+      color: #FFFFFF !important;
+    }
+    .refer-hero-card .btn-share-whatsapp * {
+      color: #FFFFFF !important;
+    }
+    .refer-hero-card .refer-link-input {
+      color: #FFFFFF !important;
+    }
+    .refer-link-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .refer-link-input {
+      flex: 1;
+      min-width: 220px;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .refer-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-copy-ref {
+      background: #FFFFFF;
+      color: #1E40AF;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-copy-ref:hover {
+      background: #F1F5F9;
+      transform: translateY(-1px);
+    }
+    .btn-share-whatsapp {
+      background: #25D366;
+      color: #FFFFFF;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-share-whatsapp:hover {
+      background: #20BA56;
+      transform: translateY(-1px);
+      color: #FFFFFF;
+    }
+
+    /* Steps Bar */
+    .refer-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .refer-step-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .refer-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ECFDF5;
+      color: #059669;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .refer-step-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 3px;
+    }
+    .refer-step-desc {
+      font-size: 0.775rem;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    /* Stats Grid */
+    .refer-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .refer-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .refer-stat-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      position: relative;
+    }
+    .refer-stat-card.highlight {
+      border-color: #86EFAC;
+      background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%);
+    }
+    .refer-stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748B;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .refer-stat-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+    .refer-stat-val.green {
+      color: #10B981;
+    }
+    .refer-stat-val.blue {
+      color: #059669;
+    }
+    .btn-withdraw-upi {
+      background: #10B981;
+      color: #FFFFFF;
+      border: none;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-withdraw-upi:hover:not(:disabled) {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+    .btn-withdraw-upi:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Table & Progress Styling */
+    .refer-section-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .refer-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .refer-section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .refer-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #F1F5F9;
+      border-radius: 12px;
+    }
+    .refer-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    .refer-table th {
+      background: #F8FAFC;
+      color: #475569;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .refer-table td {
+      padding: 14px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+      vertical-align: middle;
+    }
+    .refer-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spend-progress-wrap {
+      width: 100%;
+      max-width: 170px;
+    }
+    .spend-progress-bar {
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .spend-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10B981 0%, #10B981 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .spend-progress-text {
+      font-size: 0.75rem;
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    .badge-qualified {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-pending {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-rejected {
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Modal Styling */
+    .ref-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .ref-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ref-modal-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 28px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 24px 64px -12px rgba(15, 23, 42, 0.25);
+      position: relative;
+      transform: translateY(12px);
+      transition: transform 0.2s ease;
+    }
+    .ref-modal-overlay.active .ref-modal-card {
+      transform: translateY(0);
+    }
+    .ref-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .ref-modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .ref-modal-close {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: #64748B;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+    .empty-state-box {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748B;
+    }
+    .empty-state-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* Refer Main Container */
+    .refer-main {
+      padding: 24px 20px 60px;
+      max-width: 1160px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Mobile Responsive Rules for Phones */
+    @media (max-width: 768px) {
+      .refer-main {
+        padding: 14px 12px calc(88px + env(safe-area-inset-bottom, 0px)) 12px !important;
+      }
+      .refer-hero-card {
+        padding: 20px 16px !important;
+        border-radius: 16px !important;
+        margin-bottom: 16px !important;
+      }
+      .refer-hero-title {
+        font-size: 1.35rem !important;
+        line-height: 1.25 !important;
+        margin-bottom: 8px !important;
+      }
+      .refer-hero-desc {
+        font-size: 0.825rem !important;
+        line-height: 1.45 !important;
+        margin-bottom: 16px !important;
+      }
+      .refer-link-box {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding: 10px 12px !important;
+      }
+      .refer-link-input {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 0.8rem !important;
+        background: rgba(0, 0, 0, 0.15) !important;
+        padding: 8px 10px !important;
+        border-radius: 8px !important;
+        word-break: break-all !important;
+      }
+      .refer-actions-row {
+        width: 100% !important;
+        display: flex !important;
+        gap: 8px !important;
+      }
+      .btn-copy-ref, .btn-share-whatsapp {
+        flex: 1 !important;
+        justify-content: center !important;
+        padding: 9px 10px !important;
+        font-size: 0.8rem !important;
+      }
+      .refer-steps-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+      }
+      .refer-step-card {
+        padding: 12px 14px !important;
+        border-radius: 14px !important;
+      }
+      .refer-step-num {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.85rem !important;
+      }
+      .refer-step-title {
+        font-size: 0.825rem !important;
+      }
+      .refer-step-desc {
+        font-size: 0.75rem !important;
+      }
+      .refer-stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+      }
+      .refer-stat-card {
+        padding: 14px 12px !important;
+        border-radius: 14px !important;
+      }
+      .refer-stat-label {
+        font-size: 0.7rem !important;
+        margin-bottom: 4px !important;
+      }
+      .refer-stat-val {
+        font-size: 1.25rem !important;
+      }
+      .btn-withdraw-upi {
+        padding: 6px 10px !important;
+        font-size: 0.75rem !important;
+        margin-top: 8px !important;
+      }
+      .refer-section-card {
+        padding: 16px 12px !important;
+        border-radius: 14px !important;
+        margin-bottom: 16px !important;
+      }
+      .refer-section-title {
+        font-size: 1rem !important;
+      }
+      .refer-table th, .refer-table td {
+        padding: 10px 8px !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+      }
+      .spend-progress-wrap {
+        max-width: 110px !important;
+      }
+      .spend-progress-bar {
+        height: 5px !important;
+      }
+      .spend-progress-text {
+        font-size: 0.68rem !important;
+      }
+      .ref-modal-card {
+        padding: 20px 16px !important;
+        border-radius: 16px !important;
+        margin: 12px !important;
+      }
+      .ref-modal-title {
+        font-size: 1.1rem !important;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .refer-stats-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .refer-actions-row {
+        flex-direction: column !important;
+      }
+      .btn-copy-ref, .btn-share-whatsapp {
+        width: 100% !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Left Drawer (Sidebar) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="nav-logo" id="sidebar-logo">
+          <span class="logo-icon">&#9889;</span>
+          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+        </a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="sidebar-link" id="sidenav-dashboard"><span class="sidebar-icon">&#128187;</span> New Order</a>
+        <a href="ai-reach.html" class="sidebar-link" id="sidenav-ai-reach"><span class="sidebar-icon">&#128640;</span> AI Drip Feed <span style="background:#059669;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+        <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
+        <a href="refunds.html" class="sidebar-link" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
+        <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
+        <a href="refer.html" class="sidebar-link active" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
+        <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
+        <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
+        <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
+      </nav>
+      <div style="padding:12px 24px;margin-top:24px;">
+        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">Telegram Support</p>
+          <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Need instant assistance or withdrawal query? Message our 24/7 Telegram support.</p>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">@instaji →</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dashboard-body">
+      <header class="nav-header dashboard-nav" id="nav-header">
+        <nav class="nav-container">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="ai-reach.html" class="nav-link">AI Drip Feed</a></li>
+            <li><a href="dashboard-services.html" class="nav-link">Services</a></li>
+            <li><a href="deposit.html" class="nav-link">Add Funds</a></li>
+            <li><a href="orders.html" class="nav-link">My Orders</a></li>
+            <li><a href="refunds.html" class="nav-link">Refunds</a></li>
+            <li><a href="refer.html" class="nav-link active">Refer & Earn</a></li>
+            <li><a href="dashboard-api.html" class="nav-link">API</a></li>
+          </ul>
+          <div class="nav-actions">
+            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
+            <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+          </div>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+          <div class="menu-top-header">
+            <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
+              <span class="logo-icon">&#9889;</span>
+              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+            </a>
+            <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
+          </div>
+          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:0.75rem; color:#64748B; font-weight:600;">Wallet Balance</div>
+              <div id="drawer-balance-val" style="font-size:1.1rem; color:#1E40AF; font-weight:800;">Rs.0.00</div>
+            </div>
+            <a href="deposit.html" class="btn btn-primary btn-sm" style="padding:6px 14px; font-size:0.75rem;">+ Add Funds</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:12px;">
+            <a href="dashboard.html" class="mobile-link"><span>⚡</span> New Order</a>
+            <a href="ai-reach.html" class="mobile-link"><span>🚀</span> AI Drip Feed <span style="background:#059669;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+            <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
+            <a href="refunds.html" class="mobile-link"><span>💸</span> Refunds</a>
+            <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
+            <a href="refer.html" class="mobile-link active"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
+            <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
+            <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
+            <a href="dashboard-api.html" class="mobile-link"><span>🔗</span> Reseller API</a>
+          </div>
+
+          <div class="mobile-actions">
+            <a href="login.html?logged_out=1" class="btn btn-ghost w-full btn-logout" id="btn-logout-mobile" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-main refer-main" id="dashboard-main">
+        <!-- Hero Card -->
+        <div class="refer-hero-card">
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);color:#FFFFFF !important;padding:4px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;margin-bottom:12px;">
+            <span>🎁</span> CheapestSMM Affiliate Program
+          </div>
+          <h1 class="refer-hero-title" style="color:#FFFFFF !important;">Refer Friends & Earn ₹50 Cash</h1>
+          <p class="refer-hero-desc" style="color:#FFFFFF !important;opacity:0.95;">
+            Share your unique referral link. Whenever your invited friend spends ₹200 or more on CheapestSMM, you automatically get ₹50 cash in your referral balance — withdrawable directly to your UPI ID!
+          </p>
+
+          <div class="refer-link-box">
+            <span style="font-size:1.1rem;">🔗</span>
+            <input type="text" id="referral-link-input" class="refer-link-input" readonly value="Loading referral link..." />
+            <div class="refer-actions-row">
+              <button class="btn-copy-ref" id="btn-copy-link" title="Copy Referral Link">
+                <span>📋</span> <span id="copy-btn-text">Copy Link</span>
+              </button>
+              <a href="#" class="btn-share-whatsapp" id="btn-whatsapp-share" target="_blank" rel="noopener">
+                <span>💬</span> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- How it works 4-step card -->
+        <div class="refer-steps-grid">
+          <div class="refer-step-card">
+            <div class="refer-step-num">1</div>
+            <div>
+              <div class="refer-step-title">Share Your Link</div>
+              <div class="refer-step-desc">Invite friends, creators, or reseller clients using your invite link.</div>
+            </div>
+          </div>
+          <div class="refer-step-card">
+            <div class="refer-step-num">2</div>
+            <div>
+              <div class="refer-step-title">Friend Registers</div>
+              <div class="refer-step-desc">Your friend signs up. Their account is permanently linked to you.</div>
+            </div>
+          </div>
+          <div class="refer-step-card">
+            <div class="refer-step-num">3</div>
+            <div>
+              <div class="refer-step-title">Friend Spends ₹200</div>
+              <div class="refer-step-desc">When their completed orders reach ₹200, ₹50 is instantly credited.</div>
+            </div>
+          </div>
+          <div class="refer-step-card">
+            <div class="refer-step-num">4</div>
+            <div>
+              <div class="refer-step-title">Instant UPI Payout</div>
+              <div class="refer-step-desc">Withdraw your earnings directly to GPay, PhonePe, Paytm, or BHIM.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Cards -->
+        <div class="refer-stats-grid">
+          <div class="refer-stat-card">
+            <div class="refer-stat-label">Total Referred</div>
+            <div class="refer-stat-val blue" id="stat-total-referred">0</div>
+          </div>
+          <div class="refer-stat-card">
+            <div class="refer-stat-label">Qualified (₹50 Won)</div>
+            <div class="refer-stat-val" id="stat-qualified-count">0</div>
+          </div>
+          <div class="refer-stat-card highlight">
+            <div class="refer-stat-label">Available to Withdraw</div>
+            <div class="refer-stat-val green" id="stat-available-balance">₹0.00</div>
+            <button class="btn-withdraw-upi" id="btn-open-withdraw">
+              <span>⚡</span> Withdraw to UPI
+            </button>
+          </div>
+          <div class="refer-stat-card">
+            <div class="refer-stat-label">Total Paid Out</div>
+            <div class="refer-stat-val" id="stat-total-paid">₹0.00</div>
+          </div>
+        </div>
+
+        <!-- Referred Users Live Table -->
+        <div class="refer-section-card">
+          <div class="refer-section-header">
+            <div>
+              <h2 class="refer-section-title">Referred Friends Progress</h2>
+              <p style="font-size:0.8rem;color:#64748B;margin-top:2px;">Track your invited friends' order spend and qualification progress towards ₹200</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-stats" style="font-size:0.8rem;padding:6px 12px;">
+              🔄 Refresh
+            </button>
+          </div>
+
+          <div class="refer-table-wrap">
+            <table class="refer-table">
+              <thead>
+                <tr>
+                  <th>Friend</th>
+                  <th>Joined Date</th>
+                  <th>Current Spend</th>
+                  <th>Progress to ₹200</th>
+                  <th>Reward Status</th>
+                </tr>
+              </thead>
+              <tbody id="referred-users-tbody">
+                <tr>
+                  <td colspan="5" class="empty-state-box">
+                    <div class="empty-state-icon">⏳</div>
+                    <div>Loading referral activity...</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Withdrawal History Section -->
+        <div class="refer-section-card">
+          <div class="refer-section-header">
+            <div>
+              <h2 class="refer-section-title">UPI Withdrawal History</h2>
+              <p style="font-size:0.8rem;color:#64748B;margin-top:2px;">Recent withdrawal requests processed to your UPI address</p>
+            </div>
+          </div>
+
+          <div class="refer-table-wrap">
+            <table class="refer-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Amount</th>
+                  <th>UPI ID</th>
+                  <th>Requested Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="payouts-tbody">
+                <tr>
+                  <td colspan="5" class="empty-state-box">
+                    <div class="empty-state-icon">💸</div>
+                    <div>No withdrawals yet. Refer friends to start earning ₹50 per friend!</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- UPI Withdrawal Modal -->
+  <div class="ref-modal-overlay" id="withdraw-modal">
+    <div class="ref-modal-card">
+      <div class="ref-modal-header">
+        <h3 class="ref-modal-title">Withdraw to UPI</h3>
+        <button class="ref-modal-close" id="btn-close-withdraw">&times;</button>
+      </div>
+
+      <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Available Referral Earnings</div>
+          <div id="modal-available-balance" style="font-size:1.15rem;font-weight:800;color:#1E40AF;">₹0.00</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-set-max" style="font-size:0.75rem;padding:4px 10px;background:#FFFFFF;border:1px solid #A7F3D0;">
+          Max
+        </button>
+      </div>
+
+      <form id="withdraw-form">
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:6px;" for="withdraw-amount">
+            Withdrawal Amount (₹)
+          </label>
+          <input type="number" id="withdraw-amount" class="form-control" placeholder="Min ₹50" min="50" step="1" required style="font-size:0.95rem;padding:10px 14px;" />
+          <div style="font-size:0.725rem;color:#64748B;margin-top:4px;">Minimum withdrawal is ₹50 (1 qualified referral)</div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label style="display:block;font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:6px;" for="withdraw-upi-id">
+            Your UPI ID (VPA)
+          </label>
+          <input type="text" id="withdraw-upi-id" class="form-control" placeholder="e.g. yourname@okhdfcbank or 9876543210@paytm" required style="font-size:0.95rem;padding:10px 14px;" />
+          <div style="font-size:0.725rem;color:#64748B;margin-top:4px;">Supports Google Pay, PhonePe, Paytm, BHIM, and all bank UPI handles.</div>
+        </div>
+
+        <div id="withdraw-error" style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;border-radius:10px;padding:10px;font-size:0.825rem;margin-bottom:14px;"></div>
+        <div id="withdraw-success" style="display:none;background:#ECFDF5;border:1px solid #A7F3D0;color:#059669;border-radius:10px;padding:10px;font-size:0.825rem;margin-bottom:14px;"></div>
+
+        <button type="submit" class="btn btn-primary w-full" id="btn-submit-withdraw" style="padding:12px;font-size:0.95rem;font-weight:700;">
+          Submit Withdrawal
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+    <nav class="mobile-bottom-nav" data-active="none" aria-label="Mobile Navigation">
+    <div class="bottom-nav-bar"></div>
+    <div class="bottom-nav-slider">
+      <div class="bottom-nav-indicator-bubble"></div>
+    </div>
+    <div class="bottom-nav-content">
+      <a href="orders.html" class="bottom-nav-item" id="mobnav-orders" aria-label="Orders" title="Orders">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <line x1="10" y1="9" x2="8" y2="9"></line>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Orders</span>
+      </a>
+      <a href="deposit.html" class="bottom-nav-item" id="mobnav-deposit" aria-label="Add Funds" title="Add Funds">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <line x1="6" y1="15" x2="10" y2="15"></line>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Add Funds</span>
+      </a>
+      <a href="dashboard.html" class="bottom-nav-item" id="mobnav-dashboard" aria-label="Home" title="Home">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Home</span>
+      </a>
+      <a href="profile.html" class="bottom-nav-item" id="mobnav-profile" aria-label="Profile" title="Profile">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Profile</span>
+      </a>
+      <a href="ai-reach.html" class="bottom-nav-item" id="mobnav-ai-reach" aria-label="AI Drip Feed" title="AI Drip Feed">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">AI Drip Feed</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/main.js?v=5.4.0"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/refer.js"></script>
+  <script src="js/pwa-install.js"></script>
+  <script src="js/perf-sec.js" defer></script>
+</body>
+</html>
+

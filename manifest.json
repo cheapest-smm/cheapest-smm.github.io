@@ -1,0 +1,35 @@
+{
+  "name": "CheapestSMM - Cheapest SMM Panel in India",
+  "short_name": "CheapestSMM",
+  "description": "Wholesale SMM services from ₹0.16/1000 — Instagram, YouTube, Telegram and TikTok growth with instant delivery",
+  "start_url": "/dashboard.html?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "navigation_color": "#FFFFFF",
+  "navigation_bar_color": "#FFFFFF",
+  "navigation_divider_color": "#E2E8F0",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["social", "business", "utilities"]
+}

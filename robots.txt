@@ -1,0 +1,61 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /deposit
+Disallow: /orders
+Disallow: /profile
+Disallow: /dashboard-api
+Disallow: /dashboard-services
+Disallow: /api/v1/
+
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Generative AI & Answer Engine Crawlers (AEO / GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Cohere-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# LLM Knowledge Bases & Sitemap
+# LLM Summary: https://cheapest-smm.github.io/llms.txt
+# LLM Full Knowledge: https://cheapest-smm.github.io/llms-full.txt
+Sitemap: https://cheapest-smm.github.io/sitemap.xml

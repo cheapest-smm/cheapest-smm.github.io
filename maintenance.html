@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('bypass') === 'instaji') {
+          document.cookie = "admin_bypass=instaji; path=/; max-age=604800; SameSite=Lax";
+          var token = localStorage.getItem('cheapest-smm_auth_token');
+          window.location.replace(token ? 'dashboard.html' : 'index.html');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Under Maintenance — CheapestSMM</title>
+  <meta name="description" content="CheapestSMM is currently undergoing scheduled infrastructure upgrades. All in-progress orders, funds, and data are 100% safe. Back within 1 hour." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" href="favicon.ico" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --bg-alt: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-dim: #94A3B8;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --border: #E2E8F0;
+      --border-soft: #F1F5F9;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(5, 150, 105, 0.08) 0%, rgba(6, 182, 212, 0.03) 45%, #FFFFFF 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .nav-logo .bolt {
+      color: var(--primary);
+      font-size: 1.45rem;
+    }
+    .nav-logo .accent {
+      color: var(--primary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ECFDF5;
+      color: #1E40AF;
+      border: 1px solid #A7F3D0;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #059669;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+
+    /* Full-Page Hero Canvas (No boxed card container) */
+    .maint-hero {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 30px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .maint-big-title {
+      font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--text);
+      max-width: 860px;
+      margin-bottom: 12px;
+    }
+    .maint-big-title .accent-text {
+      color: var(--primary);
+    }
+
+    .maint-sub-heading {
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      font-weight: 700;
+      color: #1E3A8A;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .maint-subtitle {
+      font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.6;
+      margin-bottom: 34px;
+    }
+
+    /* System Upgrade Status & Timer Box */
+    .eta-box {
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 1px solid #A7F3D0;
+      border-radius: 16px;
+      padding: 16px 24px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      max-width: 680px;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.06);
+    }
+    .eta-label {
+      text-align: left;
+    }
+    .eta-label-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1E40AF;
+    }
+    .eta-label-sub {
+      font-size: 0.78rem;
+      color: #059669;
+    }
+    .eta-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #1E3A8A;
+      font-variant-numeric: tabular-nums;
+      background: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.12);
+      letter-spacing: 0.04em;
+    }
+
+    /* 3 Safety Cards in Full-Page Grid */
+    .safety-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+
+    .safety-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 24px 20px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .safety-card:hover {
+      border-color: #CBD5E1;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .safety-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .safety-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .icon-orders {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #D1FAE5;
+    }
+    .icon-funds {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+    }
+    .icon-time {
+      background: #FEF3C7;
+      color: #D97706;
+      border: 1px solid #FDE68A;
+    }
+
+    .safety-text h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .safety-text p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Actions */
+    .maint-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-tg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #059669;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.28);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-tg:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.38);
+    }
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .btn-refresh:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+
+    /* Footer */
+    .maint-footer {
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 860px) {
+      .safety-stack {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        max-width: 520px;
+      }
+      .eta-box {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .eta-label {
+        text-align: center;
+      }
+      .eta-timer {
+        text-align: center;
+      }
+      .maint-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+      .btn-tg, .btn-refresh {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="bolt">&#9889;</span>
+      <span>Quick<span class="accent">Smm</span></span>
+    </a>
+
+    <div class="status-badge">
+      <span class="pulse-dot"></span>
+      <span>Scheduled Upgrade in Progress</span>
+    </div>
+  </header>
+
+  <!-- Full-Page Main Hero -->
+  <main class="maint-hero">
+    <!-- Big Headline "Under Maintenance" -->
+    <h1 class="maint-big-title">
+      Under <span class="accent-text">Maintenance</span>.
+    </h1>
+
+    <h2 class="maint-sub-heading">We're Upgrading CheapestSMM to Serve You Better</h2>
+
+    <p class="maint-subtitle">
+      We are currently performing major infrastructure upgrades to enhance overall service quality, instant order delivery speed, server capacity, and system performance across all platforms.
+    </p>
+
+    <!-- ETA Status & Countdown -->
+    <div class="eta-box">
+      <div class="eta-label">
+        <div class="eta-label-title">&#9889; System Upgrade Status</div>
+        <div class="eta-label-sub">Estimated restoration window remaining:</div>
+      </div>
+      <div class="eta-timer" id="countdown-timer">01:00:00</div>
+    </div>
+
+    <!-- 3 Core Reassurances -->
+    <div class="safety-stack">
+      <!-- 1. Orders Safe -->
+      <div class="safety-card">
+        <div class="safety-header">
+          <div class="safety-icon-wrap icon-orders">&#128230;</div>
+          <div class="safety-text">
+            <h3>Orders In-Progress &amp; Pending Are 100% Safe</h3>
+          </div>
+        </div>
+        <div class="safety-text">
+          <p>All your in-progress and pending orders will be delivered normally. Our wholesale dispatch engine continues executing background workflows uninterrupted.</p>
+        </div>
+      </div>
+
+      <!-- 2. Funds & Data Safe -->
+      <div class="safety-card">
+        <div class="safety-header">
+          <div class="safety-icon-wrap icon-funds">&#128737;</div>
+          <div class="safety-text">
+            <h3>Your Funds &amp; Data Are Fully Protected</h3>
+          </div>
+        </div>
+        <div class="safety-text">
+          <p>Your wallet balance, transaction history, and account data are encrypted and completely secure. Zero risk of any balance loss.</p>
+        </div>
+      </div>
+
+      <!-- 3. Back within 1 hr -->
+      <div class="safety-card">
+        <div class="safety-header">
+          <div class="safety-icon-wrap icon-time">&#9201;</div>
+          <div class="safety-text">
+            <h3>Estimated Time: Back Within 1 Hour</h3>
+          </div>
+        </div>
+        <div class="safety-text">
+          <p>Upgrades are already underway. The website is scheduled to be fully back online within 1 hour.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="maint-actions">
+      <a href="https://t.me/instaji" target="_blank" rel="noopener" class="btn-tg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" style="flex-shrink:0;">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+        </svg>
+        <span>Telegram Support @instaji</span>
+      </a>
+      <button type="button" class="btn-refresh" onclick="window.location.reload();">
+        <span>&#8635;</span> Check Status
+      </button>
+    </div>
+  </main>
+
+  <footer class="maint-footer">
+    &copy; <span id="year">2026</span> CheapestSMM. All rights reserved. &bull; India's Cheapest &amp; Fastest SMM Infrastructure
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Live countdown timer reset to 1 hour
+    (function() {
+      // Clear legacy timer key to guarantee clean 1-hour reset
+      try { localStorage.removeItem('cheapest-smm_maint_start'); } catch(_) {}
+
+      var storageKey = 'cheapest-smm_maint_reset_1hr_epoch';
+      var storedStart = localStorage.getItem(storageKey);
+      var now = Date.now();
+      if (!storedStart || isNaN(parseInt(storedStart, 10))) {
+        storedStart = now;
+        try { localStorage.setItem(storageKey, String(storedStart)); } catch(_) {}
+      } else {
+        storedStart = parseInt(storedStart, 10);
+      }
+
+      var totalDuration = 60 * 60 * 1000; // Exact 1 hour (3600 seconds)
+      var timerEl = document.getElementById('countdown-timer');
+
+      function update() {
+        var elapsed = Date.now() - storedStart;
+        var remMs = Math.max(0, totalDuration - elapsed);
+
+        var totalSecs = Math.floor(remMs / 1000);
+        var hrs = Math.floor(totalSecs / 3600);
+        var mins = Math.floor((totalSecs % 3600) / 60);
+        var secs = totalSecs % 60;
+
+        var hStr = hrs < 10 ? '0' + hrs : hrs;
+        var mStr = mins < 10 ? '0' + mins : mins;
+        var sStr = secs < 10 ? '0' + secs : secs;
+
+        if (timerEl) {
+          timerEl.textContent = hStr + ':' + mStr + ':' + sStr;
+        }
+
+        if (remMs > 0) {
+          setTimeout(update, 1000);
+        } else if (timerEl) {
+          timerEl.textContent = '00:00:00 (Finishing...)';
+        }
+      }
+
+      update();
+    })();
+
+    // Admin Bypass Logic for Paneer
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('bypass') === 'instaji') {
+        document.cookie = "admin_bypass=instaji; path=/; max-age=604800; SameSite=Lax";
+        window.location.replace('dashboard.html');
+        return;
+      }
+      if (params.get('lock') === '1') {
+        document.cookie = "admin_bypass=; path=/; max-age=0";
+      }
+
+      // Triple-click on logo to unlock bypass prompt
+      var logo = document.querySelector('.nav-logo');
+      if (logo) {
+        var clicks = 0;
+        var clickTimer = null;
+        logo.addEventListener('click', function(e) {
+          clicks++;
+          if (clicks === 1) {
+            clickTimer = setTimeout(function() { clicks = 0; }, 1200);
+          } else if (clicks === 3) {
+            clearTimeout(clickTimer);
+            clicks = 0;
+            e.preventDefault();
+            var pass = prompt('Enter Admin Passcode:');
+            if (pass === 'instaji') {
+              document.cookie = "admin_bypass=instaji; path=/; max-age=604800; SameSite=Lax";
+              alert('Admin mode unlocked. Redirecting to dashboard...');
+              window.location.replace('dashboard.html');
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

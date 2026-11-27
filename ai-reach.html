@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <style id="auth-guard-style">html { display: none !important; }</style>
+  <script>
+    (function() {
+      try {
+        var token = localStorage.getItem('cheapest-smm_auth_token');
+        var user = localStorage.getItem('cheapest-smm_user');
+        if (!token || !user) {
+          var dest = encodeURIComponent(window.location.pathname + window.location.search);
+          window.location.replace('login.html?redirect=' + dest);
+          return;
+        }
+        var s = document.getElementById('auth-guard-style');
+        if (s) s.remove();
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
+  <title>AI Drip Feed — Viral Clips, Shorts & Reels Growth Engine | CheapestSMM</title>
+  <meta name="description" content="CheapestSMM AI Drip Feed Engine: Staggered organic engagement optimizer for TikTok clips, Instagram Reels, and YouTube Shorts. Maximize content approval rates and maintain ultra-low bot scores with natural algorithmic curves." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://cheapest-smm.github.io/ai-reach.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2.2" />
+  <link rel="dns-prefetch" href="https://quicksmm-api.tivitji.workers.dev" />
+  <link rel="preconnect" href="https://quicksmm-api.tivitji.workers.dev" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" href="favicon.ico" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="navigation-bar-color" content="#FFFFFF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="msapplication-navbutton-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+  
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box !important;
+    }
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+      width: 100% !important;
+      margin: 0;
+      padding: 0;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .dashboard-layout, .dashboard-body {
+      max-width: 100vw !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
+    }
+    .ai-dashboard-main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+      width: 100%;
+      box-sizing: border-box !important;
+    }
+
+    /* Top Subtitle Text */
+    .wizard-top-subtext {
+      color: #475569;
+      font-size: 0.95rem;
+      margin: 0 0 20px 2px;
+      font-weight: 500;
+    }
+
+    /* Stepper Bar Component */
+    .stepper-header-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .stepper-header-card::-webkit-scrollbar {
+      display: none !important;
+    }
+    .stepper-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      position: relative;
+    }
+    .step-node {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid #CBD5E1;
+      color: #64748B;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #64748B;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .step-node.active .step-circle {
+      border-color: #059669;
+      color: #059669;
+      background: #ECFDF5;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+    .step-node.active .step-title {
+      color: #0F172A;
+      font-weight: 800;
+    }
+    .step-node.completed .step-circle {
+      border-color: #059669;
+      background: #059669;
+      color: #FFFFFF;
+    }
+    .step-node.completed .step-title {
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .step-connector-line {
+      flex: 1;
+      height: 2px;
+      background: #E2E8F0;
+      margin: 0 14px;
+      min-width: 24px;
+      transition: all 0.3s ease;
+    }
+    .step-connector-line.active {
+      background: #059669;
+    }
+
+    /* Main Wizard Card Container */
+    .wizard-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 36px 36px 32px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      margin-bottom: 32px;
+      width: 100%;
+      box-sizing: border-box !important;
+      position: relative;
+    }
+
+    /* Step Header */
+    .step-header-wrap {
+      margin-bottom: 28px;
+    }
+    .step-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #059669;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .step-header-wrap h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 6px 0;
+      line-height: 1.25;
+    }
+    .step-header-wrap p {
+      color: #64748B;
+      font-size: 0.925rem;
+      margin: 0;
+    }
+
+    /* Platform Grid (Step 1) */
+    .section-label-bar {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #64748B;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .platform-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .platform-card {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+    }
+    .platform-card:hover {
+      border-color: #CBD5E1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .platform-card.active {
+      border-color: #059669 !important;
+      background: #F0FDF4 !important;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15) !important;
+    }
+    .platform-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      background: #F8FAFC;
+    }
+    .platform-card.active .platform-icon-wrap {
+      background: #ECFDF5;
+    }
+    .platform-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    /* Services Radio List (Step 2) */
+    .service-radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 24px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .service-radio-card {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      gap: 14px;
+    }
+    .service-radio-card:hover {
+      border-color: #CBD5E1;
+      background: #FAFAFA;
+    }
+    .service-radio-card.active {
+      border-color: #059669 !important;
+      background: #F0FDF4 !important;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.12);
+    }
+    .service-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .service-radio-card.active .radio-circle {
+      border-color: #059669;
+    }
+    .service-radio-card.active .radio-circle::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #059669;
+      border-radius: 50%;
+    }
+    .service-info {
+      min-width: 0;
+    }
+    .service-title-text {
+      font-size: 0.925rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 2px;
+      word-break: break-word;
+    }
+    .service-min-meta {
+      font-size: 0.75rem;
+      color: #64748B;
+    }
+    .service-rate-badge {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0F172A;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Input Styles */
+    .wizard-input-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .wizard-input {
+      width: 100%;
+      height: 48px;
+      padding: 10px 16px;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: #0F172A;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .wizard-input:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+    .wizard-input-lg {
+      height: 54px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .btn-paste-pill {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-paste-pill:hover {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+    }
+
+    /* Order Mode Selector (Step 3) */
+    .order-mode-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .order-mode-card {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .order-mode-card.active {
+      border-color: #059669 !important;
+      background: #F0FDF4 !important;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.12);
+    }
+    .mode-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+    .mode-desc {
+      font-size: 0.775rem;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    /* Quick Chips */
+    .quick-chips-wrap {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .quick-qty-chip {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quick-qty-chip:hover {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+
+    /* Engagement Section Styles */
+    .engagement-section-wrap {
+      background: #FFFFFF;
+      border-top: 1px solid #F1F5F9;
+      padding-top: 24px;
+      margin-top: 24px;
+    }
+    .engagement-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .calc-mode-switch {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+    }
+    .btn-calc-mode {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748B;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-calc-mode.active {
+      background: #FFFFFF;
+      color: #059669;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .organic-ratio-callout {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.825rem;
+      color: #065F46;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+    .preset-ratios-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ratio-preset-pill {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ratio-preset-pill:hover {
+      border-color: #94A3B8;
+      background: #F8FAFC;
+    }
+    .ratio-preset-pill.active {
+      border-color: #059669 !important;
+      background: #ECFDF5 !important;
+      color: #047857 !important;
+    }
+    .pill-badge-green {
+      background: #10B981;
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Interaction Cards List */
+    .interaction-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .interaction-card {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .interaction-card.enabled {
+      border-color: #CBD5E1;
+      background: #FFFFFF;
+    }
+    .interaction-row-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .interaction-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0F172A;
+      cursor: pointer;
+      user-select: none;
+    }
+    .interaction-checkbox {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      accent-color: #059669;
+      cursor: pointer;
+    }
+    .interaction-benchmark-text {
+      font-size: 0.75rem;
+      color: #64748B;
+      margin-top: 2px;
+      padding-left: 28px;
+    }
+    .interaction-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+    .interaction-val-input {
+      width: 80px;
+      height: 38px;
+      text-align: center;
+      font-weight: 700;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .interaction-val-input:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+    }
+    .interaction-unit-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #64748B;
+      min-width: 18px;
+    }
+    .interaction-count-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0F172A;
+      min-width: 90px;
+      text-align: right;
+    }
+    .interaction-price-badge {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #059669;
+      min-width: 75px;
+      text-align: right;
+    }
+    .custom-comments-box {
+      margin-top: 8px;
+      border-top: 1px dashed #E2E8F0;
+      padding-top: 10px;
+    }
+    .custom-comments-textarea {
+      width: 100%;
+      height: 90px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      outline: none;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    /* Step 4: Durations & Organic Graphs Grid */
+    .duration-pills-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .duration-pill-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .duration-pill-btn:hover {
+      border-color: #94A3B8;
+      background: #F8FAFC;
+    }
+    .duration-pill-btn.active {
+      border-color: #059669 !important;
+      background: #ECFDF5 !important;
+      color: #047857 !important;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+    }
+    /* 20 Organic Graphs Grid - 4 Columns on Desktop, 2 on Mobile */
+    .organic-graphs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .organic-graph-card {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+      position: relative;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .organic-graph-card:hover {
+      border-color: #93C5FD;
+      background: #F8FAFC;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08);
+    }
+    .organic-graph-card.active {
+      border-color: #059669 !important;
+      background: #ECFDF5 !important;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2), 0 4px 14px rgba(5, 150, 105, 0.12) !important;
+    }
+    .active-check-icon {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #059669;
+      color: #FFFFFF;
+      font-size: 0.6rem;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 2px 4px rgba(5, 150, 105, 0.3);
+      z-index: 2;
+    }
+    .organic-graph-card.active .active-check-icon {
+      display: flex;
+    }
+    .card-sparkline-wrap {
+      width: 100%;
+      max-width: 100%;
+      height: 36px;
+      background: #F8FAFC;
+      border: 1px solid #F1F5F9;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2px 4px;
+      box-sizing: border-box;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .organic-graph-card.active .card-sparkline-wrap {
+      background: #D1FAE5;
+      border-color: #A7F3D0;
+    }
+    .card-sparkline-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .graph-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      min-width: 0;
+    }
+    .graph-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+    .organic-graph-card.active .graph-card-title {
+      color: #047857;
+    }
+    .curve-tag-badge {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+      padding: 1px 5px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .organic-graph-card.active .curve-tag-badge {
+      background: #D1FAE5;
+      color: #047857;
+      border-color: #A7F3D0;
+    }
+    .graph-card-desc {
+      font-size: 0.7rem;
+      color: #64748B;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      min-height: 2.6em;
+    }
+
+    @media (max-width: 900px) {
+      .organic-graphs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .organic-graph-card {
+        padding: 8px 10px;
+      }
+      .graph-card-title {
+        font-size: 0.75rem;
+      }
+      .graph-card-desc {
+        font-size: 0.65rem;
+        line-height: 1.25;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .organic-graphs-grid {
+        gap: 6px !important;
+      }
+      .organic-graph-card {
+        padding: 7px 6px;
+      }
+      .graph-card-title {
+        font-size: 0.7rem;
+      }
+      .curve-tag-badge {
+        font-size: 0.52rem;
+        padding: 0 4px;
+      }
+    }
+
+    /* Step 5: Review Summary & Table */
+    .review-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .review-metric-card {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metric-label {
+      font-size: 0.725rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .text-truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wave-schedule-scroll-wrap {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      overflow-x: auto;
+      max-height: 380px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .wave-schedule-scroll-wrap::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    .wave-schedule-table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.825rem;
+    }
+    .wave-schedule-table th {
+      background: #F8FAFC;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1.5px solid #E2E8F0;
+      white-space: nowrap;
+    }
+    .wave-schedule-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+    }
+
+    /* Past Campaigns Responsive Table */
+    .campaigns-card-wrap {
+      padding: 24px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      margin-top: 28px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .campaigns-table-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .campaigns-table-container::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    .campaigns-table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    .campaigns-table th {
+      background: #F8FAFC;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1.5px solid #E2E8F0;
+      white-space: nowrap;
+    }
+    /* Campaigns History - Responsive No-Scroll Table / Card System */
+    .campaigns-card-wrap {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      margin-top: 28px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      padding: 24px;
+    }
+    .campaigns-table-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .campaigns-table-container::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    .campaigns-table {
+      width: 100%;
+      min-width: 0;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    .campaigns-table th {
+      background: #F8FAFC;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1.5px solid #E2E8F0;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+    .campaigns-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+      vertical-align: middle;
+      font-size: 0.825rem;
+    }
+    .campaign-target-cell {
+      max-width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .campaign-breakdown-cell {
+      font-size: 0.78rem;
+      color: #334155;
+      line-height: 1.4;
+      white-space: normal;
+      word-break: break-word;
+      min-width: 160px;
+    }
+    @media (max-width: 860px) {
+      .campaigns-card-wrap {
+        padding: 16px 12px;
+        border-radius: 14px;
+      }
+      .campaigns-table-container {
+        border: none;
+        overflow: visible;
+        background: transparent;
+      }
+      .campaigns-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+      .campaigns-table thead {
+        display: none;
+      }
+      .campaigns-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+      .campaigns-table tr {
+        display: flex;
+        flex-direction: column;
+        background: #FFFFFF;
+        border: 1.5px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        gap: 8px;
+        box-sizing: border-box;
+        width: 100%;
+      }
+      .campaigns-table tr.campaign-empty-row {
+        text-align: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .campaigns-table tr.campaign-empty-row td {
+        justify-content: center;
+        text-align: center;
+      }
+      .campaigns-table tr.campaign-empty-row td::before {
+        display: none !important;
+      }
+      .campaigns-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0;
+        border: none;
+        font-size: 0.825rem;
+        white-space: normal;
+        gap: 12px;
+      }
+      .campaigns-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: #64748B;
+        font-size: 0.75rem;
+        flex-shrink: 0;
+      }
+      .campaigns-table td.campaign-target-cell {
+        max-width: none;
+        word-break: break-all;
+        text-align: right;
+      }
+      .campaigns-table td.campaign-breakdown-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 4px;
+        gap: 5px;
+        max-width: none;
+        width: 100%;
+        box-sizing: border-box;
+        order: 7;
+      }
+      .campaigns-table td.campaign-breakdown-cell::before {
+        content: "Full Campaign Breakdown";
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #1E293B;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .campaigns-table td.campaign-breakdown-cell .breakdown-content {
+        font-size: 0.8rem;
+        color: #334155;
+        line-height: 1.45;
+        font-weight: 500;
+      }
+    }
+
+    /* Badges */
+    .badge-wave-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-views { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+    .badge-likes { background: #FDF2F8; color: #BE185D; border: 1px solid #FBCFE8; }
+    .badge-comments { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .badge-shares { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .badge-saves { background: #ECFEFF; color: #0E7490; border: 1px solid #A5F3FC; }
+    .badge-reposts { background: #F3E8FF; color: #6B21A8; border: 1px solid #E9D5FF; }
+
+    /* Wizard Navigation Footer */
+    .wizard-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      border-top: 1px solid #F1F5F9;
+      padding-top: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-wizard-prev {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: #334155;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-wizard-prev:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+    .btn-wizard-next {
+      background: #059669;
+      border: 1px solid #047857;
+      color: #FFFFFF;
+      padding: 12px 32px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .btn-wizard-next:hover {
+      background: #047857;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+    }
+    .btn-wizard-launch {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border: none;
+      color: #FFFFFF;
+      padding: 14px 36px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+    }
+    .btn-wizard-launch:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(5, 150, 105, 0.45);
+    }
+
+    /* Wizard Panes */
+    .wizard-pane {
+      display: none !important;
+    }
+    .wizard-pane.active {
+      display: block !important;
+      animation: fadeInPane 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInPane {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Error alert banner */
+    .wizard-alert {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .wizard-alert.danger {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #B91C1C;
+    }
+    .wizard-alert.success {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+
+    @media (max-width: 768px) {
+      .ai-dashboard-main { padding: 16px 12px 60px; }
+      .stepper-header-card {
+        padding: 12px 10px;
+        margin-bottom: 18px;
+        overflow-x: hidden;
+      }
+      .stepper-track {
+        min-width: 0 !important;
+        width: 100% !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+      }
+      .step-node {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 4px !important;
+        flex: 0 0 auto !important;
+      }
+      .step-circle {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 0.75rem !important;
+      }
+      .step-title {
+        font-size: 0.65rem !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+      }
+      .step-connector-line {
+        margin: 13px 2px 0 !important;
+        min-width: 6px !important;
+        flex: 1 1 0% !important;
+      }
+      .wizard-card { padding: 22px 18px; }
+      .platform-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .order-mode-selector-grid { grid-template-columns: 1fr; }
+      .interaction-row-main { flex-direction: column; align-items: flex-start; }
+      .interaction-controls-right { width: 100%; justify-content: space-between; margin-left: 0; }
+      .organic-graphs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .wizard-footer { flex-direction: column; }
+      .wizard-footer button, .wizard-footer a { width: 100%; text-align: center; justify-content: center; }
+    }
+
+    @media (max-width: 400px) {
+      .stepper-header-card {
+        padding: 10px 6px;
+      }
+      .step-circle {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 0.7rem !important;
+      }
+      .step-title {
+        font-size: 0.58rem !important;
+      }
+      .step-connector-line {
+        margin: 11px 1px 0 !important;
+        min-width: 4px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="nav-logo" id="sidebar-logo">
+          <span class="logo-icon">&#9889;</span>
+          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+        </a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="sidebar-link" id="sidenav-dashboard"><span class="sidebar-icon">&#128187;</span> New Order</a>
+        <a href="ai-reach.html" class="sidebar-link active" id="sidenav-ai-reach"><span class="sidebar-icon">&#128640;</span> AI Drip Feed <span style="background:#9333EA;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+        <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
+        <a href="refunds.html" class="sidebar-link" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
+        <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
+        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
+        <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
+        <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
+        <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
+      </nav>
+      <div style="padding:12px 24px;margin-top:24px;">
+        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">AI Drip Feed Pacing Engine</p>
+          <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">20 Organic algorithmic curves engineered for &lt;5% bot detection score and 98%+ content approval rates across Reels, Shorts &amp; TikTok clips.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dashboard-body">
+      <!-- Top Navigation -->
+      <header class="nav-header dashboard-nav" id="nav-header">
+        <nav class="nav-container">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="ai-reach.html" class="nav-link active">AI Drip Feed <span style="background:#9333EA;color:#fff;font-size:0.6rem;padding:1px 5px;border-radius:999px;font-weight:700;vertical-align:middle;margin-left:2px;">BETA</span></a></li>
+            <li><a href="dashboard-services.html" class="nav-link">Services</a></li>
+            <li><a href="deposit.html" class="nav-link">Add Funds</a></li>
+            <li><a href="refer.html" class="nav-link">Refer & Earn</a></li>
+            <li><a href="orders.html" class="nav-link">My Orders</a></li>
+            <li><a href="refunds.html" class="nav-link">Refunds</a></li>
+            <li><a href="dashboard-api.html" class="nav-link">API</a></li>
+          </ul>
+          <div class="nav-actions">
+            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#047857;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;border:1px solid #A7F3D0;">Balance: Rs.0.00</div>
+            <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;background:#059669;border-color:#047857;">Add Funds</a>
+            <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+          </div>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+          <div class="menu-top-header">
+            <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
+              <span class="logo-icon">&#9889;</span>
+              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+            </a>
+            <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
+          </div>
+          <div style="padding:12px 14px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Wallet Balance</div>
+              <div style="font-size:1.1rem;font-weight:800;color:#047857;" id="mobile-menu-balance">Rs.0.00</div>
+            </div>
+            <a href="deposit.html" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;background:#059669;">+ Add Funds</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:12px;">
+            <a href="dashboard.html" class="mobile-link"><span>⚡</span> New Order</a>
+            <a href="ai-reach.html" class="mobile-link active"><span>🚀</span> AI Drip Feed</a>
+            <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
+            <a href="refunds.html" class="mobile-link"><span>💸</span> Refunds</a>
+            <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds</a>
+            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
+            <a href="profile.html" class="mobile-link"><span>👤</span> Profile</a>
+            <a href="support.html" class="mobile-link"><span>💬</span> Support</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="dashboard-main ai-dashboard-main">
+        <!-- Top Header & Subtitle -->
+        <div style="margin-bottom: 22px;">
+          <h1 style="font-size:1.75rem;font-weight:800;color:#0F172A;margin:0 0 4px 0;display:flex;align-items:center;gap:10px;">
+            New order <span style="background:#9333EA;color:#fff;font-size:0.65rem;padding:3px 8px;border-radius:999px;font-weight:800;letter-spacing:0.04em;">BETA</span>
+          </h1>
+          <p class="wizard-top-subtext" style="color:#64748B;font-size:0.925rem;margin:0;">Choose a service, set your amounts and how they arrive, then pay from your wallet.</p>
+        </div>
+
+        <!-- High-Traffic Delay Notice Banner -->
+        <div class="traffic-notice-banner" style="background:#ECFDF5;border:1.5px solid #A7F3D0;border-radius:12px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+          <span style="font-size:1.25rem;">ℹ️</span>
+          <div style="font-size:0.85rem;color:#1E40AF;line-height:1.45;">
+            <strong>Notice:</strong> Delivery timings may sometimes experience slight delays due to high traffic. All campaigns are processed safely and delivered in natural organic waves.
+          </div>
+        </div>
+
+        <!-- Stepper Bar Component -->
+        <div class="stepper-header-card">
+          <div class="stepper-track">
+            <div class="step-node active" id="step-node-1" data-step="1">
+              <div class="step-circle">1</div>
+              <div class="step-title">Platform</div>
+            </div>
+            <div class="step-connector-line" id="step-line-1"></div>
+            <div class="step-node" id="step-node-2" data-step="2">
+              <div class="step-circle">2</div>
+              <div class="step-title">Service</div>
+            </div>
+            <div class="step-connector-line" id="step-line-2"></div>
+            <div class="step-node" id="step-node-3" data-step="3">
+              <div class="step-circle">3</div>
+              <div class="step-title">Amount</div>
+            </div>
+            <div class="step-connector-line" id="step-line-3"></div>
+            <div class="step-node" id="step-node-4" data-step="4">
+              <div class="step-circle">4</div>
+              <div class="step-title">Review</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Banner -->
+        <div id="wizard-alert-banner" class="wizard-alert"></div>
+
+        <!-- Wizard Container Card -->
+        <div class="wizard-card">
+
+          <!-- Hidden Form Compatibility Hooks -->
+          <form id="ai-reach-builder-form" onsubmit="return false;">
+            <select id="campaign-platform" style="display:none;"><option value="Instagram">Instagram</option></select>
+            <select id="campaign-views-service" style="display:none;"></select>
+            <input type="range" id="interaction-rate-slider" min="0.5" max="15.0" step="0.5" value="2.0" style="display:none;" />
+            <span id="rate-percent-display" style="display:none;">2.0%</span>
+            <span id="total-interactions-badge" style="display:none;">0</span>
+            <div id="templates-list-container" style="display:none;"></div>
+            <span id="active-template-name-display" style="display:none;"></span>
+            <span id="active-template-ratios-summary" style="display:none;"></span>
+            <div id="builder-error-alert" style="display:none;"></div>
+            <button type="button" id="btn-proceed-preview" style="display:none;"></button>
+
+            <!-- STEP 1: CHOOSE PLATFORM -->
+            <div class="wizard-pane active" id="wizard-pane-1">
+              <div class="step-header-wrap">
+                <span class="step-eyebrow">STEP 1 OF 4</span>
+                <h2>Choose a platform</h2>
+                <p>Where is the post, clip or profile you want to grow?</p>
+              </div>
+
+              <div class="section-label-bar">CLIPPING CAMPAIGNS</div>
+              <div class="platform-cards-grid" id="clipping-platforms-grid">
+                <div class="platform-card active" data-platform="Whop" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#047857;font-weight:900;">W</div>
+                  <div class="platform-name">Whop</div>
+                </div>
+                <div class="platform-card" data-platform="Content Rewards" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#10B981;">★</div>
+                  <div class="platform-name">Content Rewards</div>
+                </div>
+                <div class="platform-card" data-platform="Clipster" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#EA580C;">⚡</div>
+                  <div class="platform-name">Clipster</div>
+                </div>
+                <div class="platform-card" data-platform="Crosswave" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#8B5CF6;">〰</div>
+                  <div class="platform-name">Crosswave</div>
+                </div>
+                <div class="platform-card" data-platform="Overlap AI" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#0284C7;">⧉</div>
+                  <div class="platform-name">Overlap AI</div>
+                </div>
+                <div class="platform-card" data-platform="ClipAffiliates" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#059669;">◎</div>
+                  <div class="platform-name">ClipAffiliates</div>
+                </div>
+                <div class="platform-card" data-platform="Genni" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#10B981;">▣</div>
+                  <div class="platform-name">Genni</div>
+                </div>
+                <div class="platform-card" data-platform="Clipstake" data-network="Instagram">
+                  <div class="platform-icon-wrap" style="color:#D97706;">❖</div>
+                  <div class="platform-name">Clipstake</div>
+                </div>
+                <div class="platform-card" data-platform="Other" data-network="Instagram" id="platform-card-other">
+                  <div class="platform-icon-wrap" style="color:#475569;font-weight:900;font-size:1.15rem;">＋</div>
+                  <div class="platform-name">Other</div>
+                </div>
+              </div>
+
+              <!-- Other Platform Name Input Block -->
+              <div id="other-platform-container" style="display:none;margin-top:16px;background:#F8FAFC;border:1.5px solid #A7F3D0;border-radius:12px;padding:14px 16px;">
+                <label for="other-platform-input" class="wizard-input-label" style="margin-bottom:6px;color:#1E293B;">Platform Name <span style="color:#EF4444;">*</span></label>
+                <input type="text" id="other-platform-input" class="wizard-input" placeholder="e.g. YouTube, TikTok, Threads, Kick, Discord..." style="background:#FFFFFF;" />
+                <div id="other-platform-error" style="display:none;color:#EF4444;font-size:0.8rem;font-weight:700;margin-top:6px;">Please enter your platform name to continue.</div>
+              </div>
+
+              <div class="wizard-footer" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-wizard-next" id="btn-step1-continue">Continue &rarr;</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: SERVICE & LINK -->
+            <div class="wizard-pane" id="wizard-pane-2">
+              <div class="step-header-wrap">
+                <span class="step-eyebrow">STEP 2 OF 4</span>
+                <h2>Service and link</h2>
+                <p id="step2-subtitle">Choose a service, then paste your link.</p>
+              </div>
+
+              <div style="margin-bottom:20px;">
+                <label class="wizard-input-label">Service</label>
+                <div class="service-radio-list" id="services-radio-container">
+                  <!-- Dynamically injected radio cards -->
+                </div>
+                <div id="ai-reach-service-details-box" style="display:none;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin-top:12px;">
+                  <div id="ai-service-avg-time-wrap" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:0.85rem;color:#0F172A;font-weight:600;">
+                    <span>⚡ Average Delivery Time:</span>
+                    <span id="ai-service-avg-time" style="color:#0284C7;font-weight:700;">—</span>
+                  </div>
+                  <div id="ai-service-desc-wrap" style="display:none;">
+                    <div style="font-size:0.75rem;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Service Details:</div>
+                    <div id="ai-service-description" style="font-size:0.82rem;color:#334155;line-height:1.5;white-space:pre-line;max-height:160px;overflow-y:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:6px;padding:8px 10px;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:24px;">
+                <label for="campaign-link" class="wizard-input-label">Link</label>
+                <div style="position:relative;">
+                  <input type="url" id="campaign-link" class="wizard-input" placeholder="https://..." autocomplete="off" />
+                  <button type="button" id="btn-paste-link" class="btn-paste-pill">Paste</button>
+                </div>
+                <div id="step2-inline-error" style="display:none;color:#EF4444;font-size:0.8rem;font-weight:700;margin-top:6px;"></div>
+                <p id="link-helper-text" style="font-size:0.75rem;color:#64748B;margin:6px 0 0;">Paste your link.</p>
+              </div>
+
+              <div class="wizard-footer">
+                <button type="button" class="btn btn-wizard-prev" id="btn-step2-back">&larr; Back</button>
+                <button type="button" class="btn btn-wizard-next" id="btn-step2-continue">Continue &rarr;</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: AMOUNT & ENGAGEMENT -->
+            <div class="wizard-pane" id="wizard-pane-3">
+              <div class="step-header-wrap">
+                <span class="step-eyebrow">STEP 3 OF 4</span>
+                <h2>How much, and how?</h2>
+                <p id="step3-service-title" style="color:#047857;font-weight:700;">Clip Views</p>
+              </div>
+
+
+              <!-- How Many Views Input -->
+              <div style="margin-bottom:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <label for="campaign-views" class="wizard-input-label" style="margin:0;">How many views?</label>
+                  <span id="step3-views-cost-display" style="font-size:0.95rem;font-weight:800;color:#059669;">₹0.00</span>
+                </div>
+                <input type="number" id="campaign-views" class="wizard-input wizard-input-lg" placeholder="10000" min="10000" step="500" value="10000" />
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:8px;">
+                  <span id="views-rate-label" style="font-size:0.75rem;color:#64748B;">Min 10,000 · Up to 100M</span>
+                  <div class="quick-chips-wrap">
+                    <button type="button" class="quick-qty-chip" data-qty="10000">10K</button>
+                    <button type="button" class="quick-qty-chip" data-qty="25000">25K</button>
+                    <button type="button" class="quick-qty-chip" data-qty="50000">50K</button>
+                    <button type="button" class="quick-qty-chip" data-qty="100000">100K</button>
+                    <button type="button" class="quick-qty-chip" data-qty="250000">250K</button>
+                    <button type="button" class="quick-qty-chip" data-qty="500000">500K</button>
+                    <button type="button" class="quick-qty-chip" data-qty="1000000">1M</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Engagement Section -->
+              <div class="engagement-section-wrap">
+                <div class="engagement-header-bar">
+                  <div>
+                    <div style="font-weight:800;font-size:1rem;color:#0F172A;">Engagement (recommended)</div>
+                    <p style="font-size:0.75rem;color:#64748B;margin:2px 0 0;">Switched on at the levels real clips get. Pick another level or set your own amounts.</p>
+                  </div>
+                  <div class="calc-mode-switch">
+                    <button type="button" class="btn-calc-mode active" id="btn-mode-percent">% of views</button>
+                    <button type="button" class="btn-calc-mode" id="btn-mode-exact">Exact number</button>
+                  </div>
+                </div>
+
+                <!-- Green Organic Ratios Banner -->
+                <div class="organic-ratio-callout">
+                  <span style="font-size:1.1rem;">🌱</span>
+                  <div>
+                    <strong>Organic ratios applied.</strong> Engagement matches real post patterns; likes, comments and shares arrive naturally after views.
+                  </div>
+                </div>
+
+                <!-- Preset Pills -->
+                <div class="preset-ratios-row">
+                  <button type="button" class="ratio-preset-pill" data-level="light">Light</button>
+                  <button type="button" class="ratio-preset-pill active" data-level="recommended">Recommended <span class="pill-badge-green">BEST</span></button>
+                  <button type="button" class="ratio-preset-pill" data-level="viral">Viral push</button>
+                  <button type="button" class="ratio-preset-pill" data-level="custom">Your own amounts</button>
+                </div>
+                <p id="ratio-level-guidance" style="font-size:0.75rem;color:#64748B;margin:0 0 16px 0;">Recommended: the same mix real posts get with this many views. Safest and looks the most natural.</p>
+
+                <!-- Interactions Grid (Likes, Comments, Shares, Saves, Reposts, Followers) -->
+                <div class="interaction-cards-list" id="interactions-grid">
+                  <!-- Dynamically rendered -->
+                </div>
+              </div>
+
+              <div class="wizard-footer">
+                <button type="button" class="btn btn-wizard-prev" id="btn-step3-back">&larr; Back</button>
+                <button type="button" class="btn btn-wizard-next" id="btn-step3-continue">Continue to Review &rarr;</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: REVIEW, SCHEDULE PREVIEW & LAUNCH -->
+            <div class="wizard-pane" id="wizard-pane-4">
+              <div class="step-header-wrap">
+                <span class="step-eyebrow">STEP 4 OF 4</span>
+                <h2>Review and start campaign</h2>
+                <p>Inspect your campaign breakdown and organic delivery pacing before launching.</p>
+              </div>
+
+              <!-- Organic Delivery Batch Ranges Notice -->
+              <div class="delivery-ranges-banner" style="background:linear-gradient(135deg, rgba(5,150,105,0.06), rgba(16,185,129,0.06));border:1.5px solid rgba(5,150,105,0.22);border-radius:14px;padding:18px 20px;margin-bottom:24px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                  <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:0.95rem;color:#0F172A;">
+                    <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#059669;color:#FFF;font-size:0.8rem;">⚡</span>
+                    <span>Expected Delivery Batch Ranges (Per Wave)</span>
+                  </div>
+                  <span style="font-size:0.75rem;font-weight:700;color:#059669;background:#ECFDF5;border:1px solid #A7F3D0;padding:3px 10px;border-radius:999px;">
+                    100% Organic S-Curve Pacing
+                  </span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;">
+                  <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                      <span style="font-size:0.78rem;color:#64748B;font-weight:700;">👁️ Views Batch Size</span>
+                      <span style="font-size:0.7rem;font-weight:700;color:#059669;background:#ECFDF5;padding:2px 6px;border-radius:4px;">Multi-Wave</span>
+                    </div>
+                    <div style="font-size:1.15rem;color:#1E40AF;font-weight:800;">200 – 500 <span style="font-size:0.75rem;font-weight:600;color:#64748B;">views / drop</span></div>
+                    <div style="font-size:0.72rem;color:#64748B;margin-top:4px;">Natural desynchronized waves prevent sudden algorithmic velocity spikes.</div>
+                  </div>
+                  <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                      <span style="font-size:0.78rem;color:#64748B;font-weight:700;">❤️ Likes Batch Size</span>
+                      <span style="font-size:0.7rem;font-weight:700;color:#E11D48;background:#FFF1F2;padding:2px 6px;border-radius:4px;">Stealth Micro-Drop</span>
+                    </div>
+                    <div style="font-size:1.15rem;color:#BE123C;font-weight:800;">1 – 10 <span style="font-size:0.75rem;font-weight:600;color:#64748B;">likes / drop</span></div>
+                    <div style="font-size:0.72rem;color:#64748B;margin-top:4px;">Authentic micro-trickles interleaved naturally to protect post credibility.</div>
+                  </div>
+                  <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                      <span style="font-size:0.78rem;color:#64748B;font-weight:700;">💬 Shares, Saves &amp; Comments</span>
+                      <span style="font-size:0.7rem;font-weight:700;color:#059669;background:#ECFDF5;padding:2px 6px;border-radius:4px;">Interleaved</span>
+                    </div>
+                    <div style="font-size:1.15rem;color:#047857;font-weight:800;">1 – 20 <span style="font-size:0.75rem;font-weight:600;color:#64748B;">actions / drop</span></div>
+                    <div style="font-size:0.72rem;color:#64748B;margin-top:4px;">Evenly staggered micro-bursts aligned with incoming view surges.</div>
+                  </div>
+                </div>
+                <div style="margin-top:12px;font-size:0.75rem;color:#475569;display:flex;align-items:center;gap:6px;">
+                  <span>🛡️</span>
+                  <span><strong>Algorithm Safety:</strong> Drops arrive dynamically in natural random micro-batches along your chosen delivery curve rather than all at once.</span>
+                </div>
+              </div>
+
+              <!-- Campaign Overview Metric Cards -->
+              <div class="review-summary-grid">
+                <div class="review-metric-card">
+                  <div class="metric-label">Target Link</div>
+                  <div class="metric-val text-truncate" id="review-target-link" style="font-size:0.875rem;color:#059669;">https://...</div>
+                </div>
+                <div class="review-metric-card">
+                  <div class="metric-label">Total Views</div>
+                  <div class="metric-val" id="review-total-views" style="color:#059669;">1,000</div>
+                </div>
+                <div class="review-metric-card">
+                  <div class="metric-label">Total Interactions</div>
+                  <div class="metric-val" id="review-total-interactions" style="color:#059669;">65</div>
+                </div>
+                <div class="review-metric-card" style="background:#F0FDF4;border-color:#BBF7D0;">
+                  <div class="metric-label" style="color:#15803D;">Estimated Completion</div>
+                  <div class="metric-val text-truncate" id="review-duration-graph" style="font-size:1.05rem;color:#15803D;font-weight:800;">~1 – 2 Days</div>
+                </div>
+                <div class="review-metric-card" style="background:#ECFDF5;border-color:#A7F3D0;">
+                  <div class="metric-label" style="color:#047857;">Total Campaign Cost</div>
+                  <div class="metric-val" id="review-total-cost" style="color:#047857;font-size:1.3rem;">₹0.00</div>
+                </div>
+                <div class="review-metric-card" id="review-balance-card">
+                  <div class="metric-label">Wallet Balance</div>
+                  <div class="metric-val" id="review-wallet-balance" style="font-size:1.1rem;">₹0.00</div>
+                  <div id="review-balance-status" style="font-size:0.75rem;font-weight:700;margin-top:4px;"></div>
+                </div>
+              </div>
+
+              <!-- Automated Organic Pacing Feature Highlights -->
+              <div class="campaign-pacing-breakdown-card" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;margin-top:20px;margin-bottom:20px;">
+                <div style="font-weight:800;font-size:0.95rem;color:#0F172A;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+                  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10B981;"></span>
+                  CAMPAIGN PACING BREAKDOWN
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;">
+                  <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:12px;">
+                    <div style="font-weight:700;font-size:0.82rem;color:#059669;margin-bottom:3px;">⚡ Desynchronized Multi-Wave</div>
+                    <div style="font-size:0.775rem;color:#64748B;">Automated wave drops (200–500 views per drop) to eliminate bot detection footprints.</div>
+                  </div>
+                  <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:12px;">
+                    <div style="font-weight:700;font-size:0.82rem;color:#059669;margin-bottom:3px;">🌱 Natural Organic Interleaving</div>
+                    <div style="font-size:0.775rem;color:#64748B;">Likes, comments &amp; shares arrive organically alongside views just like genuine posts.</div>
+                  </div>
+                  <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:12px;">
+                    <div style="font-weight:700;font-size:0.82rem;color:#7C3AED;margin-bottom:3px;">🛡️ Safe Algorithm Protection</div>
+                    <div style="font-size:0.775rem;color:#64748B;">Automated natural flow with no dead periods and zero artificial velocity spikes.</div>
+                  </div>
+                </div>
+                <div style="margin-top:12px;font-size:0.775rem;color:#1E40AF;background:#ECFDF5;border:1px solid #D1FAE5;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:8px;">
+                  <span>ℹ️</span>
+                  <span><strong>Advisory:</strong> Delivery begins shortly after launch and progresses continuously in natural intervals. Pacing adjusts dynamically during peak traffic to ensure account safety.</span>
+                </div>
+              </div>
+
+              <!-- Campaign Order Items & Pacing Summary (No Time Preview) -->
+              <div class="review-items-card" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;margin-top:20px;margin-bottom:20px;">
+                <div style="font-weight:800;font-size:0.95rem;color:#0F172A;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:1.1rem;">📋</span>
+                    <span>Campaign Services &amp; Delivery Breakdown</span>
+                  </div>
+                  <span id="review-estimated-badge" style="display:inline-flex;align-items:center;gap:4px;background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0;font-size:0.775rem;padding:4px 10px;border-radius:12px;font-weight:700;">⏱️ Est. Completion: ~1 – 2 Days</span>
+                </div>
+
+                <div id="review-items-list" style="display:flex;flex-direction:column;gap:10px;">
+                  <!-- Dynamically populated with views service and included interactions -->
+                </div>
+              </div>
+
+              <!-- Error Alert -->
+              <div id="review-error-alert" class="wizard-alert danger"></div>
+
+              <div class="wizard-footer">
+                <button type="button" class="btn btn-wizard-prev" id="btn-step4-back">&larr; Back to Amount</button>
+                <div style="display:flex;gap:12px;align-items:center;">
+                  <a href="deposit.html" class="btn btn-ghost" id="btn-review-deposit" style="display:none;padding:12px 18px;font-size:0.875rem;border:1.5px solid #CBD5E1;border-radius:12px;">+ Add Funds</a>
+                  <button type="button" class="btn btn-wizard-launch" id="btn-wizard-launch">
+                    🚀 Confirm &amp; Start Campaign
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Past & Active Campaigns Table -->
+        <div class="campaigns-card-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 style="font-size:1.15rem;font-weight:800;color:#0F172A;margin:0 0 2px 0;">Recent AI Drip Feed Campaigns</h2>
+              <p style="font-size:0.75rem;color:#64748B;margin:0;">Live status, delivery velocity &amp; wave logs for your active campaigns</p>
+            </div>
+            <button id="btn-refresh-campaigns" class="btn btn-ghost btn-sm" style="font-size:0.8rem;border:1px solid #CBD5E1;border-radius:8px;padding:6px 14px;">&#8635; Refresh</button>
+          </div>
+
+          <div class="campaigns-table-container">
+            <table class="campaigns-table">
+              <thead>
+                <tr>
+                  <th style="width:70px;">ID</th>
+                  <th>Target Link</th>
+                  <th>Total Units</th>
+                  <th>Breakdown</th>
+                  <th>Progress</th>
+                  <th>Total Paid</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="campaigns-table-body">
+                <tr>
+                  <td colspan="7" style="text-align:center;padding:28px;color:#94A3B8;">Loading campaigns...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Compatibility Hidden Stubs for Legacy Modals & Functions -->
+  <div style="display:none;">
+    <div id="preview-modal"></div>
+    <div id="create-template-modal"></div>
+    <canvas id="modal-template-canvas"></canvas>
+    <div id="modal-schedule-tbody"></div>
+    <span id="modal-views-count"></span>
+    <span id="modal-interactions-count"></span>
+    <span id="modal-duration"></span>
+    <span id="modal-total-cost"></span>
+    <span id="modal-user-balance"></span>
+    <div id="modal-balance-alert"></div>
+    <button id="btn-confirm-launch"></button>
+    <button id="btn-close-modal"></button>
+    <button id="btn-back-modal"></button>
+    <button id="btn-save-template"></button>
+    <button id="btn-close-template-modal"></button>
+    <button id="btn-cancel-template-modal"></button>
+    <input id="template-name-input" />
+    <select id="template-duration-select"></select>
+    <select id="template-curve-select"></select>
+    <div id="tpl-error-alert"></div>
+  </div>
+
+  <nav class="mobile-bottom-nav" data-active="4" aria-label="Mobile Navigation">
+    <div class="bottom-nav-bar"></div>
+    <div class="bottom-nav-slider">
+      <div class="bottom-nav-indicator-bubble"></div>
+    </div>
+    <div class="bottom-nav-content">
+      <a href="orders.html" class="bottom-nav-item" id="mobnav-orders" aria-label="Orders" title="Orders">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <line x1="10" y1="9" x2="8" y2="9"></line>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Orders</span>
+      </a>
+      <a href="deposit.html" class="bottom-nav-item" id="mobnav-deposit" aria-label="Add Funds" title="Add Funds">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <line x1="6" y1="15" x2="10" y2="15"></line>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Add Funds</span>
+      </a>
+      <a href="dashboard.html" class="bottom-nav-item" id="mobnav-dashboard" aria-label="Home" title="Home">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Home</span>
+      </a>
+      <a href="profile.html" class="bottom-nav-item" id="mobnav-profile" aria-label="Profile" title="Profile">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Profile</span>
+      </a>
+      <a href="ai-reach.html" class="bottom-nav-item active" id="mobnav-ai-reach" aria-label="AI Drip Feed" title="AI Drip Feed">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">AI Drip Feed</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/main.js?v=5.2.0"></script>
+  <script src="js/services-data.js?v=7.2.0"></script>
+  <script src="js/ai-reach.js?v=8.9.1"></script>
+  <script src="js/pwa-install.js?v=5.2.0"></script>
+  <script src="js/perf-sec.js?v=5.2.0" defer></script>
+</body>
+</html>

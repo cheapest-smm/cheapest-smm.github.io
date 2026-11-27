@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <style id="auth-guard-style">html { display: none !important; }</style>
+  <script>
+    (function() {
+      try {
+        var token = localStorage.getItem('cheapest-smm_auth_token');
+        var user = localStorage.getItem('cheapest-smm_user');
+        if (!token || !user) {
+          var dest = encodeURIComponent(window.location.pathname + window.location.search);
+          window.location.replace('login.html?redirect=' + dest);
+          return;
+        }
+        var s = document.getElementById('auth-guard-style');
+        if (s) s.remove();
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
+  <title>Refund History — CheapestSMM | Instant Wallet Credit Tracking</title>
+  <meta name="description" content="View all your instant automated refunds for cancelled orders and AI Reach campaigns on CheapestSMM." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://cheapest-smm.github.io/refunds.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2.2" />
+  <link rel="dns-prefetch" href="https://quicksmm-api.tivitji.workers.dev" />
+  <link rel="preconnect" href="https://quicksmm-api.tivitji.workers.dev" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" href="favicon.ico" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="navigation-bar-color" content="#FFFFFF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="msapplication-navbutton-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="nav-logo" id="sidebar-logo">
+          <span class="logo-icon">&#9889;</span>
+          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+        </a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="sidebar-link" id="sidenav-dashboard"><span class="sidebar-icon">&#128187;</span> New Order</a>
+        <a href="ai-reach.html" class="sidebar-link" id="sidenav-ai-reach"><span class="sidebar-icon">&#128640;</span> AI Drip Feed <span style="background:#9333EA;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+        <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
+        <a href="refunds.html" class="sidebar-link active" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
+        <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
+        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
+        <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
+        <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
+        <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
+      </nav>
+      <div style="padding:12px 24px;margin-top:24px;">
+        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">Automated Wallet Credits</p>
+          <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Refunds are processed automatically and credited immediately to your wallet balance.</p>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">Contact Support @instaji →</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dashboard-body">
+      <header class="nav-header dashboard-nav" id="nav-header">
+        <nav class="nav-container">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="ai-reach.html" class="nav-link">AI Drip Feed <span style="background:#9333EA;color:#fff;font-size:0.6rem;padding:1px 5px;border-radius:999px;font-weight:700;vertical-align:middle;margin-left:2px;">BETA</span></a></li>
+            <li><a href="orders.html" class="nav-link">My Orders</a></li>
+            <li><a href="refunds.html" class="nav-link active">Refunds</a></li>
+            <li><a href="deposit.html" class="nav-link">Add Funds</a></li>
+            <li><a href="refer.html" class="nav-link">Refer & Earn</a></li>
+            <li><a href="dashboard-services.html" class="nav-link">Services</a></li>
+            <li><a href="dashboard-api.html" class="nav-link">API</a></li>
+          </ul>
+          <div class="nav-actions">
+            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
+            <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+          </div>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+          <div class="menu-top-header">
+            <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
+              <span class="logo-icon">&#9889;</span>
+              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+            </a>
+            <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
+          </div>
+
+          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Wallet Balance</div>
+              <div style="font-size:1.1rem;font-weight:800;color:#059669;" id="mobile-menu-balance">Rs.0.00</div>
+            </div>
+            <a href="deposit.html" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;">+ Add Funds</a>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:12px;">
+            <a href="dashboard.html" class="mobile-link"><span>⚡</span> New Order</a>
+            <a href="ai-reach.html" class="mobile-link"><span>🚀</span> AI Drip Feed <span style="background:#9333EA;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+            <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
+            <a href="refunds.html" class="mobile-link active"><span>💸</span> Refunds</a>
+            <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
+            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
+            <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
+            <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
+            <a href="dashboard-api.html" class="mobile-link"><span>🔗</span> Reseller API</a>
+          </div>
+
+          <div class="mobile-actions">
+            <a href="login.html?logged_out=1" class="btn btn-ghost w-full btn-logout" id="btn-logout-mobile" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-main" id="dashboard-main">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+          <div>
+            <h1 style="font-size:1.5rem;margin-bottom:4px;">Refund History</h1>
+            <p style="font-size:0.875rem;color:#64748B;">Audit trail of all instant wallet refunds for direct orders and AI Reach campaigns</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <a href="orders.html" class="btn btn-outline" style="padding:9px 16px;font-size:0.85rem;">View Orders</a>
+            <a href="dashboard.html" class="btn btn-primary" style="padding:9px 18px;font-size:0.85rem;">+ Place New Order</a>
+          </div>
+        </div>
+
+        <!-- Quick Metrics Grid -->
+        <div class="orders-metrics-grid" id="refunds-metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="metric-card" style="border-left:3px solid #10B981;background:#F0FDF4;">
+            <div class="metric-label" style="color:#047857;">Total Refunded</div>
+            <div class="metric-value" id="stat-total-amount" style="color:#059669;">₹0.00</div>
+          </div>
+          <div class="metric-card" style="border-left:3px solid #10B981;">
+            <div class="metric-label" style="color:#047857;">Total Refund Events</div>
+            <div class="metric-value" id="stat-total-count" style="color:#059669;">0</div>
+          </div>
+          <div class="metric-card" style="border-left:3px solid #6366F1;">
+            <div class="metric-label" style="color:#4338CA;">Direct Orders</div>
+            <div class="metric-value" id="stat-direct-count" style="color:#9333EA;">0</div>
+          </div>
+          <div class="metric-card" style="border-left:3px solid #8B5CF6;">
+            <div class="metric-label" style="color:#6D28D9;">AI Reach Campaigns</div>
+            <div class="metric-value" id="stat-campaign-count" style="color:#7C3AED;">0</div>
+          </div>
+        </div>
+
+        <!-- Filter Tabs & Search -->
+        <div class="order-table-card" id="refunds-main-card">
+          <div class="order-tabs-bar" id="refunds-filter-tabs">
+            <button class="order-tab-btn active" data-type="all">All Refunds</button>
+            <button class="order-tab-btn" data-type="DIRECT_ORDER">📦 Direct Orders</button>
+            <button class="order-tab-btn" data-type="AI_CAMPAIGN" style="border-color:#C7D2FE;color:#4338CA;">🚀 AI Campaigns</button>
+          </div>
+
+          <div class="orders-filter-row">
+            <div style="flex:1;min-width:260px;">
+              <input type="text" id="refund-search-input" class="form-control" placeholder="Search by Refund ID, Order #, Campaign #, Service, or Link..." style="padding:9px 14px;font-size:0.875rem;" />
+            </div>
+            <div style="font-size:0.825rem;color:#059669;font-weight:600;display:flex;align-items:center;gap:6px;padding:6px 12px;background:#ECFDF5;border-radius:8px;border:1px solid #A7F3D0;">
+              <span>⚡</span> 100% Instant Wallet Credit Guarantee
+            </div>
+          </div>
+
+          <!-- Refunds Table -->
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #E2E8F0;">
+            <table class="order-table" id="all-refunds-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Refund ID</th>
+                  <th>Source</th>
+                  <th>Service Details</th>
+                  <th>Quantity / Remains</th>
+                  <th>Refund Amount</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="all-refunds-tbody">
+                <tr>
+                  <td colspan="8" style="text-align:center;padding:40px;color:#64748B;">
+                    <span class="status-pulse-dot" style="display:inline-block;margin-right:8px;vertical-align:middle;"></span>
+                    Loading your refund records...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:12px;">
+            <div style="font-size:0.8rem;color:#64748B;" id="refunds-showing-text">Loading refunds...</div>
+            <div style="font-size:0.8rem;color:#64748B;">Questions about a refund? Reach out on <a href="https://t.me/instaji" target="_blank" rel="noopener" style="color:#0088CC;font-weight:700;">Telegram @instaji</a></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav" data-active="0" aria-label="Mobile Navigation">
+    <div class="bottom-nav-bar"></div>
+    <div class="bottom-nav-slider">
+      <div class="bottom-nav-indicator-bubble"></div>
+    </div>
+    <div class="bottom-nav-content">
+      <a href="orders.html" class="bottom-nav-item" id="mobnav-orders" aria-label="Orders" title="Orders">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <line x1="10" y1="9" x2="8" y2="9"></line>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Orders</span>
+      </a>
+      <a href="deposit.html" class="bottom-nav-item" id="mobnav-deposit" aria-label="Add Funds" title="Add Funds">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <line x1="6" y1="15" x2="10" y2="15"></line>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Add Funds</span>
+      </a>
+      <a href="dashboard.html" class="bottom-nav-item" id="mobnav-dashboard" aria-label="Home" title="Home">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Home</span>
+      </a>
+      <a href="profile.html" class="bottom-nav-item" id="mobnav-profile" aria-label="Profile" title="Profile">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">Profile</span>
+      </a>
+      <a href="ai-reach.html" class="bottom-nav-item" id="mobnav-ai-reach" aria-label="AI Drip Feed" title="AI Drip Feed">
+        <span class="nav-item-icon-wrap">
+          <svg class="bottom-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">AI Drip Feed</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/main.js?v=5.3.0"></script>
+  <script>
+    (function() {
+      'use strict';
+      var API_BASE = 'https://quicksmm-api.tivitji.workers.dev';
+      var tbody = document.getElementById('all-refunds-tbody');
+      var tabs = document.querySelectorAll('#refunds-filter-tabs .order-tab-btn');
+      var searchInput = document.getElementById('refund-search-input');
+      var currentType = 'all';
+      var rawRefunds = [];
+      var summaryStats = { total_refunded: 0, total_count: 0, direct_count: 0, campaign_count: 0 };
+
+      function getAuthToken() {
+        return localStorage.getItem('cheapest-smm_auth_token') || null;
+      }
+
+      function syncBalance(force) {
+        if (window.syncWalletBalanceUI) window.syncWalletBalanceUI();
+        if (window.syncRealUserSession) window.syncRealUserSession(force);
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return '—';
+        try {
+          var d = new Date(dateStr.replace(' ', 'T') + (dateStr.indexOf('Z') === -1 ? 'Z' : ''));
+          if (isNaN(d.getTime())) d = new Date(dateStr);
+          return d.toLocaleString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          });
+        } catch(e) {
+          return dateStr;
+        }
+      }
+
+      function renderRefunds() {
+        if (!tbody) return;
+        var query = (searchInput && searchInput.value) ? searchInput.value.trim().toLowerCase() : '';
+
+        var filtered = rawRefunds.filter(function(item) {
+          if (currentType !== 'all' && item.type !== currentType) {
+            return false;
+          }
+          if (query) {
+            var idMatch = String(item.id || '').toLowerCase().includes(query);
+            var refMatch = String(item.reference_id || '').toLowerCase().includes(query);
+            var svcMatch = String(item.service_name || '').toLowerCase().includes(query);
+            var linkMatch = String(item.target_link || '').toLowerCase().includes(query);
+            var reasonMatch = String(item.reason || '').toLowerCase().includes(query);
+            if (!idMatch && !refMatch && !svcMatch && !linkMatch && !reasonMatch) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:48px 20px;color:#64748B;"><div style="font-size:2rem;margin-bottom:8px;">💸</div><div style="font-weight:700;font-size:1.05rem;color:#1E293B;">No Refunds Found</div><div style="font-size:0.85rem;margin-top:4px;">No refund records match your search or filter.</div></td></tr>';
+          var countText = document.getElementById('refunds-showing-text');
+          if (countText) countText.textContent = 'Showing 0 refunds';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < filtered.length; i++) {
+          var r = filtered[i];
+          var isCampaign = (r.type === 'AI_CAMPAIGN');
+          var typeBadge = isCampaign
+            ? '<span style="background:#EDE9FE;color:#6D28D9;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;"><span>🚀</span> Campaign #' + r.reference_id + '</span>'
+            : '<span style="background:#ECFDF5;color:#047857;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;"><span>📦</span> Order #' + r.reference_id + '</span>';
+
+          var linkHtml = r.target_link
+            ? '<a href="' + escapeHtml(r.target_link) + '" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;word-break:break-all;font-size:0.75rem;display:block;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(r.target_link) + ' ↗</a>'
+            : '<span style="color:#94A3B8;font-size:0.75rem;">—</span>';
+
+          var refundFormatted = parseFloat(r.refund_amount || 0).toFixed(2);
+
+          html += '<tr>' +
+            '<td style="white-space:nowrap;font-size:0.8rem;color:#475569;">' + formatDate(r.created_at) + '</td>' +
+            '<td style="font-weight:700;color:#0F172A;font-size:0.85rem;">#RF-' + r.id + '</td>' +
+            '<td>' + typeBadge + '</td>' +
+            '<td>' +
+              '<div style="font-weight:600;color:#1E293B;font-size:0.85rem;max-width:320px;line-height:1.35;margin-bottom:2px;">' + escapeHtml(r.service_name || 'Standard Service') + '</div>' +
+              linkHtml +
+            '</td>' +
+            '<td style="font-size:0.8rem;color:#334155;">' +
+              '<div>Ordered: <strong>' + (r.quantity || 0).toLocaleString() + '</strong></div>' +
+              '<div style="color:#DC2626;font-size:0.75rem;">Remains: ' + (r.remains || 0).toLocaleString() + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:4px 10px;border-radius:8px;font-weight:800;font-size:0.9rem;display:inline-block;">+₹' + refundFormatted + '</span>' +
+            '</td>' +
+            '<td style="font-size:0.8rem;color:#475569;max-width:220px;line-height:1.35;">' + escapeHtml(r.reason || 'Auto-refunded') + '</td>' +
+            '<td>' +
+              '<span style="background:#D1FAE5;color:#065F46;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:9999px;display:inline-flex;align-items:center;gap:3px;">✓ Credited</span>' +
+            '</td>' +
+          '</tr>';
+        }
+
+        tbody.innerHTML = html;
+        var countLabel = document.getElementById('refunds-showing-text');
+        if (countLabel) countLabel.textContent = 'Showing ' + filtered.length + ' of ' + rawRefunds.length + ' refunds';
+      }
+
+      function updateMetrics() {
+        var statAmt = document.getElementById('stat-total-amount');
+        var statTotal = document.getElementById('stat-total-count');
+        var statDirect = document.getElementById('stat-direct-count');
+        var statCmp = document.getElementById('stat-campaign-count');
+
+        if (statAmt) statAmt.textContent = '₹' + parseFloat(summaryStats.total_refunded || 0).toFixed(2);
+        if (statTotal) statTotal.textContent = (summaryStats.total_count || rawRefunds.length || 0).toLocaleString();
+        if (statDirect) statDirect.textContent = (summaryStats.direct_count || 0).toLocaleString();
+        if (statCmp) statCmp.textContent = (summaryStats.campaign_count || 0).toLocaleString();
+      }
+
+      async function fetchRefunds() {
+        var token = getAuthToken();
+        if (!token) {
+          if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:36px;color:#DC2626;"><div style="font-weight:700;">Please log in to view your refunds</div><a href="login.html" class="btn btn-primary" style="margin-top:12px;padding:6px 16px;font-size:0.8rem;display:inline-block;">Login Now</a></td></tr>';
+          }
+          return;
+        }
+
+        try {
+          var res = await fetch(API_BASE + '/api/refunds/history', {
+            headers: { 'Authorization': 'Bearer ' + token }
+          });
+          if (res.ok) {
+            var data = await res.json();
+            if (data.success) {
+              rawRefunds = Array.isArray(data.refunds) ? data.refunds : [];
+              if (data.summary) {
+                summaryStats = data.summary;
+              } else {
+                var sum = 0, dc = 0, cc = 0;
+                rawRefunds.forEach(function(x) {
+                  sum += parseFloat(x.refund_amount || 0);
+                  if (x.type === 'AI_CAMPAIGN') cc++; else dc++;
+                });
+                summaryStats = {
+                  total_refunded: sum,
+                  total_count: rawRefunds.length,
+                  direct_count: dc,
+                  campaign_count: cc
+                };
+              }
+              updateMetrics();
+              renderRefunds();
+            }
+          }
+        } catch(err) {
+          console.warn('Refunds history fetch error:', err);
+        }
+      }
+
+      tabs.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          tabs.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          currentType = btn.getAttribute('data-type');
+          renderRefunds();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', renderRefunds);
+
+      syncBalance();
+      fetchRefunds();
+      setInterval(function() { if (!document.hidden) fetchRefunds(); }, 120000);
+      setInterval(function() { if (!document.hidden) syncBalance(); }, 120000);
+    })();
+  </script>
+  <script src="js/pwa-install.js?v=5.3.0"></script>
+  <script src="js/perf-sec.js?v=5.3.0" defer></script>
+</body>
+</html>
