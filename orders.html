@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('boostbazaar_auth_token');
-        var user = localStorage.getItem('boostbazaar_user');
+        var token = localStorage.getItem('cheapest-smm_auth_token');
+        var user = localStorage.getItem('cheapest-smm_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>My Orders — BoostBazaar | Live Order Tracking</title>
-  <meta name="description" content="View and track all your SMM panel orders in real-time. Check order status, progress, start counts, and request instant refills on BoostBazaar." />
+  <title>My Orders — Cheapest SMM | Live Order Tracking</title>
+  <meta name="description" content="View and track all your SMM panel orders in real-time. Check order status, progress, start counts, and request instant refills on Cheapest SMM." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/orders.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
+  <meta name="apple-mobile-web-app-title" content="Cheapest SMM" />
   
 </head>
 <body>
@@ -51,7 +51,7 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
+          <span class="logo-text">Cheapest <span class="logo-accent">SMM</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
@@ -99,7 +99,7 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
+              <span class="logo-text">Cheapest <span class="logo-accent">SMM</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
@@ -304,7 +304,7 @@
       var rawOrders = [];
 
       function getAuthToken() {
-        return localStorage.getItem('boostbazaar_auth_token') || null;
+        return localStorage.getItem('cheapest-smm_auth_token') || null;
       }
 
       // Sync wallet balance
@@ -539,10 +539,10 @@
                 break;
               }
             }
-            if (window.BoostBazaarCache) window.BoostBazaarCache.set('boostbazaar_orders_history', rawOrders);
+            if (window.CheapestSMMCache) window.CheapestSMMCache.set('cheapest-smm_orders_history', rawOrders);
             try {
-              sessionStorage.setItem('boostbazaar_orders_history', JSON.stringify(rawOrders));
-              localStorage.setItem('boostbazaar_orders_history', JSON.stringify(rawOrders));
+              sessionStorage.setItem('cheapest-smm_orders_history', JSON.stringify(rawOrders));
+              localStorage.setItem('cheapest-smm_orders_history', JSON.stringify(rawOrders));
             } catch (_) {}
 
             updateRefillTimers();
@@ -607,10 +607,10 @@
         }
 
         // 1. Instantly render from cache with 0ms delay!
-        var cached = window.BoostBazaarCache ? window.BoostBazaarCache.getAny('boostbazaar_orders_history') : null;
+        var cached = window.CheapestSMMCache ? window.CheapestSMMCache.getAny('cheapest-smm_orders_history') : null;
         if (!cached) {
           try {
-            var raw = sessionStorage.getItem('boostbazaar_orders_history') || localStorage.getItem('boostbazaar_orders_history');
+            var raw = sessionStorage.getItem('cheapest-smm_orders_history') || localStorage.getItem('cheapest-smm_orders_history');
             if (raw) {
               var p = JSON.parse(raw);
               cached = (p && p.data !== undefined) ? p.data : p;
@@ -625,7 +625,7 @@
         }
 
         // 2. If fresh within 120 seconds, SKIP network fetch completely!
-        if (!force && window.BoostBazaarCache && window.BoostBazaarCache.isFresh('boostbazaar_orders_history', 120000)) {
+        if (!force && window.CheapestSMMCache && window.CheapestSMMCache.isFresh('cheapest-smm_orders_history', 120000)) {
           return;
         }
 
@@ -637,8 +637,8 @@
             var data = await res.json();
             if (data.success && Array.isArray(data.orders)) {
               rawOrders = data.orders;
-              if (window.BoostBazaarCache) {
-                window.BoostBazaarCache.set('boostbazaar_orders_history', rawOrders);
+              if (window.CheapestSMMCache) {
+                window.CheapestSMMCache.set('cheapest-smm_orders_history', rawOrders);
               }
               updateMetrics();
               renderOrders();

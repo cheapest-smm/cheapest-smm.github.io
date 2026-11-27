@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('boostbazaar_auth_token');
-        var user = localStorage.getItem('boostbazaar_user');
+        var token = localStorage.getItem('cheapest-smm_auth_token');
+        var user = localStorage.getItem('cheapest-smm_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>My Profile & API Settings — BoostBazaar</title>
-  <meta name="description" content="Manage your BoostBazaar account settings, security, balance, and generate your reseller API key for seamless SMM integration." />
+  <title>My Profile & API Settings — Cheapest SMM</title>
+  <meta name="description" content="Manage your Cheapest SMM account settings, security, balance, and generate your reseller API key for seamless SMM integration." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/profile.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
+  <meta name="apple-mobile-web-app-title" content="Cheapest SMM" />
   
 </head>
 <body>
@@ -51,7 +51,7 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
+          <span class="logo-text">Cheapest <span class="logo-accent">SMM</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
@@ -99,7 +99,7 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
+              <span class="logo-text">Cheapest <span class="logo-accent">SMM</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
@@ -181,7 +181,7 @@
             <h2 style="font-size:1.1rem;margin:0;">Reseller API Key</h2>
             <a href="dashboard-api.html" style="font-size:0.8rem;color:#166534;font-weight:600;">View Docs →</a>
           </div>
-          <p style="font-size:0.825rem;color:#78716C;margin-bottom:16px;line-height:1.5;">Use this API key to connect your external SMM panel, bot, or automated scripts to BoostBazaar's delivery backend.</p>
+          <p style="font-size:0.825rem;color:#78716C;margin-bottom:16px;line-height:1.5;">Use this API key to connect your external SMM panel, bot, or automated scripts to Cheapest SMM's delivery backend.</p>
 
           <div class="form-group">
             <label class="form-label" for="api-key-input">Your Secret API Key</label>

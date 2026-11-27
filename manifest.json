@@ -1,7 +1,7 @@
 {
-  "name": "BoostBazaar - BoostBazaar Panel in India",
-  "short_name": "BoostBazaar",
-  "description": "India ka SMM bazaar: 580+ wholesale SMM services from ₹0.16/1000, UPI deposits from ₹5, refill guarantee up to 365 days",
+  "name": "Cheapest SMM - Cheapest SMM Panel in India",
+  "short_name": "Cheapest SMM",
+  "description": "India ka cheapest SMM panel: 580+ wholesale SMM services from ₹0.16/1000, UPI deposits from ₹5, refill guarantee up to 365 days",
   "start_url": "/dashboard.html?source=pwa",
   "scope": "/",
   "display": "standalone",

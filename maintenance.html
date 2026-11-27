@@ -7,7 +7,7 @@
         var params = new URLSearchParams(window.location.search);
         if (params.get('bypass') === 'instaji') {
           document.cookie = "admin_bypass=instaji; path=/; max-age=604800; SameSite=Lax";
-          var token = localStorage.getItem('boostbazaar_auth_token');
+          var token = localStorage.getItem('cheapest-smm_auth_token');
           window.location.replace(token ? 'dashboard.html' : 'index.html');
         }
       } catch (_) {}
@@ -15,8 +15,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Under Maintenance — BoostBazaar</title>
-  <meta name="description" content="BoostBazaar is currently undergoing scheduled infrastructure upgrades. All in-progress orders, funds, and data are 100% safe. Back within 1 hour." />
+  <title>Under Maintenance — Cheapest SMM</title>
+  <meta name="description" content="Cheapest SMM is currently undergoing scheduled infrastructure upgrades. All in-progress orders, funds, and data are 100% safe. Back within 1 hour." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -359,7 +359,7 @@
   <header class="top-nav">
     <a href="index.html" class="nav-logo">
       <span class="bolt">&#9889;</span>
-      <span>Boost<span class="accent">Bazaar</span></span>
+      <span>Cheapest <span class="accent">SMM</span></span>
     </a>
 
     <div class="status-badge">
@@ -375,7 +375,7 @@
       Under <span class="accent-text">Maintenance</span>.
     </h1>
 
-    <h2 class="maint-sub-heading">We're Upgrading BoostBazaar to Serve You Better</h2>
+    <h2 class="maint-sub-heading">We're Upgrading Cheapest SMM to Serve You Better</h2>
 
     <p class="maint-subtitle">
       We are currently performing major infrastructure upgrades to enhance overall service quality, instant order delivery speed, server capacity, and system performance across all platforms.
@@ -447,7 +447,7 @@
   </main>
 
   <footer class="maint-footer">
-    &copy; <span id="year">2026</span> BoostBazaar. All rights reserved. &bull; India's Cheapest &amp; Fastest SMM Infrastructure
+    &copy; <span id="year">2026</span> Cheapest SMM. All rights reserved. &bull; India's Cheapest &amp; Fastest SMM Infrastructure
   </footer>
 
   <script>
@@ -456,9 +456,9 @@
     // Live countdown timer reset to 1 hour
     (function() {
       // Clear legacy timer key to guarantee clean 1-hour reset
-      try { localStorage.removeItem('boostbazaar_maint_start'); } catch(_) {}
+      try { localStorage.removeItem('cheapest-smm_maint_start'); } catch(_) {}
 
-      var storageKey = 'boostbazaar_maint_reset_1hr_epoch';
+      var storageKey = 'cheapest-smm_maint_reset_1hr_epoch';
       var storedStart = localStorage.getItem(storageKey);
       var now = Date.now();
       if (!storedStart || isNaN(parseInt(storedStart, 10))) {
