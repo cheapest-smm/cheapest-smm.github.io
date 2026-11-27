@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BoostBazaar - Bright Premium Design System & Stylesheet
+   Cheapest SMM - Bright Premium Design System & Stylesheet
    Aesthetic: Bright, Luminous, High-Contrast Tech Luxury
    Canvas: Pure Crisp White (#FFFFFF) & Soft Luminous Slate (#FFF6E5)
    Primary: Electric Royal Sapphire (#166534 / #14532D)
@@ -5379,14 +5379,14 @@ blockquote strong {
   background: #FFF6E5;
 }
 
-.benchmark-table tr.boostbazaar-row td {
+.benchmark-table tr.cheapest-smm-row td {
   background: #EAF7EE !important;
   font-weight: 700;
   color: #14532D;
   border-bottom: 2px solid #BFE6CB;
 }
 
-.benchmark-table tr.boostbazaar-row td:first-child {
+.benchmark-table tr.cheapest-smm-row td:first-child {
   border-left: 4px solid #166534;
 }
 
@@ -5485,7 +5485,7 @@ blockquote strong {
 }
 
 /* ==========================================================================
-   BoostBazaar — bazaar theme layer (2026-11-28)
+   Cheapest SMM — bazaar theme layer (2026-11-28)
    Cream canvas, deep money-green, marigold accents, red price tags.
    ========================================================================== */
 :root { --color-bg: #FFFBF2; }
