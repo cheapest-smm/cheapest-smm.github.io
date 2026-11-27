@@ -1,4 +1,4 @@
-// BoostBazaar - Mobile App Installation Banner & Native Chrome PWA Install Integration
+// Cheapest SMM - Mobile App Installation Banner & Native Chrome PWA Install Integration
 (function() {
   'use strict';
 
@@ -18,7 +18,7 @@
     if (document.referrer && document.referrer.indexOf('android-app://') !== -1) return true;
 
     // 4. LocalStorage flag set when user installed the app
-    if (localStorage.getItem('boostbazaar_app_installed') === 'true') return true;
+    if (localStorage.getItem('cheapest-smm_app_installed') === 'true') return true;
 
     return false;
   }
@@ -31,18 +31,18 @@
     }
     e.preventDefault();
     deferredPrompt = e;
-    window.__boostbazaarDeferredPrompt = e;
+    window.__cheapest_smmDeferredPrompt = e;
     console.log('[PWA] Chrome native beforeinstallprompt captured.');
   });
 
   // Event fired when Chrome / Android completes installation
   window.addEventListener('appinstalled', function() {
-    console.log('[PWA] BoostBazaar installed successfully as an app.');
+    console.log('[PWA] Cheapest SMM installed successfully as an app.');
     try {
-      localStorage.setItem('boostbazaar_app_installed', 'true');
+      localStorage.setItem('cheapest-smm_app_installed', 'true');
     } catch (_) {}
     deferredPrompt = null;
-    window.__boostbazaarDeferredPrompt = null;
+    window.__cheapest_smmDeferredPrompt = null;
     var banner = document.getElementById('pwa-mobile-install-banner');
     if (banner) banner.style.display = 'none';
     var guide = document.getElementById('pwa-guide-modal');
@@ -54,7 +54,7 @@
     window.matchMedia('(display-mode: standalone)').addEventListener('change', function(e) {
       if (e.matches) {
         try {
-          localStorage.setItem('boostbazaar_app_installed', 'true');
+          localStorage.setItem('cheapest-smm_app_installed', 'true');
         } catch (_) {}
         var banner = document.getElementById('pwa-mobile-install-banner');
         if (banner) banner.style.display = 'none';
@@ -67,7 +67,7 @@
     navigator.getInstalledRelatedApps().then(function(apps) {
       if (apps && apps.length > 0) {
         try {
-          localStorage.setItem('boostbazaar_app_installed', 'true');
+          localStorage.setItem('cheapest-smm_app_installed', 'true');
         } catch (_) {}
         var banner = document.getElementById('pwa-mobile-install-banner');
         if (banner) banner.style.display = 'none';
@@ -108,7 +108,7 @@
     // Do NOT show if app is installed or being used from installed app
     // Reset install flag if app is not actually installed
     if (!isInstalledOrInApp()) {
-      try { localStorage.removeItem('boostbazaar_app_installed'); } catch (_) {}
+      try { localStorage.removeItem('cheapest-smm_app_installed'); } catch (_) {}
     }
     if (isInstalledOrInApp()) {
       return;
@@ -284,7 +284,7 @@
           </svg>
         </div>
         <div class="pwa-banner-text">
-          <span class="pwa-banner-title">Install BoostBazaar App</span>
+          <span class="pwa-banner-title">Install Cheapest SMM App</span>
           <span class="pwa-banner-subtitle">Fast 1-tap orders &amp; instant notifications</span>
         </div>
       </div>
@@ -314,7 +314,7 @@
             <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M35 8 L19 33 L31 33 L25 56 L47 27 L33 27 Z" fill="#FDE047"/></svg>
           </div>
           <div>
-            <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:#1C1917;">Install BoostBazaar App</h4>
+            <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:#1C1917;">Install Cheapest SMM App</h4>
             <p style="margin:2px 0 0;font-size:0.75rem;color:#78716C;">Add to your device home screen</p>
           </div>
         </div>
@@ -353,7 +353,7 @@
     if (btnInstall) {
       btnInstall.addEventListener('click', async function(e) {
         e.stopPropagation();
-        var promptEvent = deferredPrompt || window.__boostbazaarDeferredPrompt;
+        var promptEvent = deferredPrompt || window.__cheapest_smmDeferredPrompt;
         if (promptEvent) {
           try {
             promptEvent.prompt();
@@ -361,12 +361,12 @@
             console.log('[PWA] User choice outcome:', result ? result.outcome : 'unknown');
             if (result && result.outcome === 'accepted') {
               try {
-                localStorage.setItem('boostbazaar_app_installed', 'true');
+                localStorage.setItem('cheapest-smm_app_installed', 'true');
               } catch (_) {}
               banner.style.display = 'none';
             }
             deferredPrompt = null;
-            window.__boostbazaarDeferredPrompt = null;
+            window.__cheapest_smmDeferredPrompt = null;
           } catch (err) {
             console.warn('[PWA] Error launching native prompt:', err);
             guideModal.style.display = 'flex';

@@ -1,4 +1,4 @@
-// BoostBazaar - Dashboard Services Catalog & Search
+// Cheapest SMM - Dashboard Services Catalog & Search
 (function() {
   'use strict';
 
@@ -168,7 +168,7 @@
         tableHtml += '  <td class="svc-col-speed"><span class="speed-pill' + (isVerySlow ? ' speed-pill-slow' : '') + '">' + speedDisplay + '</span></td>';
         tableHtml += '  <td class="svc-col-actions">';
         tableHtml += '    <div class="svc-action-btns">';
-        tableHtml += '      <button type="button" class="btn btn-details btn-sm" onclick="BoostBazaarCatalog.showDetails(' + svc.id + ')">Details</button>';
+        tableHtml += '      <button type="button" class="btn btn-details btn-sm" onclick="CheapestSMMCatalog.showDetails(' + svc.id + ')">Details</button>';
         if (isHeavyTraffic) {
           tableHtml += '      <button type="button" class="btn btn-disabled btn-sm btn-order-svc" disabled title="Temporarily unavailable due to heavy traffic">⛔ Paused</button>';
         } else {
@@ -218,7 +218,7 @@
         mobileHtml += '    </div>';
         mobileHtml += '  </div>';
         mobileHtml += '  <div class="svc-card-footer">';
-        mobileHtml += '    <button type="button" class="btn btn-details w-half" onclick="BoostBazaarCatalog.showDetails(' + svc.id + ')">View Details</button>';
+        mobileHtml += '    <button type="button" class="btn btn-details w-half" onclick="CheapestSMMCatalog.showDetails(' + svc.id + ')">View Details</button>';
         if (isHeavyTraffic) {
           mobileHtml += '    <button type="button" class="btn btn-disabled w-half" disabled style="background:#FDEEC9;color:#A8A29E;cursor:not-allowed;">⛔ Paused</button>';
         } else {
@@ -282,8 +282,8 @@
     }
 
     // Track GA4 view_item event
-    if (typeof window.trackBoostBazaarEvent === 'function') {
-      window.trackBoostBazaarEvent('view_item', {
+    if (typeof window.trackCheapestSMMEvent === 'function') {
+      window.trackCheapestSMMEvent('view_item', {
         items: [{
           item_id: String(svc.id),
           item_name: svc.name,
@@ -314,10 +314,10 @@
       renderServices();
 
       // Debounced GA4 search tracking (600ms)
-      if (currentSearchQuery.length >= 3 && typeof window.trackBoostBazaarEvent === 'function') {
+      if (currentSearchQuery.length >= 3 && typeof window.trackCheapestSMMEvent === 'function') {
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = setTimeout(function() {
-          window.trackBoostBazaarEvent('search', { search_term: currentSearchQuery });
+          window.trackCheapestSMMEvent('search', { search_term: currentSearchQuery });
         }, 600);
       }
     });
@@ -341,8 +341,8 @@
       currentCategory = this.getAttribute('data-cat') || 'all';
       renderServices();
 
-      if (typeof window.trackBoostBazaarEvent === 'function') {
-        window.trackBoostBazaarEvent('select_content', {
+      if (typeof window.trackCheapestSMMEvent === 'function') {
+        window.trackCheapestSMMEvent('select_content', {
           content_type: 'service_category',
           item_id: currentCategory
         });
@@ -407,7 +407,7 @@
   } catch(e) {}
 
   // Expose global catalog helpers
-  window.BoostBazaarCatalog = {
+  window.CheapestSMMCatalog = {
     showDetails: showDetails,
     closeDetails: closeDetails,
     render: renderServices

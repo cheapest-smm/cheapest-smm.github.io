@@ -1,4 +1,4 @@
-// BoostBazaar - Real-Time Automated Deposit & Balance System
+// Cheapest SMM - Real-Time Automated Deposit & Balance System
 // 100% Server-Side Verified with Zero Client Trust (Edge Worker + Cloudflare D1)
 
 (function() {
@@ -14,13 +14,13 @@
 
   function getAuthToken() {
     try {
-      return localStorage.getItem('boostbazaar_auth_token') || null;
+      return localStorage.getItem('cheapest-smm_auth_token') || null;
     } catch(e) {
       return null;
     }
   }
 
-  var ACTIVE_DEPOSIT_STORAGE_KEY = 'boostbazaar_active_deposit';
+  var ACTIVE_DEPOSIT_STORAGE_KEY = 'cheapest-smm_active_deposit';
 
   function saveActiveDeposit(orderData) {
     try {
@@ -67,7 +67,7 @@
           if (window.setWalletBalance) {
             window.setWalletBalance(realBal);
           } else {
-            localStorage.setItem('boostbazaar_user_balance', realBal.toFixed(2));
+            localStorage.setItem('cheapest-smm_user_balance', realBal.toFixed(2));
           }
           var balEl = document.getElementById('deposit-current-balance');
           if (balEl) {
@@ -555,7 +555,7 @@
 
     // Render QR Code
     var qrContainer = document.getElementById('qr-img-container');
-    var qrPayload = data.upiLink || (data.upiVpa ? ('upi://pay?pa=' + encodeURIComponent(data.upiVpa) + '&pn=BoostBazaar&am=' + finalAmount.toFixed(2)) : '');
+    var qrPayload = data.upiLink || (data.upiVpa ? ('upi://pay?pa=' + encodeURIComponent(data.upiVpa) + '&pn=Cheapest SMM&am=' + finalAmount.toFixed(2)) : '');
     if (qrContainer) {
       qrContainer.innerHTML = '';
       if (typeof QRCode !== 'undefined') {
@@ -733,7 +733,7 @@
     if (window.setWalletBalance) {
       window.setWalletBalance(newBalance);
     } else {
-      localStorage.setItem('boostbazaar_user_balance', newBalance.toFixed(2));
+      localStorage.setItem('cheapest-smm_user_balance', newBalance.toFixed(2));
       if (window.syncWalletBalanceUI) window.syncWalletBalanceUI();
     }
 
@@ -760,7 +760,7 @@
                   now.toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit'});
 
     if (sucAmt) sucAmt.textContent = '+ ' + formattedAmt;
-    if (sucSub) sucSub.textContent = formattedAmt + ' has been credited to your BoostBazaar wallet.';
+    if (sucSub) sucSub.textContent = formattedAmt + ' has been credited to your Cheapest SMM wallet.';
     if (sucTxn) sucTxn.textContent = data.bankUtr ? 'UTR: ' + data.bankUtr : ('#' + data.orderId);
     if (sucDate) sucDate.textContent = dateStr;
     if (sucNet) sucNet.textContent = formattedAmt;
@@ -833,12 +833,12 @@
     fetchDepositHistory();
 
     try {
-      var uStr = localStorage.getItem('boostbazaar_user');
+      var uStr = localStorage.getItem('cheapest-smm_user');
       var uObj = uStr ? JSON.parse(uStr) : {};
       var manBtn = document.getElementById('btn-manual-deposit');
       if (manBtn) {
         var ident = uObj.email ? (uObj.email + (uObj.id ? ' (ID: #' + uObj.id + ')' : '')) : (uObj.id ? 'User #' + uObj.id : '');
-        var prefilled = 'Hi, I want to add funds manually (Min $5).' + (ident ? ' My BoostBazaar Account: ' + ident : '');
+        var prefilled = 'Hi, I want to add funds manually (Min $5).' + (ident ? ' My Cheapest SMM Account: ' + ident : '');
         manBtn.href = 'https://t.me/instaji?text=' + encodeURIComponent(prefilled);
       }
     } catch (_) {}

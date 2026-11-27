@@ -1,4 +1,4 @@
-// BoostBazaar - Real-Time Dashboard API Access & Reseller Documentation
+// Cheapest SMM - Real-Time Dashboard API Access & Reseller Documentation
 // 100% Server-Side Verified via Cloudflare Workers & Cloudflare D1
 (function() {
   'use strict';
@@ -30,7 +30,7 @@
   var testStatusBadge = document.getElementById('api-test-status');
 
   function getAuthToken() {
-    return localStorage.getItem('boostbazaar_auth_token') || null;
+    return localStorage.getItem('cheapest-smm_auth_token') || null;
   }
 
   function updateKeyDisplay() {

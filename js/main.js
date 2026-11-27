@@ -1,4 +1,4 @@
-// BoostBazaar - Main JavaScript
+// Cheapest SMM - Main JavaScript
 // Handles: Nav scroll, mobile menu, widget tabs, pricing filter, FAQ accordion, counters
 
 (function() {
@@ -233,10 +233,10 @@
   // ========================
   window.getWalletBalance = function() {
     try {
-      var val = localStorage.getItem('boostbazaar_user_balance');
+      var val = localStorage.getItem('cheapest-smm_user_balance');
       if (val === null) {
         val = '0.00';
-        localStorage.setItem('boostbazaar_user_balance', val);
+        localStorage.setItem('cheapest-smm_user_balance', val);
       }
       return parseFloat(val) || 0;
     } catch(e) {
@@ -276,7 +276,7 @@
   window.setWalletBalance = function(newBalance) {
     try {
       var num = parseFloat(newBalance) || 0;
-      localStorage.setItem('boostbazaar_user_balance', num.toFixed(2));
+      localStorage.setItem('cheapest-smm_user_balance', num.toFixed(2));
       window.syncWalletBalanceUI();
       return num;
     } catch(e) {
@@ -293,7 +293,7 @@
   // ========================
   // DASHBOARD INTELLIGENT CACHE ENGINE
   // ========================
-  window.BoostBazaarCache = {
+  window.CheapestSMMCache = {
     get: function(key, maxAgeMs) {
       try {
         var raw = sessionStorage.getItem(key) || localStorage.getItem(key);
@@ -355,7 +355,7 @@
     );
 
     try {
-      var token = localStorage.getItem('boostbazaar_auth_token');
+      var token = localStorage.getItem('cheapest-smm_auth_token');
       if (!token) {
         if (isDashboardRoute) {
           window.location.replace('login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search));
@@ -364,15 +364,15 @@
       }
 
       // Check cache first! If fresh (< 120s), apply cached balance without network request
-      if (!force && window.BoostBazaarCache && window.BoostBazaarCache.isFresh('boostbazaar_user_profile', 120000)) {
-        var cachedUser = window.BoostBazaarCache.getAny('boostbazaar_user_profile');
+      if (!force && window.CheapestSMMCache && window.CheapestSMMCache.isFresh('cheapest-smm_user_profile', 120000)) {
+        var cachedUser = window.CheapestSMMCache.getAny('cheapest-smm_user_profile');
         if (!cachedUser) {
-          try { cachedUser = JSON.parse(localStorage.getItem('boostbazaar_user')); } catch(e) {}
+          try { cachedUser = JSON.parse(localStorage.getItem('cheapest-smm_user')); } catch(e) {}
         }
         if (cachedUser && cachedUser.balance !== undefined) {
           var cBal = parseFloat(cachedUser.balance || 0);
-          localStorage.setItem('boostbazaar_user_balance', cBal.toFixed(2));
-          localStorage.setItem('boostbazaar_wallet_balance', cBal.toFixed(2));
+          localStorage.setItem('cheapest-smm_user_balance', cBal.toFixed(2));
+          localStorage.setItem('cheapest-smm_wallet_balance', cBal.toFixed(2));
           window.syncWalletBalanceUI();
           return; // Zero network requests!
         }
@@ -383,13 +383,13 @@
       });
 
       if (res.status === 401 || res.status === 403) {
-        localStorage.removeItem('boostbazaar_auth_token');
-        localStorage.removeItem('boostbazaar_user');
-        localStorage.removeItem('boostbazaar_user_balance');
-        localStorage.removeItem('boostbazaar_wallet_balance');
-        if (window.BoostBazaarCache) {
-          window.BoostBazaarCache.invalidate('boostbazaar_user_profile');
-          window.BoostBazaarCache.invalidate('boostbazaar_orders_history');
+        localStorage.removeItem('cheapest-smm_auth_token');
+        localStorage.removeItem('cheapest-smm_user');
+        localStorage.removeItem('cheapest-smm_user_balance');
+        localStorage.removeItem('cheapest-smm_wallet_balance');
+        if (window.CheapestSMMCache) {
+          window.CheapestSMMCache.invalidate('cheapest-smm_user_profile');
+          window.CheapestSMMCache.invalidate('cheapest-smm_orders_history');
         }
         if (isDashboardRoute) {
           window.location.replace('login.html?session_expired=1');
@@ -400,12 +400,12 @@
       if (res.ok) {
         var data = await res.json();
         if (data.success && data.user) {
-          if (window.BoostBazaarCache) {
-            window.BoostBazaarCache.set('boostbazaar_user_profile', data.user);
+          if (window.CheapestSMMCache) {
+            window.CheapestSMMCache.set('cheapest-smm_user_profile', data.user);
           }
           var realBal = parseFloat(data.user.balance || 0);
-          localStorage.setItem('boostbazaar_user_balance', realBal.toFixed(2));
-          localStorage.setItem('boostbazaar_wallet_balance', realBal.toFixed(2));
+          localStorage.setItem('cheapest-smm_user_balance', realBal.toFixed(2));
+          localStorage.setItem('cheapest-smm_wallet_balance', realBal.toFixed(2));
           window.syncWalletBalanceUI();
         }
       }
@@ -418,10 +418,10 @@
   window.logoutUser = function(e) {
     if (e && e.preventDefault) e.preventDefault();
     try {
-      localStorage.removeItem('boostbazaar_auth_token');
-      localStorage.removeItem('boostbazaar_user');
-      localStorage.removeItem('boostbazaar_user_balance');
-      localStorage.removeItem('boostbazaar_wallet_balance');
+      localStorage.removeItem('cheapest-smm_auth_token');
+      localStorage.removeItem('cheapest-smm_user');
+      localStorage.removeItem('cheapest-smm_user_balance');
+      localStorage.removeItem('cheapest-smm_wallet_balance');
       sessionStorage.clear();
     } catch (_) {}
     window.location.replace('login.html?logged_out=1');
@@ -446,7 +446,7 @@
   // PENDING DEPOSIT BANNER (Dashboard, Home, etc.)
   // ========================
   async function checkPendingDepositBanner() {
-    var token = localStorage.getItem('boostbazaar_auth_token');
+    var token = localStorage.getItem('cheapest-smm_auth_token');
     if (!token) return;
 
     // Avoid duplicate if deposit.html is already rendering its own banner
@@ -515,8 +515,8 @@
             if (vData.success && vData.status === 'PAID') {
               alert('Payment Verified! ' + amtFormatted + ' has been added to your wallet balance.');
               var newBal = parseFloat(vData.newBalance || 0);
-              localStorage.setItem('boostbazaar_user_balance', newBal.toFixed(2));
-              localStorage.setItem('boostbazaar_wallet_balance', newBal.toFixed(2));
+              localStorage.setItem('cheapest-smm_user_balance', newBal.toFixed(2));
+              localStorage.setItem('cheapest-smm_wallet_balance', newBal.toFixed(2));
               if (window.syncWalletBalanceUI) window.syncWalletBalanceUI();
               banner.remove();
             } else {
@@ -582,7 +582,7 @@
       if ('caches' in window) {
         caches.keys().then(function(names) {
           names.forEach(function(name) {
-            if (name !== 'boostbazaar-static-v16') {
+            if (name !== 'cheapest-smm-static-v16') {
               caches.delete(name);
             }
           });
@@ -799,8 +799,8 @@
       const rows = tableBody.querySelectorAll('tr');
 
       rows.forEach(function(row) {
-        if (row.classList.contains('boostbazaar-row')) {
-          row.style.display = ''; // BoostBazaar row always stays visible at top
+        if (row.classList.contains('cheapest-smm-row')) {
+          row.style.display = ''; // Cheapest SMM row always stays visible at top
           return;
         }
 

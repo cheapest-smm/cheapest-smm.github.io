@@ -1,5 +1,5 @@
 /**
- * BoostBazaar — AI Drip Feed Virality & Organic Pacing Engine 2.0
+ * Cheapest SMM — AI Drip Feed Virality & Organic Pacing Engine 2.0
  * 5-Step Intuitive Wizard Flow: Platform -> Service & Link -> Amount & Engagement -> Delivery & 20 Organic Graphs -> Review & Launch
  */
 
@@ -9,7 +9,7 @@
   var API_BASE = 'https://quicksmm-api.tivitji.workers.dev';
 
   function getAuthToken() {
-    return localStorage.getItem('boostbazaar_auth_token') || null;
+    return localStorage.getItem('cheapest-smm_auth_token') || null;
   }
 
   function isServiceDisabled(svc) {
@@ -1339,7 +1339,7 @@
 
     // Check Balance
     await loadUserBalance();
-    var currentBal = window._boostbazaar_user_balance || 0;
+    var currentBal = window._cheapest_smm_user_balance || 0;
     var balEl = document.getElementById('review-wallet-balance');
     if (balEl) balEl.textContent = '₹' + currentBal.toFixed(2);
 
@@ -1534,7 +1534,7 @@
         var data = await res.json();
         if (data.success && data.user) {
           var bal = parseFloat(data.user.balance || 0);
-          window._boostbazaar_user_balance = bal;
+          window._cheapest_smm_user_balance = bal;
           var formatted = 'Balance: Rs.' + bal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
           if (balanceBadge) balanceBadge.textContent = formatted;
           if (mobileMenuBal) mobileMenuBal.textContent = 'Rs.' + bal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1550,7 +1550,7 @@
     if (!campaignsTbody) return;
 
     if (!token) {
-      campaignsTbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#78716C;"><a href="login.html" style="color:#166534;font-weight:700;text-decoration:underline;">Login to BoostBazaar</a> to view your clipping campaigns history.</td></tr>';
+      campaignsTbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#78716C;"><a href="login.html" style="color:#166534;font-weight:700;text-decoration:underline;">Login to Cheapest SMM</a> to view your clipping campaigns history.</td></tr>';
       return;
     }
 
@@ -1634,8 +1634,8 @@
         if (window.logoutUser) {
           window.logoutUser(e);
         } else {
-          localStorage.removeItem('boostbazaar_auth_token');
-          localStorage.removeItem('boostbazaar_user');
+          localStorage.removeItem('cheapest-smm_auth_token');
+          localStorage.removeItem('cheapest-smm_user');
           window.location.replace('login.html?logged_out=1');
         }
       });

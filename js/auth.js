@@ -1,5 +1,5 @@
 /**
- * BoostBazaar Frontend Authentication Controller
+ * Cheapest SMM Frontend Authentication Controller
  * Connects login.html and signup.html directly to Cloudflare Edge Worker API
  */
 
@@ -25,7 +25,7 @@
 
   // If already logged in, redirect straight to intended destination or dashboard
   try {
-    if (localStorage.getItem('boostbazaar_auth_token') && localStorage.getItem('boostbazaar_user')) {
+    if (localStorage.getItem('cheapest-smm_auth_token') && localStorage.getItem('cheapest-smm_user')) {
       window.location.replace(getRedirectTarget());
       return;
     }
@@ -63,11 +63,11 @@
       var queryRef = urlParams.get('ref') || urlParams.get('referral') || urlParams.get('ref_code');
       if (queryRef) {
         queryRef = queryRef.trim().toUpperCase();
-        localStorage.setItem('boostbazaar_ref_code', queryRef);
-        document.cookie = 'boostbazaar_ref=' + encodeURIComponent(queryRef) + '; path=/; max-age=2592000; SameSite=Lax';
+        localStorage.setItem('cheapest-smm_ref_code', queryRef);
+        document.cookie = 'cheapest-smm_ref=' + encodeURIComponent(queryRef) + '; path=/; max-age=2592000; SameSite=Lax';
       }
 
-      var activeRef = (queryRef || localStorage.getItem('boostbazaar_ref_code') || '').trim().toUpperCase();
+      var activeRef = (queryRef || localStorage.getItem('cheapest-smm_ref_code') || '').trim().toUpperCase();
       if (!activeRef) return;
 
       var banner = document.getElementById('referral-banner');
@@ -136,7 +136,7 @@
             firstname,
             lastname,
             whatsapp,
-            referral_code: (localStorage.getItem('boostbazaar_ref_code') || '').trim().toUpperCase() || undefined
+            referral_code: (localStorage.getItem('cheapest-smm_ref_code') || '').trim().toUpperCase() || undefined
           })
         });
 
@@ -147,10 +147,10 @@
         }
 
         // Save session credentials
-        localStorage.removeItem('boostbazaar_ref_code');
-        localStorage.setItem('boostbazaar_auth_token', data.token);
-        localStorage.setItem('boostbazaar_user', JSON.stringify(data.user));
-        localStorage.setItem('boostbazaar_wallet_balance', Number(data.user.balance || 0).toFixed(2));
+        localStorage.removeItem('cheapest-smm_ref_code');
+        localStorage.setItem('cheapest-smm_auth_token', data.token);
+        localStorage.setItem('cheapest-smm_user', JSON.stringify(data.user));
+        localStorage.setItem('cheapest-smm_wallet_balance', Number(data.user.balance || 0).toFixed(2));
 
         // Track GA4 sign_up event
         if (typeof window.gtag === 'function') {
@@ -216,9 +216,9 @@
         }
 
         // Save session credentials
-        localStorage.setItem('boostbazaar_auth_token', data.token);
-        localStorage.setItem('boostbazaar_user', JSON.stringify(data.user));
-        localStorage.setItem('boostbazaar_wallet_balance', Number(data.user.balance || 0).toFixed(2));
+        localStorage.setItem('cheapest-smm_auth_token', data.token);
+        localStorage.setItem('cheapest-smm_user', JSON.stringify(data.user));
+        localStorage.setItem('cheapest-smm_wallet_balance', Number(data.user.balance || 0).toFixed(2));
 
         // Track GA4 login event
         if (typeof window.gtag === 'function') {

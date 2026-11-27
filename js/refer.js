@@ -1,5 +1,5 @@
 /**
- * BoostBazaar — Refer & Earn Dashboard Controller
+ * Cheapest SMM — Refer & Earn Dashboard Controller
  * Real-time stats sync, referral link copy, WhatsApp sharing, UPI withdrawal flow
  */
 
@@ -10,7 +10,7 @@
   let cachedStats = null;
 
   function getToken() {
-    return localStorage.getItem('boostbazaar_auth_token') || '';
+    return localStorage.getItem('cheapest-smm_auth_token') || '';
   }
 
   function escapeHtml(str) {
@@ -77,7 +77,7 @@
     if (linkInput) linkInput.value = cleanLink;
 
     if (waBtn) {
-      const waText = `Hey! Join BoostBazaar — India's cheapest SMM panel for Instagram followers, YouTube views & Telegram members. Register here: ${cleanLink}`;
+      const waText = `Hey! Join Cheapest SMM — India's cheapest SMM panel for Instagram followers, YouTube views & Telegram members. Register here: ${cleanLink}`;
       waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
     }
 

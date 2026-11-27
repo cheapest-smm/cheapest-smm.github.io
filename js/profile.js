@@ -1,5 +1,5 @@
 /**
- * BoostBazaar - Real-Time User Profile Controller
+ * Cheapest SMM - Real-Time User Profile Controller
  * Strictly authenticated & isolated via Cloudflare Workers & Cloudflare D1
  * Zero cross-user data leakage - 100% server-side verified via JWT
  */
@@ -12,7 +12,7 @@
   var isKeyMasked = true;
 
   function getAuthToken() {
-    return localStorage.getItem('boostbazaar_auth_token') || null;
+    return localStorage.getItem('cheapest-smm_auth_token') || null;
   }
 
   // Enforce strict login gate: unauthorized visitors are redirected immediately
@@ -135,10 +135,10 @@
     var token = requireAuth();
     if (!token) return;
 
-    // 1. Instant cached render from BoostBazaarCache (0ms latency!)
-    var cachedUser = window.BoostBazaarCache ? window.BoostBazaarCache.getAny('boostbazaar_user_profile') : null;
+    // 1. Instant cached render from CheapestSMMCache (0ms latency!)
+    var cachedUser = window.CheapestSMMCache ? window.CheapestSMMCache.getAny('cheapest-smm_user_profile') : null;
     if (!cachedUser) {
-      try { cachedUser = JSON.parse(localStorage.getItem('boostbazaar_user')); } catch(e) {}
+      try { cachedUser = JSON.parse(localStorage.getItem('cheapest-smm_user')); } catch(e) {}
     }
     if (cachedUser) {
       renderUserProfileUI(cachedUser);
@@ -148,7 +148,7 @@
     loadUserOrderStats(token, false);
 
     // 2. If profile cache is fresh (< 120s), SKIP network call!
-    if (!force && window.BoostBazaarCache && window.BoostBazaarCache.isFresh('boostbazaar_user_profile', 120000)) {
+    if (!force && window.CheapestSMMCache && window.CheapestSMMCache.isFresh('cheapest-smm_user_profile', 120000)) {
       return;
     }
 
@@ -161,12 +161,12 @@
       });
 
       if (res.status === 401) {
-        localStorage.removeItem('boostbazaar_auth_token');
-        localStorage.removeItem('boostbazaar_user');
-        localStorage.removeItem('boostbazaar_wallet_balance');
-        if (window.BoostBazaarCache) {
-          window.BoostBazaarCache.invalidate('boostbazaar_user_profile');
-          window.BoostBazaarCache.invalidate('boostbazaar_orders_history');
+        localStorage.removeItem('cheapest-smm_auth_token');
+        localStorage.removeItem('cheapest-smm_user');
+        localStorage.removeItem('cheapest-smm_wallet_balance');
+        if (window.CheapestSMMCache) {
+          window.CheapestSMMCache.invalidate('cheapest-smm_user_profile');
+          window.CheapestSMMCache.invalidate('cheapest-smm_orders_history');
         }
         window.location.replace('login.html');
         return;
@@ -178,11 +178,11 @@
       }
 
       var user = data.user;
-      if (window.BoostBazaarCache) {
-        window.BoostBazaarCache.set('boostbazaar_user_profile', user);
+      if (window.CheapestSMMCache) {
+        window.CheapestSMMCache.set('cheapest-smm_user_profile', user);
       }
-      localStorage.setItem('boostbazaar_user', JSON.stringify(user));
-      localStorage.setItem('boostbazaar_wallet_balance', Number(user.balance || 0).toFixed(2));
+      localStorage.setItem('cheapest-smm_user', JSON.stringify(user));
+      localStorage.setItem('cheapest-smm_wallet_balance', Number(user.balance || 0).toFixed(2));
 
       renderUserProfileUI(user);
       loadUserOrderStats(token, false);
@@ -195,7 +195,7 @@
   // Fetch real order statistics from Cloudflare D1
   async function loadUserOrderStats(token, force) {
     // 1. Check cache first for 0ms instant display!
-    var cachedOrders = window.BoostBazaarCache ? window.BoostBazaarCache.getAny('boostbazaar_orders_history') : null;
+    var cachedOrders = window.CheapestSMMCache ? window.CheapestSMMCache.getAny('cheapest-smm_orders_history') : null;
     if (cachedOrders && Array.isArray(cachedOrders)) {
       var ordersCount = cachedOrders.length;
       var ordersEl = document.getElementById('profile-orders-count');
@@ -210,7 +210,7 @@
     }
 
     // 2. If fresh (< 120s), SKIP network call!
-    if (!force && window.BoostBazaarCache && window.BoostBazaarCache.isFresh('boostbazaar_orders_history', 120000)) {
+    if (!force && window.CheapestSMMCache && window.CheapestSMMCache.isFresh('cheapest-smm_orders_history', 120000)) {
       return;
     }
 
@@ -221,8 +221,8 @@
       if (res.ok) {
         var data = await res.json();
         if (data.success && Array.isArray(data.orders)) {
-          if (window.BoostBazaarCache) {
-            window.BoostBazaarCache.set('boostbazaar_orders_history', data.orders);
+          if (window.CheapestSMMCache) {
+            window.CheapestSMMCache.set('cheapest-smm_orders_history', data.orders);
           }
           var ordersCount = data.orders.length;
           var ordersEl = document.getElementById('profile-orders-count');
@@ -327,7 +327,7 @@
         var teleInput = document.getElementById('profile-telegram');
         var teleVal = teleInput ? teleInput.value.trim().replace(/^@/, '') : '';
         if (teleVal) {
-          localStorage.setItem('boostbazaar_telegram_handle', teleVal);
+          localStorage.setItem('cheapest-smm_telegram_handle', teleVal);
         }
         var toast = document.getElementById('notif-toast');
         if (toast) {
@@ -351,9 +351,9 @@
           window.logoutUser(e);
         } else {
           e.preventDefault();
-          localStorage.removeItem('boostbazaar_auth_token');
-          localStorage.removeItem('boostbazaar_user');
-          localStorage.removeItem('boostbazaar_wallet_balance');
+          localStorage.removeItem('cheapest-smm_auth_token');
+          localStorage.removeItem('cheapest-smm_user');
+          localStorage.removeItem('cheapest-smm_wallet_balance');
           window.location.replace('login.html?logged_out=1');
         }
       });

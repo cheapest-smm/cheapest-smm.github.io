@@ -1,4 +1,4 @@
-// BoostBazaar - Dashboard & Order Management JS
+// Cheapest SMM - Dashboard & Order Management JS
 (function() {
   'use strict';
 
@@ -372,7 +372,7 @@
   var API_BASE = 'https://quicksmm-api.tivitji.workers.dev';
 
   function getAuthToken() {
-    return localStorage.getItem('boostbazaar_auth_token') || null;
+    return localStorage.getItem('cheapest-smm_auth_token') || null;
   }
 
   function renderRecentOrders(orders) {
@@ -427,7 +427,7 @@
     if (!token) return;
 
     // 1. Instant Cached Render
-    var cachedUser = window.BoostBazaarCache ? window.BoostBazaarCache.getAny('boostbazaar_user_profile') : null;
+    var cachedUser = window.CheapestSMMCache ? window.CheapestSMMCache.getAny('cheapest-smm_user_profile') : null;
     if (cachedUser) {
       var balStr = 'Rs.' + parseFloat(cachedUser.balance || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       var balBadge = document.getElementById('balance-badge');
@@ -445,14 +445,14 @@
       if (procOrdersEl && cachedUser.active_orders !== undefined) procOrdersEl.textContent = cachedUser.active_orders;
     }
 
-    var cachedOrders = window.BoostBazaarCache ? window.BoostBazaarCache.getAny('boostbazaar_orders_history') : null;
+    var cachedOrders = window.CheapestSMMCache ? window.CheapestSMMCache.getAny('cheapest-smm_orders_history') : null;
     if (cachedOrders && Array.isArray(cachedOrders)) {
       renderRecentOrders(cachedOrders);
     }
 
     // 2. Skip network fetch if caches are fresh (< 120s)
-    var isUserFresh = !force && window.BoostBazaarCache && window.BoostBazaarCache.isFresh('boostbazaar_user_profile', 120000);
-    var isOrdersFresh = !force && window.BoostBazaarCache && window.BoostBazaarCache.isFresh('boostbazaar_orders_history', 120000);
+    var isUserFresh = !force && window.CheapestSMMCache && window.CheapestSMMCache.isFresh('cheapest-smm_user_profile', 120000);
+    var isOrdersFresh = !force && window.CheapestSMMCache && window.CheapestSMMCache.isFresh('cheapest-smm_orders_history', 120000);
 
     // Fetch user profile if needed
     if (!isUserFresh) {
@@ -463,7 +463,7 @@
         if (meRes.ok) {
           var meData = await meRes.json();
           if (meData.success && meData.user) {
-            if (window.BoostBazaarCache) window.BoostBazaarCache.set('boostbazaar_user_profile', meData.user);
+            if (window.CheapestSMMCache) window.CheapestSMMCache.set('cheapest-smm_user_profile', meData.user);
             var balStr = 'Rs.' + parseFloat(meData.user.balance || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             var balBadge = document.getElementById('balance-badge');
             var dashBal = document.getElementById('dash-balance');
@@ -492,7 +492,7 @@
         if (ordRes.ok) {
           var ordData = await ordRes.json();
           if (ordData.success && Array.isArray(ordData.orders)) {
-            if (window.BoostBazaarCache) window.BoostBazaarCache.set('boostbazaar_orders_history', ordData.orders);
+            if (window.CheapestSMMCache) window.CheapestSMMCache.set('cheapest-smm_orders_history', ordData.orders);
             renderRecentOrders(ordData.orders);
           }
         }
@@ -596,8 +596,8 @@
           errEl.textContent = errText;
           errEl.classList.remove('hidden');
           // Invalidate user cache and refresh live balance so user immediately sees refunded wallet
-          if (window.BoostBazaarCache) {
-            window.BoostBazaarCache.invalidate('boostbazaar_user_profile');
+          if (window.CheapestSMMCache) {
+            window.CheapestSMMCache.invalidate('cheapest-smm_user_profile');
           }
           syncDashboardData(true);
           return;
@@ -642,9 +642,9 @@
         }
 
         // Invalidate caches and refresh balance & table immediately
-        if (window.BoostBazaarCache) {
-          window.BoostBazaarCache.invalidate('boostbazaar_orders_history');
-          window.BoostBazaarCache.invalidate('boostbazaar_user_profile');
+        if (window.CheapestSMMCache) {
+          window.CheapestSMMCache.invalidate('cheapest-smm_orders_history');
+          window.CheapestSMMCache.invalidate('cheapest-smm_user_profile');
         }
         syncDashboardData(true);
       })
