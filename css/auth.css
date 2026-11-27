@@ -1,0 +1,196 @@
+/* CheapestSMM - Auth Pages Bright Premium Stylesheet */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 16px;
+  background: radial-gradient(ellipse 85% 65% at 50% 10%, rgba(5, 150, 105, 0.12) 0%, rgba(6, 182, 212, 0.05) 40%, #FFFFFF 100%);
+}
+
+.auth-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 24px 64px -12px rgba(15, 23, 42, 0.12), 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+}
+
+.auth-subtitle {
+  font-size: 0.875rem;
+  color: #64748B;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.825rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: #1E293B;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: #0F172A;
+  background: #FFFFFF;
+  transition: all 0.15s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.825rem;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.form-check input {
+  margin-top: 3px;
+  accent-color: #059669;
+}
+
+.form-check a {
+  color: #059669;
+  font-weight: 600;
+}
+
+.form-error {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FCA5A5;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: #64748B;
+}
+
+.auth-footer a {
+  color: #059669;
+  font-weight: 700;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+
+.divider span {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.social-auth-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.trust-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.trust-pill {
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #D1FAE5;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Referral Invite Banner */
+.referral-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  color: #1e40af;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.08);
+}
+.referral-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.referral-text {
+  line-height: 1.4;
+}
+.referral-text strong {
+  color: #1d4ed8;
+  font-weight: 700;
+}
