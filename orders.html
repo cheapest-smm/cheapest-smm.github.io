@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('cheapest-smm_auth_token');
-        var user = localStorage.getItem('cheapest-smm_user');
+        var token = localStorage.getItem('boostbazaar_auth_token');
+        var user = localStorage.getItem('boostbazaar_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>My Orders — CheapestSMM | Live Order Tracking</title>
-  <meta name="description" content="View and track all your SMM panel orders in real-time. Check order status, progress, start counts, and request instant refills on CheapestSMM." />
+  <title>My Orders — BoostBazaar | Live Order Tracking</title>
+  <meta name="description" content="View and track all your SMM panel orders in real-time. Check order status, progress, start counts, and request instant refills on BoostBazaar." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/orders.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
   
 </head>
 <body>
@@ -51,7 +51,7 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
@@ -60,17 +60,17 @@
         <a href="orders.html" class="sidebar-link active" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
         <a href="refunds.html" class="sidebar-link" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
         <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
-        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
         <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
         <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
         <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
         <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
       </nav>
       <div style="padding:12px 24px;margin-top:24px;">
-        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
-          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">Telegram Support</p>
+        <div style="background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#166534;margin-bottom:4px;">Telegram Support</p>
           <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Order issues? Contact our 24/7 Telegram support team for 3-minute resolution.</p>
-          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">@instaji →</a>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#166534;">@instaji →</a>
         </div>
       </div>
     </aside>
@@ -89,7 +89,7 @@
             <li><a href="dashboard-api.html" class="nav-link">API</a></li>
           </ul>
           <div class="nav-actions">
-            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <div class="balance-badge" id="balance-badge" style="background:#EAF7EE;color:#166534;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
             <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
             <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -99,15 +99,15 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
 
-          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="padding: 12px 14px; background:#EAF7EE; border:1px solid #BFE6CB; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Wallet Balance</div>
-              <div style="font-size:1.1rem;font-weight:800;color:#059669;" id="mobile-menu-balance">Rs.0.00</div>
+              <div style="font-size:0.75rem;color:#78716C;font-weight:600;">Wallet Balance</div>
+              <div style="font-size:1.1rem;font-weight:800;color:#166534;" id="mobile-menu-balance">Rs.0.00</div>
             </div>
             <a href="deposit.html" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;">+ Add Funds</a>
           </div>
@@ -118,7 +118,7 @@
             <a href="orders.html" class="mobile-link active"><span>📋</span> My Orders</a>
             <a href="refunds.html" class="mobile-link"><span>💸</span> Refunds</a>
             <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
-            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
             <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
             <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
             <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
@@ -135,7 +135,7 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
         <div>
           <h1 style="font-size:1.5rem;margin-bottom:4px;">My Orders History</h1>
-          <p style="font-size:0.875rem;color:#64748B;">Track real-time status, refills, and delivery updates for all your orders</p>
+          <p style="font-size:0.875rem;color:#78716C;">Track real-time status, refills, and delivery updates for all your orders</p>
         </div>
         <a href="dashboard.html" class="btn btn-primary" style="padding:9px 18px;font-size:0.85rem;">+ Place New Order</a>
       </div>
@@ -149,11 +149,11 @@
         </div>
         <div class="metric-card metric-card-completed">
           <div class="metric-label">Completed</div>
-          <div class="metric-value" id="count-completed" style="color:#10B981;">0</div>
+          <div class="metric-value" id="count-completed" style="color:#22A35A;">0</div>
         </div>
         <div class="metric-card metric-card-inprogress">
           <div class="metric-label">In Progress</div>
-          <div class="metric-value" id="count-inprogress" style="color:#059669;">0</div>
+          <div class="metric-value" id="count-inprogress" style="color:#166534;">0</div>
         </div>
         <div class="metric-card metric-card-pending">
           <div class="metric-label">Pending / Funds</div>
@@ -197,7 +197,7 @@
         </div>
 
         <!-- Orders Table -->
-        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #E2E8F0;">
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #EADFC8;">
           <table class="order-table" id="all-orders-table">
             <thead>
               <tr>
@@ -214,7 +214,7 @@
             </thead>
             <tbody id="all-orders-tbody">
               <tr>
-                <td colspan="9" style="text-align:center;padding:40px;color:#64748B;">
+                <td colspan="9" style="text-align:center;padding:40px;color:#78716C;">
                   <span class="status-pulse-dot" style="display:inline-block;margin-right:8px;vertical-align:middle;"></span>
                   Loading your orders from Cloudflare D1...
                 </td>
@@ -224,8 +224,8 @@
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:12px;">
-          <div style="font-size:0.8rem;color:#64748B;" id="orders-showing-text">Loading orders...</div>
-          <div style="font-size:0.8rem;color:#64748B;">Need a refill or refund? Reach out on <a href="https://t.me/instaji" target="_blank" rel="noopener" style="color:#0088CC;font-weight:700;">Telegram @instaji</a></div>
+          <div style="font-size:0.8rem;color:#78716C;" id="orders-showing-text">Loading orders...</div>
+          <div style="font-size:0.8rem;color:#78716C;">Need a refill or refund? Reach out on <a href="https://t.me/instaji" target="_blank" rel="noopener" style="color:#0088CC;font-weight:700;">Telegram @instaji</a></div>
         </div>
       </div>
     </main>
@@ -304,7 +304,7 @@
       var rawOrders = [];
 
       function getAuthToken() {
-        return localStorage.getItem('cheapest-smm_auth_token') || null;
+        return localStorage.getItem('boostbazaar_auth_token') || null;
       }
 
       // Sync wallet balance
@@ -329,7 +329,7 @@
       function renderOrders() {
         if (!tbody) return;
         if (!rawOrders.length) {
-          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:48px 20px;color:#64748B;"><div style="font-size:2rem;margin-bottom:8px;">📦</div><div style="font-weight:700;font-size:1.05rem;color:#1E293B;">No Orders Found</div><div style="font-size:0.85rem;margin-top:4px;">You have no orders yet. Place an order or connect your panel via Reseller API!</div><a href="dashboard.html" class="btn btn-primary" style="margin-top:14px;padding:7px 18px;font-size:0.825rem;display:inline-block;">+ Place New Order</a></td></tr>';
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:48px 20px;color:#78716C;"><div style="font-size:2rem;margin-bottom:8px;">📦</div><div style="font-weight:700;font-size:1.05rem;color:#292524;">No Orders Found</div><div style="font-size:0.85rem;margin-top:4px;">You have no orders yet. Place an order or connect your panel via Reseller API!</div><a href="dashboard.html" class="btn btn-primary" style="margin-top:14px;padding:7px 18px;font-size:0.825rem;display:inline-block;">+ Place New Order</a></td></tr>';
           var countText = document.getElementById('orders-showing-text');
           if (countText) countText.textContent = 'Showing 0 of 0 orders';
           return;
@@ -372,7 +372,7 @@
           if (o.status === 'PENDING_FUNDS') {
             statusBadge = '<span class="badge-status pending-funds" title="Order queued: waiting for wallet funds"><span class="status-pulse-dot" style="background:#D97706;width:7px;height:7px;display:inline-block;"></span> Pending Funds <span style="font-size:0.7rem;font-weight:600;opacity:0.85;">(Awaiting Balance)</span></span>';
           } else if (o.status === 'PROCESSING') {
-            statusBadge = '<span class="badge-status processing"><span class="status-pulse-dot" style="background:#059669;width:7px;height:7px;display:inline-block;"></span> Processing</span>';
+            statusBadge = '<span class="badge-status processing"><span class="status-pulse-dot" style="background:#166534;width:7px;height:7px;display:inline-block;"></span> Processing</span>';
           } else if (o.status === 'IN_PROGRESS') {
             statusBadge = '<span class="badge-status in-progress">▶ In Progress</span>';
           } else if (o.status === 'COMPLETED') {
@@ -396,7 +396,7 @@
           if (o.service_id) reorderParams.set('service', o.service_id);
           if (o.service_name) reorderParams.set('service_name', o.service_name);
           var reorderUrl = 'dashboard.html?' + reorderParams.toString();
-          var reorderBtn = '<a href="' + reorderUrl + '" class="btn btn-primary" style="padding:5px 11px;font-size:0.75rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;text-decoration:none;border-radius:6px;margin-right:6px;box-shadow:0 1px 2px rgba(5,150,105,0.2);" title="Reorder Service">&#8635; Reorder</a>';
+          var reorderBtn = '<a href="' + reorderUrl + '" class="btn btn-primary" style="padding:5px 11px;font-size:0.75rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;text-decoration:none;border-radius:6px;margin-right:6px;box-shadow:0 1px 2px rgba(22,101,52,0.2);" title="Reorder Service">&#8635; Reorder</a>';
           var secondaryBtn = (o.status === 'PENDING_FUNDS' ? '<a href="deposit.html" class="btn btn-ghost" style="padding:5px 9px;font-size:0.75rem;white-space:nowrap;color:#D97706;border:1px solid #FCD34D;">+ Add Funds</a>' : '<button class="btn btn-ghost" style="padding:5px 9px;font-size:0.75rem;" onclick="alert(\'Order #' + o.id + ' is ' + o.status + '\')">Details</button>');
 
           // Adaptive Refill Button Logic (Zero Extra Cloudflare Resource Overhead)
@@ -404,24 +404,24 @@
           if (o.refill_eligible) {
             var isCompleted = (o.status === 'COMPLETED' || o.status === 'PARTIAL');
             if (!isCompleted) {
-              refillBtn = '<button class="btn btn-refill-disabled" disabled style="padding:5px 9px;font-size:0.75rem;font-weight:600;background:#F8FAFC;color:#94A3B8;border:1px solid #E2E8F0;border-radius:6px;margin-right:6px;cursor:not-allowed;" title="Refill available 24 hours after completion">♻️ Refill</button>';
+              refillBtn = '<button class="btn btn-refill-disabled" disabled style="padding:5px 9px;font-size:0.75rem;font-weight:600;background:#FFF6E5;color:#A8A29E;border:1px solid #EADFC8;border-radius:6px;margin-right:6px;cursor:not-allowed;" title="Refill available 24 hours after completion">♻️ Refill</button>';
             } else if (o.refill_expired) {
-              refillBtn = '<button class="btn btn-refill-expired" disabled style="padding:5px 9px;font-size:0.75rem;font-weight:600;background:#F1F5F9;color:#94A3B8;border:1px solid #E2E8F0;border-radius:6px;margin-right:6px;cursor:not-allowed;" title="30-day refill warranty has expired">♻️ Expired</button>';
+              refillBtn = '<button class="btn btn-refill-expired" disabled style="padding:5px 9px;font-size:0.75rem;font-weight:600;background:#FDEEC9;color:#A8A29E;border:1px solid #EADFC8;border-radius:6px;margin-right:6px;cursor:not-allowed;" title="30-day refill warranty has expired">♻️ Expired</button>';
             } else if (o.refill_available_at) {
-              refillBtn = '<button class="btn btn-refill-timer" data-available-at="' + o.refill_available_at + '" data-order-id="' + o.id + '" disabled style="padding:5px 9px;font-size:0.75rem;font-weight:600;background:#F8FAFC;color:#64748B;border:1px solid #CBD5E1;border-radius:6px;margin-right:6px;cursor:not-allowed;" title="Refill cooldown active: unlocks 24 hours after completion/last refill"><span class="refill-timer-text">⏳ Refill</span></button>';
+              refillBtn = '<button class="btn btn-refill-timer" data-available-at="' + o.refill_available_at + '" data-order-id="' + o.id + '" disabled style="padding:5px 9px;font-size:0.75rem;font-weight:600;background:#FFF6E5;color:#78716C;border:1px solid #D8C9A3;border-radius:6px;margin-right:6px;cursor:not-allowed;" title="Refill cooldown active: unlocks 24 hours after completion/last refill"><span class="refill-timer-text">⏳ Refill</span></button>';
             } else if (o.refill_status === 'PENDING') {
               refillBtn = '<button class="btn btn-refill-pending" disabled style="padding:5px 9px;font-size:0.75rem;font-weight:600;background:#FEF3C7;color:#B45309;border:1px solid #FCD34D;border-radius:6px;margin-right:6px;cursor:not-allowed;" title="Refill request is currently in progress">🔄 Refilling...</button>';
             } else if (o.can_refill_now) {
-              refillBtn = '<button class="btn btn-refill-active" data-order-id="' + o.id + '" style="padding:5px 10px;font-size:0.75rem;font-weight:700;background:#10B981;color:#FFFFFF;border:none;border-radius:6px;margin-right:6px;cursor:pointer;box-shadow:0 1px 2px rgba(16,185,129,0.3);display:inline-flex;align-items:center;gap:3px;" title="Request instant drop refill">♻️ Refill</button>';
+              refillBtn = '<button class="btn btn-refill-active" data-order-id="' + o.id + '" style="padding:5px 10px;font-size:0.75rem;font-weight:700;background:#22A35A;color:#FFFFFF;border:none;border-radius:6px;margin-right:6px;cursor:pointer;box-shadow:0 1px 2px rgba(34,163,90,0.3);display:inline-flex;align-items:center;gap:3px;" title="Request instant drop refill">♻️ Refill</button>';
             }
           }
 
           html += '<tr data-status="' + statusKey + '" data-platform="' + plat + '">' +
-            '<td><span style="font-weight:800;color:#059669;">#' + o.id + '</span>' + sourceBadge + '</td>' +
-            '<td><div style="font-weight:600;color:#0F172A;">' + (o.service_name || 'Service #' + o.service_id) + '</div><div style="font-size:0.72rem;color:#64748B;">' + (o.created_at || 'Instant Dispatch') + '</div></td>' +
-            '<td><a href="' + linkClean + '" target="_blank" rel="noopener" style="color:#059669;font-size:0.8rem;text-decoration:underline;">' + linkShort + '</a></td>' +
+            '<td><span style="font-weight:800;color:#166534;">#' + o.id + '</span>' + sourceBadge + '</td>' +
+            '<td><div style="font-weight:600;color:#1C1917;">' + (o.service_name || 'Service #' + o.service_id) + '</div><div style="font-size:0.72rem;color:#78716C;">' + (o.created_at || 'Instant Dispatch') + '</div></td>' +
+            '<td><a href="' + linkClean + '" target="_blank" rel="noopener" style="color:#166534;font-size:0.8rem;text-decoration:underline;">' + linkShort + '</a></td>' +
             '<td style="font-weight:700;">' + parseInt(o.quantity || 0, 10).toLocaleString('en-IN') + '</td>' +
-            '<td style="font-weight:800;color:#0F172A;">' + chargeDisplay + '</td>' +
+            '<td style="font-weight:800;color:#1C1917;">' + chargeDisplay + '</td>' +
             '<td>' + (o.start_count || 0) + '</td>' +
             '<td>' + (o.remains !== undefined ? o.remains : o.quantity) + '</td>' +
             '<td>' + statusBadge + '</td>' +
@@ -454,11 +454,11 @@
             btn.className = 'btn btn-refill-active';
             btn.removeAttribute('disabled');
             btn.removeAttribute('data-available-at');
-            btn.style.background = '#10B981';
+            btn.style.background = '#22A35A';
             btn.style.color = '#FFFFFF';
             btn.style.border = 'none';
             btn.style.cursor = 'pointer';
-            btn.style.boxShadow = '0 1px 2px rgba(16,185,129,0.3)';
+            btn.style.boxShadow = '0 1px 2px rgba(34,163,90,0.3)';
             btn.style.fontWeight = '700';
             btn.innerHTML = '♻️ Refill';
             btn.title = 'Request instant drop refill';
@@ -521,9 +521,9 @@
             btn.setAttribute('disabled', 'true');
             btn.setAttribute('data-available-at', unlockIso);
             btn.setAttribute('data-order-id', String(orderId));
-            btn.style.background = '#F8FAFC';
-            btn.style.color = '#64748B';
-            btn.style.border = '1px solid #CBD5E1';
+            btn.style.background = '#FFF6E5';
+            btn.style.color = '#78716C';
+            btn.style.border = '1px solid #D8C9A3';
             btn.style.boxShadow = 'none';
             btn.style.cursor = 'not-allowed';
             btn.style.opacity = '1';
@@ -539,10 +539,10 @@
                 break;
               }
             }
-            if (window.CheapestSMMCache) window.CheapestSMMCache.set('cheapest-smm_orders_history', rawOrders);
+            if (window.BoostBazaarCache) window.BoostBazaarCache.set('boostbazaar_orders_history', rawOrders);
             try {
-              sessionStorage.setItem('cheapest-smm_orders_history', JSON.stringify(rawOrders));
-              localStorage.setItem('cheapest-smm_orders_history', JSON.stringify(rawOrders));
+              sessionStorage.setItem('boostbazaar_orders_history', JSON.stringify(rawOrders));
+              localStorage.setItem('boostbazaar_orders_history', JSON.stringify(rawOrders));
             } catch (_) {}
 
             updateRefillTimers();
@@ -607,10 +607,10 @@
         }
 
         // 1. Instantly render from cache with 0ms delay!
-        var cached = window.CheapestSMMCache ? window.CheapestSMMCache.getAny('cheapest-smm_orders_history') : null;
+        var cached = window.BoostBazaarCache ? window.BoostBazaarCache.getAny('boostbazaar_orders_history') : null;
         if (!cached) {
           try {
-            var raw = sessionStorage.getItem('cheapest-smm_orders_history') || localStorage.getItem('cheapest-smm_orders_history');
+            var raw = sessionStorage.getItem('boostbazaar_orders_history') || localStorage.getItem('boostbazaar_orders_history');
             if (raw) {
               var p = JSON.parse(raw);
               cached = (p && p.data !== undefined) ? p.data : p;
@@ -625,7 +625,7 @@
         }
 
         // 2. If fresh within 120 seconds, SKIP network fetch completely!
-        if (!force && window.CheapestSMMCache && window.CheapestSMMCache.isFresh('cheapest-smm_orders_history', 120000)) {
+        if (!force && window.BoostBazaarCache && window.BoostBazaarCache.isFresh('boostbazaar_orders_history', 120000)) {
           return;
         }
 
@@ -637,8 +637,8 @@
             var data = await res.json();
             if (data.success && Array.isArray(data.orders)) {
               rawOrders = data.orders;
-              if (window.CheapestSMMCache) {
-                window.CheapestSMMCache.set('cheapest-smm_orders_history', rawOrders);
+              if (window.BoostBazaarCache) {
+                window.BoostBazaarCache.set('boostbazaar_orders_history', rawOrders);
               }
               updateMetrics();
               renderOrders();

@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('cheapest-smm_auth_token');
-        var user = localStorage.getItem('cheapest-smm_user');
+        var token = localStorage.getItem('boostbazaar_auth_token');
+        var user = localStorage.getItem('boostbazaar_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>Refund History — CheapestSMM | Instant Wallet Credit Tracking</title>
-  <meta name="description" content="View all your instant automated refunds for cancelled orders and AI Reach campaigns on CheapestSMM." />
+  <title>Refund History — BoostBazaar | Instant Wallet Credit Tracking</title>
+  <meta name="description" content="View all your instant automated refunds for cancelled orders and AI Reach campaigns on BoostBazaar." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/refunds.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
 </head>
 <body>
   <div class="dashboard-layout">
@@ -50,7 +50,7 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
@@ -59,17 +59,17 @@
         <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
         <a href="refunds.html" class="sidebar-link active" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
         <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
-        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
         <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
         <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
         <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
         <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
       </nav>
       <div style="padding:12px 24px;margin-top:24px;">
-        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
-          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">Automated Wallet Credits</p>
+        <div style="background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#166534;margin-bottom:4px;">Automated Wallet Credits</p>
           <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Refunds are processed automatically and credited immediately to your wallet balance.</p>
-          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">Contact Support @instaji →</a>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#166534;">Contact Support @instaji →</a>
         </div>
       </div>
     </aside>
@@ -88,7 +88,7 @@
             <li><a href="dashboard-api.html" class="nav-link">API</a></li>
           </ul>
           <div class="nav-actions">
-            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <div class="balance-badge" id="balance-badge" style="background:#EAF7EE;color:#166534;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
             <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
             <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -98,15 +98,15 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
 
-          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="padding: 12px 14px; background:#EAF7EE; border:1px solid #BFE6CB; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Wallet Balance</div>
-              <div style="font-size:1.1rem;font-weight:800;color:#059669;" id="mobile-menu-balance">Rs.0.00</div>
+              <div style="font-size:0.75rem;color:#78716C;font-weight:600;">Wallet Balance</div>
+              <div style="font-size:1.1rem;font-weight:800;color:#166534;" id="mobile-menu-balance">Rs.0.00</div>
             </div>
             <a href="deposit.html" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;">+ Add Funds</a>
           </div>
@@ -117,7 +117,7 @@
             <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
             <a href="refunds.html" class="mobile-link active"><span>💸</span> Refunds</a>
             <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
-            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
             <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
             <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
             <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
@@ -134,7 +134,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
           <div>
             <h1 style="font-size:1.5rem;margin-bottom:4px;">Refund History</h1>
-            <p style="font-size:0.875rem;color:#64748B;">Audit trail of all instant wallet refunds for direct orders and AI Reach campaigns</p>
+            <p style="font-size:0.875rem;color:#78716C;">Audit trail of all instant wallet refunds for direct orders and AI Reach campaigns</p>
           </div>
           <div style="display:flex;gap:10px;">
             <a href="orders.html" class="btn btn-outline" style="padding:9px 16px;font-size:0.85rem;">View Orders</a>
@@ -144,13 +144,13 @@
 
         <!-- Quick Metrics Grid -->
         <div class="orders-metrics-grid" id="refunds-metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-          <div class="metric-card" style="border-left:3px solid #10B981;background:#F0FDF4;">
-            <div class="metric-label" style="color:#047857;">Total Refunded</div>
-            <div class="metric-value" id="stat-total-amount" style="color:#059669;">₹0.00</div>
+          <div class="metric-card" style="border-left:3px solid #22A35A;background:#F2FAF3;">
+            <div class="metric-label" style="color:#14532D;">Total Refunded</div>
+            <div class="metric-value" id="stat-total-amount" style="color:#166534;">₹0.00</div>
           </div>
-          <div class="metric-card" style="border-left:3px solid #10B981;">
-            <div class="metric-label" style="color:#047857;">Total Refund Events</div>
-            <div class="metric-value" id="stat-total-count" style="color:#059669;">0</div>
+          <div class="metric-card" style="border-left:3px solid #22A35A;">
+            <div class="metric-label" style="color:#14532D;">Total Refund Events</div>
+            <div class="metric-value" id="stat-total-count" style="color:#166534;">0</div>
           </div>
           <div class="metric-card" style="border-left:3px solid #6366F1;">
             <div class="metric-label" style="color:#4338CA;">Direct Orders</div>
@@ -174,13 +174,13 @@
             <div style="flex:1;min-width:260px;">
               <input type="text" id="refund-search-input" class="form-control" placeholder="Search by Refund ID, Order #, Campaign #, Service, or Link..." style="padding:9px 14px;font-size:0.875rem;" />
             </div>
-            <div style="font-size:0.825rem;color:#059669;font-weight:600;display:flex;align-items:center;gap:6px;padding:6px 12px;background:#ECFDF5;border-radius:8px;border:1px solid #A7F3D0;">
+            <div style="font-size:0.825rem;color:#166534;font-weight:600;display:flex;align-items:center;gap:6px;padding:6px 12px;background:#EAF7EE;border-radius:8px;border:1px solid #BFE6CB;">
               <span>⚡</span> 100% Instant Wallet Credit Guarantee
             </div>
           </div>
 
           <!-- Refunds Table -->
-          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #E2E8F0;">
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #EADFC8;">
             <table class="order-table" id="all-refunds-table">
               <thead>
                 <tr>
@@ -196,7 +196,7 @@
               </thead>
               <tbody id="all-refunds-tbody">
                 <tr>
-                  <td colspan="8" style="text-align:center;padding:40px;color:#64748B;">
+                  <td colspan="8" style="text-align:center;padding:40px;color:#78716C;">
                     <span class="status-pulse-dot" style="display:inline-block;margin-right:8px;vertical-align:middle;"></span>
                     Loading your refund records...
                   </td>
@@ -206,8 +206,8 @@
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:12px;">
-            <div style="font-size:0.8rem;color:#64748B;" id="refunds-showing-text">Loading refunds...</div>
-            <div style="font-size:0.8rem;color:#64748B;">Questions about a refund? Reach out on <a href="https://t.me/instaji" target="_blank" rel="noopener" style="color:#0088CC;font-weight:700;">Telegram @instaji</a></div>
+            <div style="font-size:0.8rem;color:#78716C;" id="refunds-showing-text">Loading refunds...</div>
+            <div style="font-size:0.8rem;color:#78716C;">Questions about a refund? Reach out on <a href="https://t.me/instaji" target="_blank" rel="noopener" style="color:#0088CC;font-weight:700;">Telegram @instaji</a></div>
           </div>
         </div>
       </main>
@@ -285,7 +285,7 @@
       var summaryStats = { total_refunded: 0, total_count: 0, direct_count: 0, campaign_count: 0 };
 
       function getAuthToken() {
-        return localStorage.getItem('cheapest-smm_auth_token') || null;
+        return localStorage.getItem('boostbazaar_auth_token') || null;
       }
 
       function syncBalance(force) {
@@ -343,7 +343,7 @@
         });
 
         if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:48px 20px;color:#64748B;"><div style="font-size:2rem;margin-bottom:8px;">💸</div><div style="font-weight:700;font-size:1.05rem;color:#1E293B;">No Refunds Found</div><div style="font-size:0.85rem;margin-top:4px;">No refund records match your search or filter.</div></td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:48px 20px;color:#78716C;"><div style="font-size:2rem;margin-bottom:8px;">💸</div><div style="font-weight:700;font-size:1.05rem;color:#292524;">No Refunds Found</div><div style="font-size:0.85rem;margin-top:4px;">No refund records match your search or filter.</div></td></tr>';
           var countText = document.getElementById('refunds-showing-text');
           if (countText) countText.textContent = 'Showing 0 refunds';
           return;
@@ -355,20 +355,20 @@
           var isCampaign = (r.type === 'AI_CAMPAIGN');
           var typeBadge = isCampaign
             ? '<span style="background:#EDE9FE;color:#6D28D9;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;"><span>🚀</span> Campaign #' + r.reference_id + '</span>'
-            : '<span style="background:#ECFDF5;color:#047857;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;"><span>📦</span> Order #' + r.reference_id + '</span>';
+            : '<span style="background:#EAF7EE;color:#14532D;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;"><span>📦</span> Order #' + r.reference_id + '</span>';
 
           var linkHtml = r.target_link
-            ? '<a href="' + escapeHtml(r.target_link) + '" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;word-break:break-all;font-size:0.75rem;display:block;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(r.target_link) + ' ↗</a>'
-            : '<span style="color:#94A3B8;font-size:0.75rem;">—</span>';
+            ? '<a href="' + escapeHtml(r.target_link) + '" target="_blank" rel="noopener" style="color:#166534;text-decoration:none;word-break:break-all;font-size:0.75rem;display:block;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(r.target_link) + ' ↗</a>'
+            : '<span style="color:#A8A29E;font-size:0.75rem;">—</span>';
 
           var refundFormatted = parseFloat(r.refund_amount || 0).toFixed(2);
 
           html += '<tr>' +
-            '<td style="white-space:nowrap;font-size:0.8rem;color:#475569;">' + formatDate(r.created_at) + '</td>' +
-            '<td style="font-weight:700;color:#0F172A;font-size:0.85rem;">#RF-' + r.id + '</td>' +
+            '<td style="white-space:nowrap;font-size:0.8rem;color:#57534E;">' + formatDate(r.created_at) + '</td>' +
+            '<td style="font-weight:700;color:#1C1917;font-size:0.85rem;">#RF-' + r.id + '</td>' +
             '<td>' + typeBadge + '</td>' +
             '<td>' +
-              '<div style="font-weight:600;color:#1E293B;font-size:0.85rem;max-width:320px;line-height:1.35;margin-bottom:2px;">' + escapeHtml(r.service_name || 'Standard Service') + '</div>' +
+              '<div style="font-weight:600;color:#292524;font-size:0.85rem;max-width:320px;line-height:1.35;margin-bottom:2px;">' + escapeHtml(r.service_name || 'Standard Service') + '</div>' +
               linkHtml +
             '</td>' +
             '<td style="font-size:0.8rem;color:#334155;">' +
@@ -376,11 +376,11 @@
               '<div style="color:#DC2626;font-size:0.75rem;">Remains: ' + (r.remains || 0).toLocaleString() + '</div>' +
             '</td>' +
             '<td>' +
-              '<span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:4px 10px;border-radius:8px;font-weight:800;font-size:0.9rem;display:inline-block;">+₹' + refundFormatted + '</span>' +
+              '<span style="background:#EAF7EE;color:#14532D;border:1px solid #BFE6CB;padding:4px 10px;border-radius:8px;font-weight:800;font-size:0.9rem;display:inline-block;">+₹' + refundFormatted + '</span>' +
             '</td>' +
-            '<td style="font-size:0.8rem;color:#475569;max-width:220px;line-height:1.35;">' + escapeHtml(r.reason || 'Auto-refunded') + '</td>' +
+            '<td style="font-size:0.8rem;color:#57534E;max-width:220px;line-height:1.35;">' + escapeHtml(r.reason || 'Auto-refunded') + '</td>' +
             '<td>' +
-              '<span style="background:#D1FAE5;color:#065F46;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:9999px;display:inline-flex;align-items:center;gap:3px;">✓ Credited</span>' +
+              '<span style="background:#D9EEDD;color:#065F46;font-weight:700;font-size:0.75rem;padding:3px 8px;border-radius:9999px;display:inline-flex;align-items:center;gap:3px;">✓ Credited</span>' +
             '</td>' +
           '</tr>';
         }

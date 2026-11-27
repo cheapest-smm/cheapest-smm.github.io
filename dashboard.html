@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('cheapest-smm_auth_token');
-        var user = localStorage.getItem('cheapest-smm_user');
+        var token = localStorage.getItem('boostbazaar_auth_token');
+        var user = localStorage.getItem('boostbazaar_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>Dashboard — CheapestSMM | Order SMM Services</title>
-  <meta name="description" content="Your CheapestSMM dashboard. Place orders for Instagram followers, YouTube views, TikTok likes, and all SMM services. Track order history and manage your balance." />
+  <title>Dashboard — BoostBazaar | Order SMM Services</title>
+  <meta name="description" content="Your BoostBazaar dashboard. Place orders for Instagram followers, YouTube views, TikTok likes, and all SMM services. Track order history and manage your balance." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/dashboard.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
   
 </head>
 <body>
@@ -51,26 +51,26 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
         <a href="dashboard.html" class="sidebar-link active" id="sidenav-dashboard"><span class="sidebar-icon">&#128187;</span> New Order</a>
-        <a href="ai-reach.html" class="sidebar-link" id="sidenav-ai-reach"><span class="sidebar-icon">&#128640;</span> AI Drip Feed <span style="background:#059669;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+        <a href="ai-reach.html" class="sidebar-link" id="sidenav-ai-reach"><span class="sidebar-icon">&#128640;</span> AI Drip Feed <span style="background:#166534;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
         <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
         <a href="refunds.html" class="sidebar-link" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
         <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
-        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
         <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
         <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
         <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
         <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
       </nav>
       <div style="padding:12px 24px;margin-top:24px;">
-        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
-          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">Need help?</p>
+        <div style="background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#166534;margin-bottom:4px;">Need help?</p>
           <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Our SMM guru support team is available 24/7 on Telegram.</p>
-          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">Contact on Telegram</a>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#166534;">Contact on Telegram</a>
         </div>
       </div>
     </aside>
@@ -80,7 +80,7 @@
         <nav class="nav-container">
           <ul class="nav-links" id="nav-links">
             <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
-            <li><a href="ai-reach.html" class="nav-link">AI Drip Feed <span style="background:#059669;color:#fff;font-size:0.6rem;padding:1px 5px;border-radius:999px;font-weight:700;vertical-align:middle;margin-left:2px;">BETA</span></a></li>
+            <li><a href="ai-reach.html" class="nav-link">AI Drip Feed <span style="background:#166534;color:#fff;font-size:0.6rem;padding:1px 5px;border-radius:999px;font-weight:700;vertical-align:middle;margin-left:2px;">BETA</span></a></li>
             <li><a href="dashboard-services.html" class="nav-link">Services</a></li>
             <li><a href="deposit.html" class="nav-link">Add Funds</a></li>
             <li><a href="refer.html" class="nav-link">Refer & Earn</a></li>
@@ -89,7 +89,7 @@
             <li><a href="dashboard-api.html" class="nav-link">API</a></li>
           </ul>
           <div class="nav-actions">
-            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <div class="balance-badge" id="balance-badge" style="background:#EAF7EE;color:#166534;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
             <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
             <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -99,26 +99,26 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
 
-          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="padding: 12px 14px; background:#EAF7EE; border:1px solid #BFE6CB; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Wallet Balance</div>
-              <div style="font-size:1.1rem;font-weight:800;color:#059669;" id="mobile-menu-balance">Rs.0.00</div>
+              <div style="font-size:0.75rem;color:#78716C;font-weight:600;">Wallet Balance</div>
+              <div style="font-size:1.1rem;font-weight:800;color:#166534;" id="mobile-menu-balance">Rs.0.00</div>
             </div>
             <a href="deposit.html" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;">+ Add Funds</a>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:12px;">
             <a href="dashboard.html" class="mobile-link active"><span>⚡</span> New Order</a>
-            <a href="ai-reach.html" class="mobile-link"><span>🚀</span> AI Drip Feed <span style="background:#059669;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+            <a href="ai-reach.html" class="mobile-link"><span>🚀</span> AI Drip Feed <span style="background:#166534;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
             <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
             <a href="refunds.html" class="mobile-link"><span>💸</span> Refunds</a>
             <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
-            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
             <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
             <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
             <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
@@ -134,13 +134,13 @@
       <main class="dashboard-main" id="dashboard-main">
       <div class="dashboard-header-block" style="margin-bottom:20px;">
         <h1 class="dashboard-title" style="font-size:1.5rem;margin-bottom:4px;">Place New Order</h1>
-        <p class="dashboard-subtitle" style="font-size:0.875rem;color:#94A3B8;">Order social media services from India's cheapest SMM panel</p>
+        <p class="dashboard-subtitle" style="font-size:0.875rem;color:#A8A29E;">Order social media services from India's cheapest SMM panel</p>
       </div>
 
       <div class="dashboard-top">
         <div class="balance-card">
           <div class="balance-info-wrap">
-            <div class="balance-label">Your CheapestSMM Balance</div>
+            <div class="balance-label">Your BoostBazaar Balance</div>
             <div class="balance-amount" id="dash-balance">Rs.0.00</div>
           </div>
           <div class="balance-action-wrap" style="margin-top:10px;">
@@ -154,7 +154,7 @@
           </div>
           <div class="metric-card">
             <div class="metric-label">Completed</div>
-            <div class="metric-value" id="dash-completed" style="color:#10B981;">0</div>
+            <div class="metric-value" id="dash-completed" style="color:#22A35A;">0</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Processing</div>
@@ -178,20 +178,20 @@
               <option value="">Select category first</option>
             </select>
           </div>
-          <div class="form-group" id="service-details-box" style="display:none;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+          <div class="form-group" id="service-details-box" style="display:none;background:#FFF6E5;border:1px solid #EADFC8;border-radius:10px;padding:12px 14px;margin-bottom:16px;">
             <div id="service-not-working-badge" style="display:none;margin-bottom:8px;">
               <span style="display:inline-flex;align-items:center;gap:4px;background:#FEE2E2;color:#DC2626;border:1px solid #FECACA;font-size:0.8rem;padding:4px 10px;border-radius:12px;font-weight:700;">⚠️ Not Working Currently</span>
             </div>
             <div id="service-very-slow-badge" style="display:none;margin-bottom:8px;">
               <span style="display:inline-flex;align-items:center;gap:4px;background:#FEE2E2;color:#DC2626;border:1px solid #FECACA;font-size:0.8rem;padding:4px 10px;border-radius:12px;font-weight:700;">⚠️ Very Slow</span>
             </div>
-            <div id="service-avg-time-wrap" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:0.85rem;color:#0F172A;font-weight:600;">
+            <div id="service-avg-time-wrap" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:0.85rem;color:#1C1917;font-weight:600;">
               <span>⚡ Average Time:</span>
               <span id="service-avg-time" style="color:#0284C7;font-weight:700;">—</span>
             </div>
             <div id="service-desc-wrap" style="display:none;">
-              <div style="font-size:0.75rem;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Description:</div>
-              <div id="service-description" style="font-size:0.82rem;color:#334155;line-height:1.5;white-space:pre-line;max-height:160px;overflow-y:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:6px;padding:8px 10px;"></div>
+              <div style="font-size:0.75rem;font-weight:700;color:#78716C;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Description:</div>
+              <div id="service-description" style="font-size:0.82rem;color:#334155;line-height:1.5;white-space:pre-line;max-height:160px;overflow-y:auto;background:#FFFFFF;border:1px solid #EADFC8;border-radius:6px;padding:8px 10px;"></div>
             </div>
           </div>
           <div class="form-group">
@@ -200,31 +200,31 @@
           </div>
           <div class="form-group" id="order-comments-group" style="display:none;">
             <label class="form-label" for="order-comments" style="display:flex;justify-content:space-between;align-items:center;">
-              <span>Custom Comments <span style="font-weight:400;color:#64748B;">(One per line)</span></span>
+              <span>Custom Comments <span style="font-weight:400;color:#78716C;">(One per line)</span></span>
               <span id="order-comments-count" style="font-size:0.75rem;color:#9333EA;font-weight:700;">0 comments</span>
             </label>
             <textarea class="form-control" id="order-comments" name="comments" rows="5" placeholder="Enter custom comments here...&#10;One comment per line&#10;Great clip! 🔥&#10;Love this edit! ❤️&#10;Awesome content!" style="font-size:0.875rem;line-height:1.5;resize:vertical;"></textarea>
-            <div style="font-size:0.75rem;color:#64748B;margin-top:4px;">Quantity is automatically counted from your custom comments.</div>
+            <div style="font-size:0.75rem;color:#78716C;margin-top:4px;">Quantity is automatically counted from your custom comments.</div>
           </div>
           <div class="order-form-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
             <div class="form-group">
               <label class="form-label" for="order-quantity">Quantity</label>
               <input class="form-control" type="number" id="order-quantity" name="quantity" placeholder="1000" min="1" required />
-              <div style="font-size:0.75rem;color:#94A3B8;margin-top:4px;" id="quantity-range">Min: — | Max: —</div>
+              <div style="font-size:0.75rem;color:#A8A29E;margin-top:4px;" id="quantity-range">Min: — | Max: —</div>
             </div>
             <div class="form-group">
               <label class="form-label">Estimated Cost</label>
-              <div class="form-control" style="background:#F8FAFC;cursor:default;" id="order-cost">Rs.0.00</div>
+              <div class="form-control" style="background:#FFF6E5;cursor:default;" id="order-cost">Rs.0.00</div>
             </div>
           </div>
           <div id="order-error" class="form-error hidden"></div>
-          <div id="order-success" style="display:none;background:#ECFDF5;color:#059669;border:1px solid #A7F3D0;border-radius:10px;padding:12px 14px;font-size:0.875rem;margin-top:8px;"></div>
+          <div id="order-success" style="display:none;background:#EAF7EE;color:#166534;border:1px solid #BFE6CB;border-radius:10px;padding:12px 14px;font-size:0.875rem;margin-top:8px;"></div>
           <button type="submit" class="btn btn-primary btn-lg" id="order-submit" style="margin-top:4px;width:100%;">Place Order</button>
           
-          <div style="margin-top:14px;padding:12px 14px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div style="margin-top:14px;padding:12px 14px;background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:1.15rem;">🚀</span>
-              <span style="font-size:0.85rem;font-weight:700;color:#1E293B;">Placing order for clipping? Try our AI Drip Feed</span>
+              <span style="font-size:0.85rem;font-weight:700;color:#292524;">Placing order for clipping? Try our AI Drip Feed</span>
             </div>
             <a href="ai-reach.html" class="btn btn-primary btn-sm" style="padding:7px 14px;font-size:0.8rem;font-weight:600;border-radius:8px;text-decoration:none;white-space:nowrap;">Open AI Drip Feed &rarr;</a>
           </div>
@@ -232,9 +232,9 @@
       </div>
 
       <div class="order-table-card" id="order-table-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #E2E8F0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #EADFC8;">
           <h2 style="font-size:1rem;">Recent Orders</h2>
-          <a href="orders.html" style="font-size:0.8rem;color:#059669;font-weight:600;">View All Orders →</a>
+          <a href="orders.html" style="font-size:0.8rem;color:#166534;font-weight:600;">View All Orders →</a>
         </div>
         <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="order-table" id="orders-table">
@@ -251,7 +251,7 @@
               </tr>
             </thead>
             <tbody id="orders-tbody">
-              <tr><td colspan="8" style="text-align:center;padding:32px;color:#94A3B8;font-size:0.875rem;">No orders yet. Place your first order above!</td></tr>
+              <tr><td colspan="8" style="text-align:center;padding:32px;color:#A8A29E;font-size:0.875rem;">No orders yet. Place your first order above!</td></tr>
             </tbody>
           </table>
         </div>

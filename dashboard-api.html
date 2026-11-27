@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('cheapest-smm_auth_token');
-        var user = localStorage.getItem('cheapest-smm_user');
+        var token = localStorage.getItem('boostbazaar_auth_token');
+        var user = localStorage.getItem('boostbazaar_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>API Access &amp; Documentation — CheapestSMM Dashboard</title>
-  <meta name="description" content="Integrate CheapestSMM's automated SMM panel REST API into your website, bot, or reseller script. View your API key and documentation." />
+  <title>API Access &amp; Documentation — BoostBazaar Dashboard</title>
+  <meta name="description" content="Integrate BoostBazaar's automated SMM panel REST API into your website, bot, or reseller script. View your API key and documentation." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/dashboard-api.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
   
 </head>
 <body>
@@ -51,7 +51,7 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
@@ -60,17 +60,17 @@
         <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
         <a href="refunds.html" class="sidebar-link" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
         <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
-        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
         <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
         <a href="dashboard-api.html" class="sidebar-link active" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
         <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
         <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
       </nav>
       <div style="padding:12px 24px;margin-top:24px;">
-        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
-          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">API Integration Help</p>
+        <div style="background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#166534;margin-bottom:4px;">API Integration Help</p>
           <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Need help connecting your custom script or panel? Contact our developer support.</p>
-          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">Developer Telegram &rarr;</a>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#166534;">Developer Telegram &rarr;</a>
         </div>
       </div>
     </aside>
@@ -89,7 +89,7 @@
             <li><a href="dashboard-api.html" class="nav-link active">API</a></li>
           </ul>
           <div class="nav-actions">
-            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <div class="balance-badge" id="balance-badge" style="background:#EAF7EE;color:#166534;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
             <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
             <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -99,15 +99,15 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
 
-          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="padding: 12px 14px; background:#EAF7EE; border:1px solid #BFE6CB; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Wallet Balance</div>
-              <div style="font-size:1.1rem;font-weight:800;color:#059669;" id="mobile-menu-balance">Rs.0.00</div>
+              <div style="font-size:0.75rem;color:#78716C;font-weight:600;">Wallet Balance</div>
+              <div style="font-size:1.1rem;font-weight:800;color:#166534;" id="mobile-menu-balance">Rs.0.00</div>
             </div>
             <a href="deposit.html" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;">+ Add Funds</a>
           </div>
@@ -118,7 +118,7 @@
             <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
             <a href="refunds.html" class="mobile-link"><span>💸</span> Refunds</a>
             <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
-            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
             <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
             <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
             <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
@@ -133,25 +133,25 @@
 
       <main class="dashboard-main" id="dashboard-main">
         <div style="margin-bottom:20px;">
-          <h1 style="font-size:1.5rem;font-weight:800;color:#0F172A;margin-bottom:4px;">Reseller API Access</h1>
-          <p style="font-size:0.875rem;color:#64748B;margin:0;">Connect your SMM store, automated bot, or web app directly to CheapestSMM via our standard v2 REST API</p>
+          <h1 style="font-size:1.5rem;font-weight:800;color:#1C1917;margin-bottom:4px;">Reseller API Access</h1>
+          <p style="font-size:0.875rem;color:#78716C;margin:0;">Connect your SMM store, automated bot, or web app directly to BoostBazaar via our standard v2 REST API</p>
         </div>
 
         <!-- Alert Notification Box -->
-        <div id="api-key-alert" style="display:none;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:0.875rem;"></div>
+        <div id="api-key-alert" style="display:none;background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:0.875rem;"></div>
 
         <!-- API Key Management Card -->
         <div class="api-key-banner">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
-              <span style="font-size:0.75rem;font-weight:700;color:#059669;text-transform:uppercase;letter-spacing:0.05em;">Authentication Credential</span>
-              <h2 style="font-size:1.15rem;font-weight:800;color:#0F172A;margin:2px 0 0 0;">Your Account API Key</h2>
+              <span style="font-size:0.75rem;font-weight:700;color:#166534;text-transform:uppercase;letter-spacing:0.05em;">Authentication Credential</span>
+              <h2 style="font-size:1.15rem;font-weight:800;color:#1C1917;margin:2px 0 0 0;">Your Account API Key</h2>
             </div>
             <div style="display:flex;gap:8px;">
               <button type="button" class="btn btn-ghost btn-sm" id="btn-regen-key" style="color:#DC2626;border-color:#FECACA;">Regenerate Key</button>
             </div>
           </div>
-          <p style="font-size:0.85rem;color:#64748B;margin:8px 0 0 0;">Keep this secret key safe. Include it in the POST body as <code>key</code> with all automated requests.</p>
+          <p style="font-size:0.85rem;color:#78716C;margin:8px 0 0 0;">Keep this secret key safe. Include it in the POST body as <code>key</code> with all automated requests.</p>
 
           <div class="api-key-input-row">
             <input type="text" class="api-key-field" id="api-key-input" readonly value="••••••••••••••••••••••••••••••••" />
@@ -160,10 +160,10 @@
           </div>
 
           <!-- Base URL Box -->
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid #EADFC8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-size:0.75rem;font-weight:700;color:#64748B;text-transform:uppercase;">API Base URL:</span>
-              <code style="background:#F1F5F9;padding:4px 10px;border-radius:6px;font-size:0.85rem;color:#0F172A;font-weight:600;" id="api-base-url-code">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
+              <span style="font-size:0.75rem;font-weight:700;color:#78716C;text-transform:uppercase;">API Base URL:</span>
+              <code style="background:#FDEEC9;padding:4px 10px;border-radius:6px;font-size:0.85rem;color:#1C1917;font-weight:600;" id="api-base-url-code">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
             </div>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-base-url" style="padding:6px 12px;font-size:0.75rem;">Copy URL</button>
           </div>
@@ -173,13 +173,13 @@
         <div class="api-stats-grid">
           <div class="api-stat-card">
             <div class="api-stat-label">API Status</div>
-            <div class="api-stat-val" style="color:#10B981;display:flex;align-items:center;gap:6px;">
+            <div class="api-stat-val" style="color:#22A35A;display:flex;align-items:center;gap:6px;">
               <span class="status-pulse-dot" style="position:static;display:inline-block;"></span> Active &amp; Ready
             </div>
           </div>
           <div class="api-stat-card">
             <div class="api-stat-label">Pricing Tier</div>
-            <div class="api-stat-val" style="color:#059669;">VIP Reseller</div>
+            <div class="api-stat-val" style="color:#166534;">VIP Reseller</div>
           </div>
           <div class="api-stat-card">
             <div class="api-stat-label">Rate Limit</div>
@@ -190,8 +190,8 @@
         <!-- Code Snippet Examples Tabs -->
         <div style="margin-bottom:28px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h2 style="font-size:1.15rem;font-weight:800;color:#0F172A;margin:0;">Quick Integration Code Examples</h2>
-            <span style="font-size:0.8rem;color:#64748B;">Select your language:</span>
+            <h2 style="font-size:1.15rem;font-weight:800;color:#1C1917;margin:0;">Quick Integration Code Examples</h2>
+            <span style="font-size:0.8rem;color:#78716C;">Select your language:</span>
           </div>
 
           <div class="code-tabs-header">
@@ -296,16 +296,16 @@ createOrder();</pre>
         </div>
 
         <!-- Full Endpoints Reference Documentation -->
-        <h2 style="font-size:1.25rem;font-weight:800;color:#0F172A;margin-bottom:16px;">Full API Endpoint Reference</h2>
+        <h2 style="font-size:1.25rem;font-weight:800;color:#1C1917;margin-bottom:16px;">Full API Endpoint Reference</h2>
 
         <!-- Endpoint 1: Add Order -->
         <div class="api-doc-card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
             <span class="api-endpoint-badge method-post-pill">POST</span>
-            <code style="font-size:0.95rem;font-weight:700;color:#0F172A;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
-            <span style="font-size:0.8rem;color:#64748B;margin-left:auto;">action: <strong>add</strong></span>
+            <code style="font-size:0.95rem;font-weight:700;color:#1C1917;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
+            <span style="font-size:0.8rem;color:#78716C;margin-left:auto;">action: <strong>add</strong></span>
           </div>
-          <p style="font-size:0.85rem;color:#475569;margin-bottom:12px;">Place a single order for any service in our catalog.</p>
+          <p style="font-size:0.85rem;color:#57534E;margin-bottom:12px;">Place a single order for any service in our catalog.</p>
 
           <table class="param-table">
             <thead>
@@ -344,9 +344,9 @@ createOrder();</pre>
             </tbody>
           </table>
 
-          <div style="margin-top:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px;font-size:0.8rem;">
-            <strong style="color:#0F172A;">Success Response (JSON):</strong>
-            <code style="display:block;margin-top:6px;color:#059669;">{"order": 89412}</code>
+          <div style="margin-top:14px;background:#FFF6E5;border:1px solid #EADFC8;border-radius:10px;padding:12px;font-size:0.8rem;">
+            <strong style="color:#1C1917;">Success Response (JSON):</strong>
+            <code style="display:block;margin-top:6px;color:#166534;">{"order": 89412}</code>
           </div>
         </div>
 
@@ -354,10 +354,10 @@ createOrder();</pre>
         <div class="api-doc-card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
             <span class="api-endpoint-badge method-post-pill">POST</span>
-            <code style="font-size:0.95rem;font-weight:700;color:#0F172A;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
-            <span style="font-size:0.8rem;color:#64748B;margin-left:auto;">action: <strong>status</strong></span>
+            <code style="font-size:0.95rem;font-weight:700;color:#1C1917;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
+            <span style="font-size:0.8rem;color:#78716C;margin-left:auto;">action: <strong>status</strong></span>
           </div>
-          <p style="font-size:0.85rem;color:#475569;margin-bottom:12px;">Check current status, start count, remaining count, and cost of an existing order.</p>
+          <p style="font-size:0.85rem;color:#57534E;margin-bottom:12px;">Check current status, start count, remaining count, and cost of an existing order.</p>
 
           <table class="param-table">
             <thead>
@@ -386,9 +386,9 @@ createOrder();</pre>
             </tbody>
           </table>
 
-          <div style="margin-top:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px;font-size:0.8rem;">
-            <strong style="color:#0F172A;">Success Response (JSON):</strong>
-            <code style="display:block;margin-top:6px;color:#059669;">{
+          <div style="margin-top:14px;background:#FFF6E5;border:1px solid #EADFC8;border-radius:10px;padding:12px;font-size:0.8rem;">
+            <strong style="color:#1C1917;">Success Response (JSON):</strong>
+            <code style="display:block;margin-top:6px;color:#166534;">{
   "charge": "89.00",
   "start_count": "1520",
   "status": "In progress",
@@ -402,10 +402,10 @@ createOrder();</pre>
         <div class="api-doc-card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
             <span class="api-endpoint-badge method-post-pill">POST</span>
-            <code style="font-size:0.95rem;font-weight:700;color:#0F172A;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
-            <span style="font-size:0.8rem;color:#64748B;margin-left:auto;">action: <strong>services</strong></span>
+            <code style="font-size:0.95rem;font-weight:700;color:#1C1917;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
+            <span style="font-size:0.8rem;color:#78716C;margin-left:auto;">action: <strong>services</strong></span>
           </div>
-          <p style="font-size:0.85rem;color:#475569;margin-bottom:12px;">Retrieve full live list of services, rates, min/max quantities, and refill availability.</p>
+          <p style="font-size:0.85rem;color:#57534E;margin-bottom:12px;">Retrieve full live list of services, rates, min/max quantities, and refill availability.</p>
 
           <table class="param-table">
             <thead>
@@ -434,10 +434,10 @@ createOrder();</pre>
         <div class="api-doc-card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
             <span class="api-endpoint-badge method-post-pill">POST</span>
-            <code style="font-size:0.95rem;font-weight:700;color:#0F172A;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
-            <span style="font-size:0.8rem;color:#64748B;margin-left:auto;">action: <strong>balance</strong></span>
+            <code style="font-size:0.95rem;font-weight:700;color:#1C1917;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
+            <span style="font-size:0.8rem;color:#78716C;margin-left:auto;">action: <strong>balance</strong></span>
           </div>
-          <p style="font-size:0.85rem;color:#475569;margin-bottom:12px;">Check your current available CheapestSMM wallet balance in INR.</p>
+          <p style="font-size:0.85rem;color:#57534E;margin-bottom:12px;">Check your current available BoostBazaar wallet balance in INR.</p>
 
           <table class="param-table">
             <thead>
@@ -469,7 +469,7 @@ createOrder();</pre>
   <div class="svc-modal-overlay" id="regen-modal-overlay">
     <div class="svc-modal-box">
       <h2 style="font-size:1.2rem;font-weight:800;color:#DC2626;margin:0 0 10px 0;">Regenerate API Key?</h2>
-      <p style="font-size:0.85rem;color:#475569;line-height:1.5;margin-bottom:16px;">
+      <p style="font-size:0.85rem;color:#57534E;line-height:1.5;margin-bottom:16px;">
         Warning: Generating a new API key will immediately invalidate your old key. Any third-party panels or automated bots using the current key will stop functioning until updated.
       </p>
       <div style="display:flex;gap:10px;">

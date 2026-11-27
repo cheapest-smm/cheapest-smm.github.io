@@ -7,7 +7,7 @@
         var params = new URLSearchParams(window.location.search);
         if (params.get('bypass') === 'instaji') {
           document.cookie = "admin_bypass=instaji; path=/; max-age=604800; SameSite=Lax";
-          var token = localStorage.getItem('cheapest-smm_auth_token');
+          var token = localStorage.getItem('boostbazaar_auth_token');
           window.location.replace(token ? 'dashboard.html' : 'index.html');
         }
       } catch (_) {}
@@ -15,8 +15,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Under Maintenance — CheapestSMM</title>
-  <meta name="description" content="CheapestSMM is currently undergoing scheduled infrastructure upgrades. All in-progress orders, funds, and data are 100% safe. Back within 1 hour." />
+  <title>Under Maintenance — BoostBazaar</title>
+  <meta name="description" content="BoostBazaar is currently undergoing scheduled infrastructure upgrades. All in-progress orders, funds, and data are 100% safe. Back within 1 hour." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,19 +35,19 @@
 
     :root {
       --bg: #FFFFFF;
-      --bg-alt: #F8FAFC;
-      --text: #0F172A;
-      --text-muted: #475569;
-      --text-dim: #94A3B8;
-      --primary: #059669;
-      --primary-hover: #047857;
-      --border: #E2E8F0;
-      --border-soft: #F1F5F9;
+      --bg-alt: #FFF6E5;
+      --text: #1C1917;
+      --text-muted: #57534E;
+      --text-dim: #A8A29E;
+      --primary: #166534;
+      --primary-hover: #14532D;
+      --border: #EADFC8;
+      --border-soft: #FDEEC9;
     }
 
     html, body {
       min-height: 100vh;
-      background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(5, 150, 105, 0.08) 0%, rgba(6, 182, 212, 0.03) 45%, #FFFFFF 100%);
+      background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(22, 101, 52, 0.08) 0%, rgba(6, 182, 212, 0.03) 45%, #FFFFFF 100%);
       color: var(--text);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -88,9 +88,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #ECFDF5;
-      color: #1E40AF;
-      border: 1px solid #A7F3D0;
+      background: #EAF7EE;
+      color: #14532D;
+      border: 1px solid #BFE6CB;
       padding: 6px 14px;
       border-radius: 9999px;
       font-size: 0.8rem;
@@ -99,15 +99,15 @@
     .pulse-dot {
       width: 8px;
       height: 8px;
-      background: #059669;
+      background: #166534;
       border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
+      box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.7);
       animation: pulse 1.8s infinite;
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(22, 101, 52, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 101, 52, 0); }
     }
 
     /* Full-Page Hero Canvas (No boxed card container) */
@@ -139,7 +139,7 @@
     .maint-sub-heading {
       font-size: clamp(1.2rem, 2.2vw, 1.6rem);
       font-weight: 700;
-      color: #1E3A8A;
+      color: #14532D;
       margin-bottom: 14px;
       letter-spacing: -0.02em;
     }
@@ -154,8 +154,8 @@
 
     /* System Upgrade Status & Timer Box */
     .eta-box {
-      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-      border: 1px solid #A7F3D0;
+      background: linear-gradient(135deg, #EAF7EE 0%, #D9EEDD 100%);
+      border: 1px solid #BFE6CB;
       border-radius: 16px;
       padding: 16px 24px;
       margin-bottom: 40px;
@@ -165,7 +165,7 @@
       gap: 16px;
       width: 100%;
       max-width: 680px;
-      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.06);
+      box-shadow: 0 4px 14px rgba(22, 101, 52, 0.06);
     }
     .eta-label {
       text-align: left;
@@ -173,22 +173,22 @@
     .eta-label-title {
       font-size: 0.88rem;
       font-weight: 800;
-      color: #1E40AF;
+      color: #14532D;
     }
     .eta-label-sub {
       font-size: 0.78rem;
-      color: #059669;
+      color: #166534;
     }
     .eta-timer {
       font-family: 'JetBrains Mono', monospace;
       font-size: 1.45rem;
       font-weight: 800;
-      color: #1E3A8A;
+      color: #14532D;
       font-variant-numeric: tabular-nums;
       background: #FFFFFF;
       padding: 8px 18px;
       border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.12);
+      box-shadow: 0 2px 8px rgba(22, 101, 52, 0.12);
       letter-spacing: 0.04em;
     }
 
@@ -205,7 +205,7 @@
 
     .safety-card {
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #EADFC8;
       border-radius: 18px;
       padding: 24px 20px;
       transition: all 0.2s ease;
@@ -215,7 +215,7 @@
       gap: 12px;
     }
     .safety-card:hover {
-      border-color: #CBD5E1;
+      border-color: #D8C9A3;
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
@@ -236,14 +236,14 @@
       flex-shrink: 0;
     }
     .icon-orders {
-      background: #ECFDF5;
-      color: #059669;
-      border: 1px solid #D1FAE5;
+      background: #EAF7EE;
+      color: #166534;
+      border: 1px solid #D9EEDD;
     }
     .icon-funds {
-      background: #ECFDF5;
-      color: #059669;
-      border: 1px solid #A7F3D0;
+      background: #EAF7EE;
+      color: #166534;
+      border: 1px solid #BFE6CB;
     }
     .icon-time {
       background: #FEF3C7;
@@ -276,7 +276,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: #059669;
+      background: #166534;
       color: #FFFFFF;
       font-weight: 700;
       padding: 13px 26px;
@@ -284,14 +284,14 @@
       font-size: 0.9rem;
       text-decoration: none;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.28);
+      box-shadow: 0 4px 16px rgba(22, 101, 52, 0.28);
       border: none;
       cursor: pointer;
     }
     .btn-tg:hover {
       background: var(--primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.38);
+      box-shadow: 0 6px 20px rgba(22, 101, 52, 0.38);
     }
     .btn-refresh {
       display: inline-flex;
@@ -299,8 +299,8 @@
       justify-content: center;
       gap: 6px;
       background: #FFFFFF;
-      color: #475569;
-      border: 1px solid #CBD5E1;
+      color: #57534E;
+      border: 1px solid #D8C9A3;
       font-weight: 600;
       padding: 13px 24px;
       border-radius: 999px;
@@ -310,9 +310,9 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
     .btn-refresh:hover {
-      background: #F8FAFC;
-      border-color: #94A3B8;
-      color: #0F172A;
+      background: #FFF6E5;
+      border-color: #A8A29E;
+      color: #1C1917;
     }
 
     /* Footer */
@@ -359,7 +359,7 @@
   <header class="top-nav">
     <a href="index.html" class="nav-logo">
       <span class="bolt">&#9889;</span>
-      <span>Quick<span class="accent">Smm</span></span>
+      <span>Boost<span class="accent">Bazaar</span></span>
     </a>
 
     <div class="status-badge">
@@ -375,7 +375,7 @@
       Under <span class="accent-text">Maintenance</span>.
     </h1>
 
-    <h2 class="maint-sub-heading">We're Upgrading CheapestSMM to Serve You Better</h2>
+    <h2 class="maint-sub-heading">We're Upgrading BoostBazaar to Serve You Better</h2>
 
     <p class="maint-subtitle">
       We are currently performing major infrastructure upgrades to enhance overall service quality, instant order delivery speed, server capacity, and system performance across all platforms.
@@ -447,7 +447,7 @@
   </main>
 
   <footer class="maint-footer">
-    &copy; <span id="year">2026</span> CheapestSMM. All rights reserved. &bull; India's Cheapest &amp; Fastest SMM Infrastructure
+    &copy; <span id="year">2026</span> BoostBazaar. All rights reserved. &bull; India's Cheapest &amp; Fastest SMM Infrastructure
   </footer>
 
   <script>
@@ -456,9 +456,9 @@
     // Live countdown timer reset to 1 hour
     (function() {
       // Clear legacy timer key to guarantee clean 1-hour reset
-      try { localStorage.removeItem('cheapest-smm_maint_start'); } catch(_) {}
+      try { localStorage.removeItem('boostbazaar_maint_start'); } catch(_) {}
 
-      var storageKey = 'cheapest-smm_maint_reset_1hr_epoch';
+      var storageKey = 'boostbazaar_maint_reset_1hr_epoch';
       var storedStart = localStorage.getItem(storageKey);
       var now = Date.now();
       if (!storedStart || isNaN(parseInt(storedStart, 10))) {

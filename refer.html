@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('cheapest-smm_auth_token');
-        var user = localStorage.getItem('cheapest-smm_user');
+        var token = localStorage.getItem('boostbazaar_auth_token');
+        var user = localStorage.getItem('boostbazaar_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>Refer & Earn ₹50 — CheapestSMM</title>
-  <meta name="description" content="Invite your friends to CheapestSMM and earn ₹50 for every referred user who spends ₹200. Withdraw instantly to any UPI ID." />
+  <title>Refer & Earn ₹50 — BoostBazaar</title>
+  <meta name="description" content="Invite your friends to BoostBazaar and earn ₹50 for every referred user who spends ₹200. Withdraw instantly to any UPI ID." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/refer.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,19 +42,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
 
   <style>
     /* Refer & Earn Page Dedicated Bright Styling */
     .refer-hero-card {
-      background: linear-gradient(135deg, #1E40AF 0%, #059669 50%, #10B981 100%);
+      background: linear-gradient(135deg, #14532D 0%, #166534 50%, #22A35A 100%);
       color: #FFFFFF;
       border-radius: 20px;
       padding: 30px;
       margin-bottom: 24px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 16px 40px -12px rgba(5, 150, 105, 0.35);
+      box-shadow: 0 16px 40px -12px rgba(22, 101, 52, 0.35);
     }
     .refer-hero-card::after {
       content: '';
@@ -87,10 +87,10 @@
       margin-bottom: 24px;
     }
     .refer-hero-card .btn-copy-ref {
-      color: #1E40AF !important;
+      color: #14532D !important;
     }
     .refer-hero-card .btn-copy-ref * {
-      color: #1E40AF !important;
+      color: #14532D !important;
     }
     .refer-hero-card .btn-share-whatsapp {
       color: #FFFFFF !important;
@@ -131,7 +131,7 @@
     }
     .btn-copy-ref {
       background: #FFFFFF;
-      color: #1E40AF;
+      color: #14532D;
       font-weight: 700;
       border: none;
       border-radius: 10px;
@@ -144,7 +144,7 @@
       gap: 6px;
     }
     .btn-copy-ref:hover {
-      background: #F1F5F9;
+      background: #FDEEC9;
       transform: translateY(-1px);
     }
     .btn-share-whatsapp {
@@ -177,7 +177,7 @@
     }
     .refer-step-card {
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #EADFC8;
       border-radius: 16px;
       padding: 18px;
       display: flex;
@@ -189,8 +189,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: #ECFDF5;
-      color: #059669;
+      background: #EAF7EE;
+      color: #166534;
       font-weight: 800;
       font-size: 0.95rem;
       display: flex;
@@ -201,12 +201,12 @@
     .refer-step-title {
       font-size: 0.875rem;
       font-weight: 700;
-      color: #0F172A;
+      color: #1C1917;
       margin-bottom: 3px;
     }
     .refer-step-desc {
       font-size: 0.775rem;
-      color: #64748B;
+      color: #78716C;
       line-height: 1.4;
     }
 
@@ -224,7 +224,7 @@
     }
     .refer-stat-card {
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #EADFC8;
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
@@ -232,12 +232,12 @@
     }
     .refer-stat-card.highlight {
       border-color: #86EFAC;
-      background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%);
+      background: linear-gradient(180deg, #F2FAF3 0%, #FFFFFF 100%);
     }
     .refer-stat-label {
       font-size: 0.8rem;
       font-weight: 600;
-      color: #64748B;
+      color: #78716C;
       margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -245,17 +245,17 @@
     .refer-stat-val {
       font-size: 1.6rem;
       font-weight: 800;
-      color: #0F172A;
+      color: #1C1917;
       letter-spacing: -0.02em;
     }
     .refer-stat-val.green {
-      color: #10B981;
+      color: #22A35A;
     }
     .refer-stat-val.blue {
-      color: #059669;
+      color: #166534;
     }
     .btn-withdraw-upi {
-      background: #10B981;
+      background: #22A35A;
       color: #FFFFFF;
       border: none;
       font-weight: 700;
@@ -272,7 +272,7 @@
       justify-content: center;
     }
     .btn-withdraw-upi:hover:not(:disabled) {
-      background: #059669;
+      background: #166534;
       transform: translateY(-1px);
     }
     .btn-withdraw-upi:disabled {
@@ -283,7 +283,7 @@
     /* Table & Progress Styling */
     .refer-section-card {
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #EADFC8;
       border-radius: 18px;
       padding: 22px;
       margin-bottom: 24px;
@@ -300,11 +300,11 @@
     .refer-section-title {
       font-size: 1.15rem;
       font-weight: 800;
-      color: #0F172A;
+      color: #1C1917;
     }
     .refer-table-wrap {
       overflow-x: auto;
-      border: 1px solid #F1F5F9;
+      border: 1px solid #FDEEC9;
       border-radius: 12px;
     }
     .refer-table {
@@ -314,19 +314,19 @@
       font-size: 0.875rem;
     }
     .refer-table th {
-      background: #F8FAFC;
-      color: #475569;
+      background: #FFF6E5;
+      color: #57534E;
       font-weight: 700;
       padding: 12px 14px;
-      border-bottom: 1px solid #E2E8F0;
+      border-bottom: 1px solid #EADFC8;
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
     .refer-table td {
       padding: 14px;
-      border-bottom: 1px solid #F1F5F9;
-      color: #1E293B;
+      border-bottom: 1px solid #FDEEC9;
+      color: #292524;
       vertical-align: middle;
     }
     .refer-table tr:last-child td {
@@ -339,27 +339,27 @@
     }
     .spend-progress-bar {
       height: 7px;
-      background: #E2E8F0;
+      background: #EADFC8;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 4px;
     }
     .spend-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #10B981 0%, #10B981 100%);
+      background: linear-gradient(90deg, #22A35A 0%, #22A35A 100%);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
     .spend-progress-text {
       font-size: 0.75rem;
-      color: #64748B;
+      color: #78716C;
       font-weight: 600;
     }
 
     .badge-qualified {
-      background: #ECFDF5;
-      color: #059669;
-      border: 1px solid #A7F3D0;
+      background: #EAF7EE;
+      color: #166534;
+      border: 1px solid #BFE6CB;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.75rem;
@@ -369,9 +369,9 @@
       gap: 4px;
     }
     .badge-pending {
-      background: #ECFDF5;
-      color: #059669;
-      border: 1px solid #A7F3D0;
+      background: #EAF7EE;
+      color: #166534;
+      border: 1px solid #BFE6CB;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.75rem;
@@ -415,7 +415,7 @@
     }
     .ref-modal-card {
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #EADFC8;
       border-radius: 20px;
       padding: 28px;
       width: 100%;
@@ -437,13 +437,13 @@
     .ref-modal-title {
       font-size: 1.25rem;
       font-weight: 800;
-      color: #0F172A;
+      color: #1C1917;
     }
     .ref-modal-close {
       background: transparent;
       border: none;
       font-size: 1.5rem;
-      color: #64748B;
+      color: #78716C;
       cursor: pointer;
       padding: 4px;
       line-height: 1;
@@ -451,7 +451,7 @@
     .empty-state-box {
       text-align: center;
       padding: 40px 20px;
-      color: #64748B;
+      color: #78716C;
     }
     .empty-state-icon {
       font-size: 2.5rem;
@@ -607,26 +607,26 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
         <a href="dashboard.html" class="sidebar-link" id="sidenav-dashboard"><span class="sidebar-icon">&#128187;</span> New Order</a>
-        <a href="ai-reach.html" class="sidebar-link" id="sidenav-ai-reach"><span class="sidebar-icon">&#128640;</span> AI Drip Feed <span style="background:#059669;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+        <a href="ai-reach.html" class="sidebar-link" id="sidenav-ai-reach"><span class="sidebar-icon">&#128640;</span> AI Drip Feed <span style="background:#166534;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
         <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
         <a href="refunds.html" class="sidebar-link" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
         <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
-        <a href="refer.html" class="sidebar-link active" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="refer.html" class="sidebar-link active" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
         <a href="dashboard-services.html" class="sidebar-link" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
         <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
         <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
         <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
       </nav>
       <div style="padding:12px 24px;margin-top:24px;">
-        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
-          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">Telegram Support</p>
+        <div style="background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#166534;margin-bottom:4px;">Telegram Support</p>
           <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Need instant assistance or withdrawal query? Message our 24/7 Telegram support.</p>
-          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">@instaji →</a>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#166534;">@instaji →</a>
         </div>
       </div>
     </aside>
@@ -645,7 +645,7 @@
             <li><a href="dashboard-api.html" class="nav-link">API</a></li>
           </ul>
           <div class="nav-actions">
-            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <div class="balance-badge" id="balance-badge" style="background:#EAF7EE;color:#166534;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
             <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
             <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -655,24 +655,24 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
-          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="padding: 12px 14px; background:#EAF7EE; border:1px solid #BFE6CB; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-size:0.75rem; color:#64748B; font-weight:600;">Wallet Balance</div>
-              <div id="drawer-balance-val" style="font-size:1.1rem; color:#1E40AF; font-weight:800;">Rs.0.00</div>
+              <div style="font-size:0.75rem; color:#78716C; font-weight:600;">Wallet Balance</div>
+              <div id="drawer-balance-val" style="font-size:1.1rem; color:#14532D; font-weight:800;">Rs.0.00</div>
             </div>
             <a href="deposit.html" class="btn btn-primary btn-sm" style="padding:6px 14px; font-size:0.75rem;">+ Add Funds</a>
           </div>
           <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:12px;">
             <a href="dashboard.html" class="mobile-link"><span>⚡</span> New Order</a>
-            <a href="ai-reach.html" class="mobile-link"><span>🚀</span> AI Drip Feed <span style="background:#059669;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
+            <a href="ai-reach.html" class="mobile-link"><span>🚀</span> AI Drip Feed <span style="background:#166534;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">BETA</span></a>
             <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
             <a href="refunds.html" class="mobile-link"><span>💸</span> Refunds</a>
             <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
-            <a href="refer.html" class="mobile-link active"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="refer.html" class="mobile-link active"><span>🎁</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
             <a href="dashboard-services.html" class="mobile-link"><span>⭐</span> Service Catalog</a>
             <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
             <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
@@ -689,11 +689,11 @@
         <!-- Hero Card -->
         <div class="refer-hero-card">
           <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);color:#FFFFFF !important;padding:4px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;margin-bottom:12px;">
-            <span>🎁</span> CheapestSMM Affiliate Program
+            <span>🎁</span> BoostBazaar Affiliate Program
           </div>
           <h1 class="refer-hero-title" style="color:#FFFFFF !important;">Refer Friends & Earn ₹50 Cash</h1>
           <p class="refer-hero-desc" style="color:#FFFFFF !important;opacity:0.95;">
-            Share your unique referral link. Whenever your invited friend spends ₹200 or more on CheapestSMM, you automatically get ₹50 cash in your referral balance — withdrawable directly to your UPI ID!
+            Share your unique referral link. Whenever your invited friend spends ₹200 or more on BoostBazaar, you automatically get ₹50 cash in your referral balance — withdrawable directly to your UPI ID!
           </p>
 
           <div class="refer-link-box">
@@ -770,7 +770,7 @@
           <div class="refer-section-header">
             <div>
               <h2 class="refer-section-title">Referred Friends Progress</h2>
-              <p style="font-size:0.8rem;color:#64748B;margin-top:2px;">Track your invited friends' order spend and qualification progress towards ₹200</p>
+              <p style="font-size:0.8rem;color:#78716C;margin-top:2px;">Track your invited friends' order spend and qualification progress towards ₹200</p>
             </div>
             <button class="btn btn-ghost btn-sm" id="btn-refresh-stats" style="font-size:0.8rem;padding:6px 12px;">
               🔄 Refresh
@@ -805,7 +805,7 @@
           <div class="refer-section-header">
             <div>
               <h2 class="refer-section-title">UPI Withdrawal History</h2>
-              <p style="font-size:0.8rem;color:#64748B;margin-top:2px;">Recent withdrawal requests processed to your UPI address</p>
+              <p style="font-size:0.8rem;color:#78716C;margin-top:2px;">Recent withdrawal requests processed to your UPI address</p>
             </div>
           </div>
 
@@ -843,12 +843,12 @@
         <button class="ref-modal-close" id="btn-close-withdraw">&times;</button>
       </div>
 
-      <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Available Referral Earnings</div>
-          <div id="modal-available-balance" style="font-size:1.15rem;font-weight:800;color:#1E40AF;">₹0.00</div>
+          <div style="font-size:0.75rem;color:#78716C;font-weight:600;">Available Referral Earnings</div>
+          <div id="modal-available-balance" style="font-size:1.15rem;font-weight:800;color:#14532D;">₹0.00</div>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-set-max" style="font-size:0.75rem;padding:4px 10px;background:#FFFFFF;border:1px solid #A7F3D0;">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-set-max" style="font-size:0.75rem;padding:4px 10px;background:#FFFFFF;border:1px solid #BFE6CB;">
           Max
         </button>
       </div>
@@ -859,7 +859,7 @@
             Withdrawal Amount (₹)
           </label>
           <input type="number" id="withdraw-amount" class="form-control" placeholder="Min ₹50" min="50" step="1" required style="font-size:0.95rem;padding:10px 14px;" />
-          <div style="font-size:0.725rem;color:#64748B;margin-top:4px;">Minimum withdrawal is ₹50 (1 qualified referral)</div>
+          <div style="font-size:0.725rem;color:#78716C;margin-top:4px;">Minimum withdrawal is ₹50 (1 qualified referral)</div>
         </div>
 
         <div style="margin-bottom:18px;">
@@ -867,11 +867,11 @@
             Your UPI ID (VPA)
           </label>
           <input type="text" id="withdraw-upi-id" class="form-control" placeholder="e.g. yourname@okhdfcbank or 9876543210@paytm" required style="font-size:0.95rem;padding:10px 14px;" />
-          <div style="font-size:0.725rem;color:#64748B;margin-top:4px;">Supports Google Pay, PhonePe, Paytm, BHIM, and all bank UPI handles.</div>
+          <div style="font-size:0.725rem;color:#78716C;margin-top:4px;">Supports Google Pay, PhonePe, Paytm, BHIM, and all bank UPI handles.</div>
         </div>
 
         <div id="withdraw-error" style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;border-radius:10px;padding:10px;font-size:0.825rem;margin-bottom:14px;"></div>
-        <div id="withdraw-success" style="display:none;background:#ECFDF5;border:1px solid #A7F3D0;color:#059669;border-radius:10px;padding:10px;font-size:0.825rem;margin-bottom:14px;"></div>
+        <div id="withdraw-success" style="display:none;background:#EAF7EE;border:1px solid #BFE6CB;color:#166534;border-radius:10px;padding:10px;font-size:0.825rem;margin-bottom:14px;"></div>
 
         <button type="submit" class="btn btn-primary w-full" id="btn-submit-withdraw" style="padding:12px;font-size:0.95rem;font-weight:700;">
           Submit Withdrawal

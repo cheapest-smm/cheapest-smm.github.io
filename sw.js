@@ -1,7 +1,7 @@
-// CheapestSMM Ultra-Fast Performance Service Worker
+// BoostBazaar Ultra-Fast Performance Service Worker
 // Enables 0ms App Navigation, 99% Vercel Resource Savings, and 100% PWA Compliance
-const CACHE_VERSION = 'cheapest-smm-v61';
-const STATIC_CACHE = 'cheapest-smm-static-v61';
+const CACHE_VERSION = 'boostbazaar-v1';
+const STATIC_CACHE = 'boostbazaar-static-v1';
 
 const APP_SHELL_ASSETS = [
   '/',

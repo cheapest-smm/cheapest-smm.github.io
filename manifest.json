@@ -1,16 +1,16 @@
 {
-  "name": "CheapestSMM - Cheapest SMM Panel in India",
-  "short_name": "CheapestSMM",
-  "description": "Wholesale SMM services from ₹0.16/1000 — Instagram, YouTube, Telegram and TikTok growth with instant delivery",
+  "name": "BoostBazaar - BoostBazaar Panel in India",
+  "short_name": "BoostBazaar",
+  "description": "India ka SMM bazaar: 580+ wholesale SMM services from ₹0.16/1000, UPI deposits from ₹5, refill guarantee up to 365 days",
   "start_url": "/dashboard.html?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#FFFBF2",
+  "theme_color": "#166534",
   "navigation_color": "#FFFFFF",
   "navigation_bar_color": "#FFFFFF",
-  "navigation_divider_color": "#E2E8F0",
+  "navigation_divider_color": "#EADFC8",
   "icons": [
     {
       "src": "favicon.svg",

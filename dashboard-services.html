@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('cheapest-smm_auth_token');
-        var user = localStorage.getItem('cheapest-smm_user');
+        var token = localStorage.getItem('boostbazaar_auth_token');
+        var user = localStorage.getItem('boostbazaar_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>All SMM Services & Pricing — CheapestSMM Dashboard</title>
-  <meta name="description" content="Search and browse all social media services, pricing, refill warranties, and order limits on CheapestSMM's dashboard." />
+  <title>All SMM Services & Pricing — BoostBazaar Dashboard</title>
+  <meta name="description" content="Search and browse all social media services, pricing, refill warranties, and order limits on BoostBazaar's dashboard." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/dashboard-services.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="CheapestSMM" />
+  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
   
 </head>
 <body>
@@ -51,7 +51,7 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
@@ -60,17 +60,17 @@
         <a href="orders.html" class="sidebar-link" id="sidenav-orders"><span class="sidebar-icon">&#128203;</span> My Orders</a>
         <a href="refunds.html" class="sidebar-link" id="sidenav-refunds"><span class="sidebar-icon">&#128184;</span> Refunds</a>
         <a href="deposit.html" class="sidebar-link" id="sidenav-deposit"><span class="sidebar-icon">&#128176;</span> Add Funds</a>
-        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+        <a href="refer.html" class="sidebar-link" id="sidenav-refer"><span class="sidebar-icon">&#127873;</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
         <a href="dashboard-services.html" class="sidebar-link active" id="sidenav-services"><span class="sidebar-icon">&#127775;</span> All Services</a>
         <a href="dashboard-api.html" class="sidebar-link" id="sidenav-api"><span class="sidebar-icon">&#128279;</span> API Access</a>
         <a href="profile.html" class="sidebar-link" id="sidenav-profile"><span class="sidebar-icon">&#128100;</span> Profile</a>
         <a href="support.html" class="sidebar-link" id="sidenav-support"><span class="sidebar-icon">&#128172;</span> Support</a>
       </nav>
       <div style="padding:12px 24px;margin-top:24px;">
-        <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px;">
-          <p style="font-size:0.75rem;font-weight:600;color:#059669;margin-bottom:4px;">Need help?</p>
+        <div style="background:#EAF7EE;border:1px solid #BFE6CB;border-radius:12px;padding:12px;">
+          <p style="font-size:0.75rem;font-weight:600;color:#166534;margin-bottom:4px;">Need help?</p>
           <p style="font-size:0.75rem;color:#065F46;line-height:1.4;">Our SMM support team is available 24/7 on Telegram for instant assistance.</p>
-          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#059669;">Contact on Telegram &rarr;</a>
+          <a href="https://t.me/instaji" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:600;color:#166534;">Contact on Telegram &rarr;</a>
         </div>
       </div>
     </aside>
@@ -89,7 +89,7 @@
             <li><a href="dashboard-api.html" class="nav-link">API</a></li>
           </ul>
           <div class="nav-actions">
-            <div class="balance-badge" id="balance-badge" style="background:#ECFDF5;color:#059669;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
+            <div class="balance-badge" id="balance-badge" style="background:#EAF7EE;color:#166534;padding:6px 14px;border-radius:9999px;font-size:0.875rem;font-weight:700;">Balance: Rs.0.00</div>
             <a href="deposit.html" class="btn btn-primary btn-sm" id="btn-add-funds" style="padding:8px 16px;font-size:0.8rem;">Add Funds</a>
             <button class="btn btn-ghost btn-logout" id="btn-logout" style="padding:8px 14px;font-size:0.8rem;" onclick="if(window.logoutUser){window.logoutUser(event);}">Logout</button>
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -99,15 +99,15 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Quick<span class="logo-accent">Smm</span></span>
+              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
 
-          <div style="padding: 12px 14px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="padding: 12px 14px; background:#EAF7EE; border:1px solid #BFE6CB; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-size:0.75rem;color:#64748B;font-weight:600;">Wallet Balance</div>
-              <div style="font-size:1.1rem;font-weight:800;color:#059669;" id="mobile-menu-balance">Rs.0.00</div>
+              <div style="font-size:0.75rem;color:#78716C;font-weight:600;">Wallet Balance</div>
+              <div style="font-size:1.1rem;font-weight:800;color:#166534;" id="mobile-menu-balance">Rs.0.00</div>
             </div>
             <a href="deposit.html" class="btn btn-primary" style="padding:6px 12px;font-size:0.75rem;">+ Add Funds</a>
           </div>
@@ -118,7 +118,7 @@
             <a href="orders.html" class="mobile-link"><span>📋</span> My Orders</a>
             <a href="refunds.html" class="mobile-link"><span>💸</span> Refunds</a>
             <a href="deposit.html" class="mobile-link"><span>💳</span> Add Funds (UPI / Paytm)</a>
-            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#10B981;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
+            <a href="refer.html" class="mobile-link"><span>🎁</span> Refer & Earn <span style="background:#22A35A;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:999px;font-weight:700;margin-left:auto;">₹50 FREE</span></a>
             <a href="dashboard-services.html" class="mobile-link active"><span>⭐</span> Service Catalog</a>
             <a href="profile.html" class="mobile-link"><span>👤</span> Profile &amp; API Key</a>
             <a href="support.html" class="mobile-link"><span>💬</span> Contact</a>
@@ -134,12 +134,12 @@
       <main class="dashboard-main" id="dashboard-main">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
           <div>
-            <h1 style="font-size:1.5rem;font-weight:800;color:#0F172A;margin-bottom:4px;">All SMM Services</h1>
-            <p style="font-size:0.875rem;color:#64748B;margin:0;">Explore India's wholesale rates with instant delivery &amp; refill guarantees</p>
+            <h1 style="font-size:1.5rem;font-weight:800;color:#1C1917;margin-bottom:4px;">All SMM Services</h1>
+            <p style="font-size:0.875rem;color:#78716C;margin:0;">Explore India's wholesale rates with instant delivery &amp; refill guarantees</p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:0.75rem;font-weight:700;color:#64748B;text-transform:uppercase;">Catalog:</span>
-            <span class="id-pill" id="svc-count-badge" style="background:#ECFDF5;color:#059669;border-color:#A7F3D0;font-size:0.8rem;padding:4px 10px;">Loading...</span>
+            <span style="font-size:0.75rem;font-weight:700;color:#78716C;text-transform:uppercase;">Catalog:</span>
+            <span class="id-pill" id="svc-count-badge" style="background:#EAF7EE;color:#166534;border-color:#BFE6CB;font-size:0.8rem;padding:4px 10px;">Loading...</span>
           </div>
         </div>
 
@@ -202,10 +202,10 @@
         </div>
 
         <!-- Empty State -->
-        <div id="svc-empty-state" style="display:none;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:48px 20px;text-align:center;margin-top:16px;">
+        <div id="svc-empty-state" style="display:none;background:#FFFFFF;border:1px solid #EADFC8;border-radius:16px;padding:48px 20px;text-align:center;margin-top:16px;">
           <div style="font-size:2.5rem;margin-bottom:12px;">🔍</div>
-          <h3 style="font-size:1.1rem;font-weight:700;color:#0F172A;margin-bottom:6px;">No Services Found</h3>
-          <p style="font-size:0.85rem;color:#64748B;max-width:380px;margin:0 auto 16px;">We couldn't find any services matching your search or platform filter criteria.</p>
+          <h3 style="font-size:1.1rem;font-weight:700;color:#1C1917;margin-bottom:6px;">No Services Found</h3>
+          <p style="font-size:0.85rem;color:#78716C;max-width:380px;margin:0 auto 16px;">We couldn't find any services matching your search or platform filter criteria.</p>
           <button type="button" class="btn btn-primary btn-sm" id="btn-reset-filters">Reset All Filters</button>
         </div>
       </main>
@@ -218,40 +218,40 @@
       <button type="button" class="modal-close-btn" id="btn-close-svc-modal">&times;</button>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
         <span class="id-pill" id="modal-svc-id">#1</span>
-        <span style="font-size:0.8rem;color:#64748B;font-weight:600;">Service Details</span>
+        <span style="font-size:0.8rem;color:#78716C;font-weight:600;">Service Details</span>
       </div>
-      <h2 style="font-size:1.2rem;font-weight:800;color:#0F172A;margin:0 0 16px 0;line-height:1.4;" id="modal-svc-title">Service Title</h2>
+      <h2 style="font-size:1.2rem;font-weight:800;color:#1C1917;margin:0 0 16px 0;line-height:1.4;" id="modal-svc-title">Service Title</h2>
 
-      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.85rem;">
+      <div style="background:#FFF6E5;border:1px solid #EADFC8;border-radius:12px;padding:14px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.85rem;">
         <div>
-          <div style="font-size:0.75rem;color:#64748B;">Wholesale Rate</div>
-          <div style="font-size:1.2rem;font-weight:800;color:#059669;" id="modal-svc-rate">₹0.00</div>
+          <div style="font-size:0.75rem;color:#78716C;">Wholesale Rate</div>
+          <div style="font-size:1.2rem;font-weight:800;color:#166534;" id="modal-svc-rate">₹0.00</div>
         </div>
         <div>
-          <div style="font-size:0.75rem;color:#64748B;">Speed</div>
-          <div style="font-weight:700;color:#0F172A;" id="modal-svc-speed">Instant</div>
+          <div style="font-size:0.75rem;color:#78716C;">Speed</div>
+          <div style="font-weight:700;color:#1C1917;" id="modal-svc-speed">Instant</div>
         </div>
         <div>
-          <div style="font-size:0.75rem;color:#64748B;">Min Quantity</div>
-          <div style="font-weight:700;color:#0F172A;" id="modal-svc-min">100</div>
+          <div style="font-size:0.75rem;color:#78716C;">Min Quantity</div>
+          <div style="font-weight:700;color:#1C1917;" id="modal-svc-min">100</div>
         </div>
         <div>
-          <div style="font-size:0.75rem;color:#64748B;">Max Quantity</div>
-          <div style="font-weight:700;color:#0F172A;" id="modal-svc-max">50,000</div>
+          <div style="font-size:0.75rem;color:#78716C;">Max Quantity</div>
+          <div style="font-weight:700;color:#1C1917;" id="modal-svc-max">50,000</div>
         </div>
         <div style="grid-column: span 2;">
-          <div style="font-size:0.75rem;color:#64748B;">Refill Policy</div>
-          <div style="font-weight:700;color:#059669;" id="modal-svc-refill">365 Days Refill</div>
+          <div style="font-size:0.75rem;color:#78716C;">Refill Policy</div>
+          <div style="font-weight:700;color:#166534;" id="modal-svc-refill">365 Days Refill</div>
         </div>
       </div>
 
       <div style="margin-bottom:20px;">
         <div style="font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Description &amp; Guidelines</div>
-        <p style="font-size:0.85rem;color:#475569;line-height:1.6;margin:0;" id="modal-svc-desc">Service description...</p>
+        <p style="font-size:0.85rem;color:#57534E;line-height:1.6;margin:0;" id="modal-svc-desc">Service description...</p>
       </div>
 
       <div style="display:flex;gap:10px;">
-        <button type="button" class="btn btn-ghost w-half" onclick="CheapestSMMCatalog.closeDetails()">Close</button>
+        <button type="button" class="btn btn-ghost w-half" onclick="BoostBazaarCatalog.closeDetails()">Close</button>
         <a href="dashboard.html" class="btn btn-primary w-half" id="modal-svc-order-btn" style="text-align:center;justify-content:center;">⚡ Order This Service</a>
       </div>
     </div>
