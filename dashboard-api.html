@@ -9,8 +9,8 @@
   <script>
     (function() {
       try {
-        var token = localStorage.getItem('boostbazaar_auth_token');
-        var user = localStorage.getItem('boostbazaar_user');
+        var token = localStorage.getItem('cheapest-smm_auth_token');
+        var user = localStorage.getItem('cheapest-smm_user');
         if (!token || !user) {
           var dest = encodeURIComponent(window.location.pathname + window.location.search);
           window.location.replace('login.html?redirect=' + dest);
@@ -24,8 +24,8 @@
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=login.html" /></noscript>
-  <title>API Access &amp; Documentation — BoostBazaar Dashboard</title>
-  <meta name="description" content="Integrate BoostBazaar's automated SMM panel REST API into your website, bot, or reseller script. View your API key and documentation." />
+  <title>API Access &amp; Documentation — Cheapest SMM Dashboard</title>
+  <meta name="description" content="Integrate Cheapest SMM's automated SMM panel REST API into your website, bot, or reseller script. View your API key and documentation." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://cheapest-smm.github.io/dashboard-api.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="msapplication-navbutton-color" content="#FFFFFF" />
-  <meta name="apple-mobile-web-app-title" content="BoostBazaar" />
+  <meta name="apple-mobile-web-app-title" content="Cheapest SMM" />
   
 </head>
 <body>
@@ -51,7 +51,7 @@
       <div class="sidebar-brand">
         <a href="index.html" class="nav-logo" id="sidebar-logo">
           <span class="logo-icon">&#9889;</span>
-          <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
+          <span class="logo-text">Cheapest <span class="logo-accent">SMM</span></span>
         </a>
       </div>
       <nav class="sidebar-nav" aria-label="Dashboard navigation">
@@ -99,7 +99,7 @@
           <div class="menu-top-header">
             <a href="index.html" class="nav-logo drawer-logo" id="drawer-brand-logo">
               <span class="logo-icon">&#9889;</span>
-              <span class="logo-text">Boost<span class="logo-accent">Bazaar</span></span>
+              <span class="logo-text">Cheapest <span class="logo-accent">SMM</span></span>
             </a>
             <button class="menu-close-btn" id="menu-close-btn" aria-label="Close menu">&times;</button>
           </div>
@@ -134,7 +134,7 @@
       <main class="dashboard-main" id="dashboard-main">
         <div style="margin-bottom:20px;">
           <h1 style="font-size:1.5rem;font-weight:800;color:#1C1917;margin-bottom:4px;">Reseller API Access</h1>
-          <p style="font-size:0.875rem;color:#78716C;margin:0;">Connect your SMM store, automated bot, or web app directly to BoostBazaar via our standard v2 REST API</p>
+          <p style="font-size:0.875rem;color:#78716C;margin:0;">Connect your SMM store, automated bot, or web app directly to Cheapest SMM via our standard v2 REST API</p>
         </div>
 
         <!-- Alert Notification Box -->
@@ -437,7 +437,7 @@ createOrder();</pre>
             <code style="font-size:0.95rem;font-weight:700;color:#1C1917;">https://quicksmm-api.tivitji.workers.dev/api/v2</code>
             <span style="font-size:0.8rem;color:#78716C;margin-left:auto;">action: <strong>balance</strong></span>
           </div>
-          <p style="font-size:0.85rem;color:#57534E;margin-bottom:12px;">Check your current available BoostBazaar wallet balance in INR.</p>
+          <p style="font-size:0.85rem;color:#57534E;margin-bottom:12px;">Check your current available Cheapest SMM wallet balance in INR.</p>
 
           <table class="param-table">
             <thead>
