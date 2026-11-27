@@ -1,5 +1,5 @@
 /**
- * CheapestSMM Performance & Security Optimizer (perf-sec.js)
+ * BoostBazaar Performance & Security Optimizer (perf-sec.js)
  * Features:
  * - Service Worker Registration (99% bandwidth reduction)
  * - Intelligent Link Hover Prefetching (Sub-20ms page navigation)
@@ -74,15 +74,15 @@
   if (window.console && typeof window.console.log === 'function') {
     var bannerStyle = 'color:#ef4444;font-size:20px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,0.2);';
     var textStyle = 'color:#64748b;font-size:12px;font-weight:600;';
-    console.log('%c⚠️ CheapestSMM Security Notice', bannerStyle);
+    console.log('%c⚠️ BoostBazaar Security Notice', bannerStyle);
     console.log('%cDo NOT paste any untrusted code or API keys here. Your session is protected by 256-bit AES encryption.', textStyle);
   }
 
   // 5. Defensive session token protection
-  window.__cheapest-smm_secure = true;
+  window.__boostbazaar_secure = true;
 
   // 6. Safe & High-Performance Analytics Helper (AdBlock-immune, non-blocking)
-  window.trackCheapestSMMEvent = function (name, params) {
+  window.trackBoostBazaarEvent = function (name, params) {
     if (typeof window.gtag === 'function') {
       try {
         window.gtag('event', name, params || {});
@@ -96,13 +96,13 @@
     if (!a) return;
     var href = a.href || '';
     if (href.includes('t.me/')) {
-      window.trackCheapestSMMEvent('contact_support', {
+      window.trackBoostBazaarEvent('contact_support', {
         method: 'telegram',
         channel: 'telegram',
         target_url: href
       });
     } else if (href.includes('wa.me') || href.includes('whatsapp.com')) {
-      window.trackCheapestSMMEvent('contact_support', {
+      window.trackBoostBazaarEvent('contact_support', {
         method: 'whatsapp',
         channel: 'whatsapp',
         target_url: href

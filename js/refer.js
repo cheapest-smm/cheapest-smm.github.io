@@ -1,5 +1,5 @@
 /**
- * CheapestSMM — Refer & Earn Dashboard Controller
+ * BoostBazaar — Refer & Earn Dashboard Controller
  * Real-time stats sync, referral link copy, WhatsApp sharing, UPI withdrawal flow
  */
 
@@ -10,7 +10,7 @@
   let cachedStats = null;
 
   function getToken() {
-    return localStorage.getItem('cheapest-smm_auth_token') || '';
+    return localStorage.getItem('boostbazaar_auth_token') || '';
   }
 
   function escapeHtml(str) {
@@ -77,7 +77,7 @@
     if (linkInput) linkInput.value = cleanLink;
 
     if (waBtn) {
-      const waText = `Hey! Join CheapestSMM — India's cheapest SMM panel for Instagram followers, YouTube views & Telegram members. Register here: ${cleanLink}`;
+      const waText = `Hey! Join BoostBazaar — India's cheapest SMM panel for Instagram followers, YouTube views & Telegram members. Register here: ${cleanLink}`;
       waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
     }
 
@@ -114,7 +114,7 @@
           <tr>
             <td colspan="5" class="empty-state-box">
               <div class="empty-state-icon">👥</div>
-              <div style="font-weight:700;color:#0F172A;margin-bottom:4px;">No referred friends yet</div>
+              <div style="font-weight:700;color:#1C1917;margin-bottom:4px;">No referred friends yet</div>
               <div style="font-size:0.8rem;max-width:320px;margin:0 auto 14px;">Share your invite link with friends, creators, or clients to earn ₹50 each!</div>
             </td>
           </tr>
@@ -135,14 +135,14 @@
           return `
             <tr>
               <td>
-                <div style="font-weight:700;color:#0F172A;">${escapeHtml(u.name)}</div>
-                <div style="font-size:0.75rem;color:#94A3B8;">User #${escapeHtml(String(u.id))}</div>
+                <div style="font-weight:700;color:#1C1917;">${escapeHtml(u.name)}</div>
+                <div style="font-size:0.75rem;color:#A8A29E;">User #${escapeHtml(String(u.id))}</div>
               </td>
-              <td style="font-size:0.825rem;color:#64748B;">
+              <td style="font-size:0.825rem;color:#78716C;">
                 ${formatDate(u.joinedAt)}
               </td>
               <td>
-                <div style="font-weight:700;color:#0F172A;">₹${spent.toFixed(2)}</div>
+                <div style="font-weight:700;color:#1C1917;">₹${spent.toFixed(2)}</div>
               </td>
               <td>
                 <div class="spend-progress-wrap">
@@ -170,7 +170,7 @@
           <tr>
             <td colspan="5" class="empty-state-box">
               <div class="empty-state-icon">💸</div>
-              <div style="font-weight:600;color:#64748B;">No withdrawal requests yet.</div>
+              <div style="font-weight:600;color:#78716C;">No withdrawal requests yet.</div>
             </td>
           </tr>
         `;
@@ -188,10 +188,10 @@
 
           return `
             <tr>
-              <td style="font-weight:700;color:#475569;">#${p.id}</td>
-              <td style="font-weight:800;color:#10B981;">₹${amt.toFixed(2)}</td>
-              <td><code style="background:#F1F5F9;padding:3px 8px;border-radius:6px;font-size:0.825rem;">${escapeHtml(p.upi_id)}</code></td>
-              <td style="font-size:0.825rem;color:#64748B;">${formatDate(p.created_at)}</td>
+              <td style="font-weight:700;color:#57534E;">#${p.id}</td>
+              <td style="font-weight:800;color:#22A35A;">₹${amt.toFixed(2)}</td>
+              <td><code style="background:#FDEEC9;padding:3px 8px;border-radius:6px;font-size:0.825rem;">${escapeHtml(p.upi_id)}</code></td>
+              <td style="font-size:0.825rem;color:#78716C;">${formatDate(p.created_at)}</td>
               <td>${statusBadge}</td>
             </tr>
           `;
@@ -215,13 +215,13 @@
       try {
         await navigator.clipboard.writeText(link);
         if (copyText) copyText.textContent = 'Copied! ✅';
-        copyBtn.style.background = '#ECFDF5';
-        copyBtn.style.color = '#059669';
+        copyBtn.style.background = '#EAF7EE';
+        copyBtn.style.color = '#166534';
 
         setTimeout(() => {
           if (copyText) copyText.textContent = 'Copy Link';
           copyBtn.style.background = '#FFFFFF';
-          copyBtn.style.color = '#1E40AF';
+          copyBtn.style.color = '#14532D';
         }, 2200);
       } catch (_) {
         linkInput.select();

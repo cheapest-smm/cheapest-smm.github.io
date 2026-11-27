@@ -1,4 +1,4 @@
-// CheapestSMM - Real-Time Dashboard API Access & Reseller Documentation
+// BoostBazaar - Real-Time Dashboard API Access & Reseller Documentation
 // 100% Server-Side Verified via Cloudflare Workers & Cloudflare D1
 (function() {
   'use strict';
@@ -30,7 +30,7 @@
   var testStatusBadge = document.getElementById('api-test-status');
 
   function getAuthToken() {
-    return localStorage.getItem('cheapest-smm_auth_token') || null;
+    return localStorage.getItem('boostbazaar_auth_token') || null;
   }
 
   function updateKeyDisplay() {
@@ -274,7 +274,7 @@
 
         var alertBox = document.getElementById('api-key-alert');
         if (alertBox) {
-          alertBox.innerHTML = '<span style="color:#059669;font-weight:700;">✓ New API Key Generated Successfully in Cloudflare D1!</span> Your reseller panels can now use: <code>' + apiKey + '</code>';
+          alertBox.innerHTML = '<span style="color:#166534;font-weight:700;">✓ New API Key Generated Successfully in Cloudflare D1!</span> Your reseller panels can now use: <code>' + apiKey + '</code>';
           alertBox.style.display = 'block';
           setTimeout(function() { alertBox.style.display = 'none'; }, 7000);
         }
@@ -345,7 +345,7 @@
 
         if (testStatusBadge) {
           testStatusBadge.textContent = res.status + ' ' + (res.ok ? 'OK' : 'Error') + ' (' + durationMs + 'ms)';
-          testStatusBadge.style.color = res.ok ? '#10B981' : '#DC2626';
+          testStatusBadge.style.color = res.ok ? '#22A35A' : '#DC2626';
         }
 
         testResponsePre.textContent = JSON.stringify(resData, null, 2);

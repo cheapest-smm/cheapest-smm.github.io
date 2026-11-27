@@ -1,4 +1,4 @@
-// CheapestSMM - Master Services Data Catalog
+// BoostBazaar - Master Services Data Catalog
 window.CheapestSMMServices = [
   {
     "id": 1,

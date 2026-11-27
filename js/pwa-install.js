@@ -1,4 +1,4 @@
-// CheapestSMM - Mobile App Installation Banner & Native Chrome PWA Install Integration
+// BoostBazaar - Mobile App Installation Banner & Native Chrome PWA Install Integration
 (function() {
   'use strict';
 
@@ -18,7 +18,7 @@
     if (document.referrer && document.referrer.indexOf('android-app://') !== -1) return true;
 
     // 4. LocalStorage flag set when user installed the app
-    if (localStorage.getItem('cheapest-smm_app_installed') === 'true') return true;
+    if (localStorage.getItem('boostbazaar_app_installed') === 'true') return true;
 
     return false;
   }
@@ -31,18 +31,18 @@
     }
     e.preventDefault();
     deferredPrompt = e;
-    window.__cheapest-smmDeferredPrompt = e;
+    window.__boostbazaarDeferredPrompt = e;
     console.log('[PWA] Chrome native beforeinstallprompt captured.');
   });
 
   // Event fired when Chrome / Android completes installation
   window.addEventListener('appinstalled', function() {
-    console.log('[PWA] CheapestSMM installed successfully as an app.');
+    console.log('[PWA] BoostBazaar installed successfully as an app.');
     try {
-      localStorage.setItem('cheapest-smm_app_installed', 'true');
+      localStorage.setItem('boostbazaar_app_installed', 'true');
     } catch (_) {}
     deferredPrompt = null;
-    window.__cheapest-smmDeferredPrompt = null;
+    window.__boostbazaarDeferredPrompt = null;
     var banner = document.getElementById('pwa-mobile-install-banner');
     if (banner) banner.style.display = 'none';
     var guide = document.getElementById('pwa-guide-modal');
@@ -54,7 +54,7 @@
     window.matchMedia('(display-mode: standalone)').addEventListener('change', function(e) {
       if (e.matches) {
         try {
-          localStorage.setItem('cheapest-smm_app_installed', 'true');
+          localStorage.setItem('boostbazaar_app_installed', 'true');
         } catch (_) {}
         var banner = document.getElementById('pwa-mobile-install-banner');
         if (banner) banner.style.display = 'none';
@@ -67,7 +67,7 @@
     navigator.getInstalledRelatedApps().then(function(apps) {
       if (apps && apps.length > 0) {
         try {
-          localStorage.setItem('cheapest-smm_app_installed', 'true');
+          localStorage.setItem('boostbazaar_app_installed', 'true');
         } catch (_) {}
         var banner = document.getElementById('pwa-mobile-install-banner');
         if (banner) banner.style.display = 'none';
@@ -108,7 +108,7 @@
     // Do NOT show if app is installed or being used from installed app
     // Reset install flag if app is not actually installed
     if (!isInstalledOrInApp()) {
-      try { localStorage.removeItem('cheapest-smm_app_installed'); } catch (_) {}
+      try { localStorage.removeItem('boostbazaar_app_installed'); } catch (_) {}
     }
     if (isInstalledOrInApp()) {
       return;
@@ -129,7 +129,7 @@
         left: 0;
         right: 0;
         width: 100%;
-        background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+        background: linear-gradient(135deg, #1C1917 0%, #1E1B4B 100%);
         border-bottom: 1.5px solid rgba(99, 102, 241, 0.35);
         color: #FFFFFF;
         padding: 9px 12px;
@@ -163,11 +163,11 @@
         height: 38px;
         border-radius: 9px;
         flex-shrink: 0;
-        background: linear-gradient(135deg, #10B981 0%, #047857 100%);
+        background: linear-gradient(135deg, #22A35A 0%, #14532D 100%);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4);
+        box-shadow: 0 2px 8px rgba(22, 101, 52, 0.4);
         border: 1px solid rgba(255, 255, 255, 0.2);
       }
       .pwa-banner-text {
@@ -223,7 +223,7 @@
       .btn-pwa-dismiss {
         background: rgba(255, 255, 255, 0.1);
         border: none;
-        color: #94A3B8;
+        color: #A8A29E;
         font-size: 1.15rem;
         width: 28px;
         height: 28px;
@@ -284,7 +284,7 @@
           </svg>
         </div>
         <div class="pwa-banner-text">
-          <span class="pwa-banner-title">Install CheapestSMM App</span>
+          <span class="pwa-banner-title">Install BoostBazaar App</span>
           <span class="pwa-banner-subtitle">Fast 1-tap orders &amp; instant notifications</span>
         </div>
       </div>
@@ -310,16 +310,16 @@
     guideModal.innerHTML = `
       <div class="pwa-guide-card">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-          <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg, #10B981 0%, #047857 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(5,150,105,0.3);">
+          <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg, #22A35A 0%, #14532D 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(22,101,52,0.3);">
             <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M35 8 L19 33 L31 33 L25 56 L47 27 L33 27 Z" fill="#FDE047"/></svg>
           </div>
           <div>
-            <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:#0F172A;">Install CheapestSMM App</h4>
-            <p style="margin:2px 0 0;font-size:0.75rem;color:#64748B;">Add to your device home screen</p>
+            <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:#1C1917;">Install BoostBazaar App</h4>
+            <p style="margin:2px 0 0;font-size:0.75rem;color:#78716C;">Add to your device home screen</p>
           </div>
         </div>
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;font-size:0.83rem;color:#334155;line-height:1.5;margin-bottom:16px;">
-          <div style="margin-bottom:8px;font-weight:700;color:#1E293B;">To install in Chrome on Android:</div>
+        <div style="background:#FFF6E5;border:1px solid #EADFC8;border-radius:12px;padding:12px 14px;font-size:0.83rem;color:#334155;line-height:1.5;margin-bottom:16px;">
+          <div style="margin-bottom:8px;font-weight:700;color:#292524;">To install in Chrome on Android:</div>
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
             <span style="background:#EEF2FF;color:#9333EA;font-weight:800;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">1</span>
             <span>Tap the <strong>three dots (&vellip;)</strong> menu in Chrome.</span>
@@ -353,7 +353,7 @@
     if (btnInstall) {
       btnInstall.addEventListener('click', async function(e) {
         e.stopPropagation();
-        var promptEvent = deferredPrompt || window.__cheapest-smmDeferredPrompt;
+        var promptEvent = deferredPrompt || window.__boostbazaarDeferredPrompt;
         if (promptEvent) {
           try {
             promptEvent.prompt();
@@ -361,12 +361,12 @@
             console.log('[PWA] User choice outcome:', result ? result.outcome : 'unknown');
             if (result && result.outcome === 'accepted') {
               try {
-                localStorage.setItem('cheapest-smm_app_installed', 'true');
+                localStorage.setItem('boostbazaar_app_installed', 'true');
               } catch (_) {}
               banner.style.display = 'none';
             }
             deferredPrompt = null;
-            window.__cheapest-smmDeferredPrompt = null;
+            window.__boostbazaarDeferredPrompt = null;
           } catch (err) {
             console.warn('[PWA] Error launching native prompt:', err);
             guideModal.style.display = 'flex';

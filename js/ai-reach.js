@@ -1,5 +1,5 @@
 /**
- * CheapestSMM — AI Drip Feed Virality & Organic Pacing Engine 2.0
+ * BoostBazaar — AI Drip Feed Virality & Organic Pacing Engine 2.0
  * 5-Step Intuitive Wizard Flow: Platform -> Service & Link -> Amount & Engagement -> Delivery & 20 Organic Graphs -> Review & Launch
  */
 
@@ -9,7 +9,7 @@
   var API_BASE = 'https://quicksmm-api.tivitji.workers.dev';
 
   function getAuthToken() {
-    return localStorage.getItem('cheapest-smm_auth_token') || null;
+    return localStorage.getItem('boostbazaar_auth_token') || null;
   }
 
   function isServiceDisabled(svc) {
@@ -298,7 +298,7 @@
     container.innerHTML = '';
 
     if (!servicesList || servicesList.length === 0) {
-      container.innerHTML = '<div style="padding:16px;color:#94A3B8;text-align:center;">No views services available for this selection.</div>';
+      container.innerHTML = '<div style="padding:16px;color:#A8A29E;text-align:center;">No views services available for this selection.</div>';
       updateAiReachServiceDetails(null);
       return;
     }
@@ -323,7 +323,7 @@
       var slowBadge = isServiceVerySlow(s) ? ' <span class="badge-very-slow" style="display:inline-flex;align-items:center;background:#FEE2E2;color:#DC2626;border:1px solid #FECACA;font-size:0.75rem;padding:2px 8px;border-radius:12px;font-weight:700;margin-left:6px;">⚠️ Very Slow</span>' : '';
 
       // Avg time badge
-      var avgTimeBadge = (s.average_time && s.average_time.trim()) ? ' <span class="badge-avg-time" style="display:inline-flex;align-items:center;gap:3px;background:#ECFDF5;color:#059669;border:1px solid #A7F3D0;font-size:0.75rem;padding:2px 8px;border-radius:12px;font-weight:600;margin-left:6px;">⏱️ ' + escapeHtml(s.average_time) + '</span>' : '';
+      var avgTimeBadge = (s.average_time && s.average_time.trim()) ? ' <span class="badge-avg-time" style="display:inline-flex;align-items:center;gap:3px;background:#EAF7EE;color:#166534;border:1px solid #BFE6CB;font-size:0.75rem;padding:2px 8px;border-radius:12px;font-weight:600;margin-left:6px;">⏱️ ' + escapeHtml(s.average_time) + '</span>' : '';
 
       card.innerHTML =
         '<div class="service-left">' +
@@ -333,7 +333,7 @@
             '<div class="service-min-meta">Min ' + minVal + (s.max && s.max < 100000000 ? ' · Max ' + maxVal : '') + '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="service-rate-badge">₹' + rateVal + ' <span style="font-size:0.75rem;font-weight:600;color:#64748B;">/ 1K</span></div>';
+        '<div class="service-rate-badge">₹' + rateVal + ' <span style="font-size:0.75rem;font-weight:600;color:#78716C;">/ 1K</span></div>';
 
       card.addEventListener('click', function() {
         container.querySelectorAll('.service-radio-card').forEach(function(c) { c.classList.remove('active'); });
@@ -701,12 +701,12 @@
         var metaText = item.service ? ('Min: ' + currentMin + ' · Max: ' + currentMax + notWorkingBadge + slowBadge) : '<span style="color:#DC2626;">⚠️ Please select service</span>';
 
         svcDropdownHtml =
-          '<div class="interaction-service-selector-wrap" id="int-svc-wrap-' + item.key + '" style="margin-top:10px;padding-top:10px;border-top:1px dashed #E2E8F0;display:' + (item.enabled ? 'block' : 'none') + ';">' +
+          '<div class="interaction-service-selector-wrap" id="int-svc-wrap-' + item.key + '" style="margin-top:10px;padding-top:10px;border-top:1px dashed #EADFC8;display:' + (item.enabled ? 'block' : 'none') + ';">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">' +
-              '<label style="font-size:0.75rem;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.04em;">Selected Service:</label>' +
+              '<label style="font-size:0.75rem;font-weight:700;color:#78716C;text-transform:uppercase;letter-spacing:0.04em;">Selected Service:</label>' +
               '<span class="int-svc-minmax" id="int-svc-meta-' + item.key + '" style="font-size:0.75rem;color:#0284C7;font-weight:600;">' + metaText + '</span>' +
             '</div>' +
-            '<select class="form-control interaction-service-select" data-key="' + item.key + '" style="font-size:0.82rem;padding:7px 10px;height:auto;border-radius:8px;background:#FFFFFF;cursor:pointer;border:1px solid ' + (item.service ? '#CBD5E1' : '#FCA5A5') + ';">' +
+            '<select class="form-control interaction-service-select" data-key="' + item.key + '" style="font-size:0.82rem;padding:7px 10px;height:auto;border-radius:8px;background:#FFFFFF;cursor:pointer;border:1px solid ' + (item.service ? '#D8C9A3' : '#FCA5A5') + ';">' +
               optionsHtml +
             '</select>' +
           '</div>';
@@ -762,7 +762,7 @@
           var chosenSvc = conf.services.find(function(s) { return s.id === chosenId; });
           if (chosenSvc) {
             conf.service = chosenSvc;
-            sel.style.borderColor = '#CBD5E1';
+            sel.style.borderColor = '#D8C9A3';
             // Update min/max label
             var metaEl = document.getElementById('int-svc-meta-' + key);
             if (metaEl) {
@@ -1067,7 +1067,7 @@
         '<span class="active-check-icon">✓</span>' +
         '<div class="card-sparkline-wrap">' +
           '<svg width="100%" height="34" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' +
-            '<path d="' + svgPath + '" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" />' +
+            '<path d="' + svgPath + '" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" />' +
           '</svg>' +
         '</div>' +
         '<div class="graph-card-header">' +
@@ -1130,7 +1130,7 @@
     var graphH = Math.max(10, h - padTop - padBottom);
 
     // Draw grid
-    ctx.strokeStyle = '#F1F5F9';
+    ctx.strokeStyle = '#FDEEC9';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     for (var i = 0; i <= 4; i++) {
@@ -1144,7 +1144,7 @@
 
     // X-Axis time markers
     var duration = selectedDurationHours;
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#78716C';
     ctx.font = isMobile ? '600 9px Inter, sans-serif' : '600 10px Inter, sans-serif';
     ctx.textAlign = 'center';
 
@@ -1161,8 +1161,8 @@
 
     // Gradient fill for views wave
     var grad = ctx.createLinearGradient(0, padTop, 0, padTop + graphH);
-    grad.addColorStop(0, 'rgba(5, 150, 105, 0.22)');
-    grad.addColorStop(1, 'rgba(5, 150, 105, 0.01)');
+    grad.addColorStop(0, 'rgba(22, 101, 52, 0.22)');
+    grad.addColorStop(1, 'rgba(22, 101, 52, 0.01)');
 
     ctx.beginPath();
     ctx.moveTo(pointCoords[0].x, padTop + graphH);
@@ -1188,7 +1188,7 @@
       var midX = (pt0.x + pt1.x) / 2;
       ctx.bezierCurveTo(midX, pt0.y, midX, pt1.y, pt1.x, pt1.y);
     }
-    ctx.strokeStyle = '#059669';
+    ctx.strokeStyle = '#166534';
     ctx.lineWidth = isMobile ? 2.5 : 3.0;
     ctx.stroke();
 
@@ -1213,7 +1213,7 @@
     // Interactive Drag Handles
     pointCoords.forEach(function(pt) {
       ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#166534';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, isMobile ? 5 : 6, 0, Math.PI * 2);
@@ -1267,15 +1267,15 @@
       var itemsHtml = '';
       var vName = viewsService ? viewsService.name : 'Instagram Views';
       itemsHtml +=
-        '<div style="display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;flex-wrap:wrap;gap:8px;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;background:#FFF6E5;border:1px solid #EADFC8;border-radius:10px;padding:12px 14px;flex-wrap:wrap;gap:8px;">' +
           '<div style="display:flex;align-items:center;gap:10px;">' +
             '<span style="font-size:1.2rem;">👁️</span>' +
             '<div>' +
-              '<div style="font-weight:700;font-size:0.875rem;color:#0F172A;">' + escapeHtml(vName) + '</div>' +
-              '<div style="font-size:0.75rem;color:#64748B;">Automated Multi-Wave Pacing (200–500 views per drop)</div>' +
+              '<div style="font-weight:700;font-size:0.875rem;color:#1C1917;">' + escapeHtml(vName) + '</div>' +
+              '<div style="font-size:0.75rem;color:#78716C;">Automated Multi-Wave Pacing (200–500 views per drop)</div>' +
             '</div>' +
           '</div>' +
-          '<div style="font-weight:800;font-size:0.95rem;color:#059669;">' + breakdown.views.toLocaleString('en-IN') + ' Views</div>' +
+          '<div style="font-weight:800;font-size:0.95rem;color:#166534;">' + breakdown.views.toLocaleString('en-IN') + ' Views</div>' +
         '</div>';
 
       interactionConfigs.forEach(function(item) {
@@ -1297,15 +1297,15 @@
           : (escapeHtml(item.label) + ' · Organic Interleaving (1–20 per wave)');
 
         itemsHtml +=
-          '<div style="display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;flex-wrap:wrap;gap:8px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;background:#FFF6E5;border:1px solid #EADFC8;border-radius:10px;padding:12px 14px;flex-wrap:wrap;gap:8px;">' +
             '<div style="display:flex;align-items:center;gap:10px;">' +
               '<span style="font-size:1.2rem;">' + item.icon + '</span>' +
               '<div>' +
-                '<div style="font-weight:700;font-size:0.875rem;color:#0F172A;">' + escapeHtml(item.service.name) + '</div>' +
-                '<div style="font-size:0.75rem;color:#64748B;">' + pacingLabel + '</div>' +
+                '<div style="font-weight:700;font-size:0.875rem;color:#1C1917;">' + escapeHtml(item.service.name) + '</div>' +
+                '<div style="font-size:0.75rem;color:#78716C;">' + pacingLabel + '</div>' +
               '</div>' +
             '</div>' +
-            '<div style="font-weight:800;font-size:0.95rem;color:#059669;">' + count.toLocaleString('en-IN') + ' ' + escapeHtml(item.label) + '</div>' +
+            '<div style="font-weight:800;font-size:0.95rem;color:#166534;">' + count.toLocaleString('en-IN') + ' ' + escapeHtml(item.label) + '</div>' +
           '</div>';
       });
 
@@ -1339,7 +1339,7 @@
 
     // Check Balance
     await loadUserBalance();
-    var currentBal = window._cheapest-smm_user_balance || 0;
+    var currentBal = window._boostbazaar_user_balance || 0;
     var balEl = document.getElementById('review-wallet-balance');
     if (balEl) balEl.textContent = '₹' + currentBal.toFixed(2);
 
@@ -1350,7 +1350,7 @@
     function updateBalanceStatusUI(requiredCost) {
       if (currentBal >= requiredCost && requiredCost > 0) {
         if (balStatus) {
-          balStatus.innerHTML = '<span style="color:#059669;">✓ Sufficient balance available</span>';
+          balStatus.innerHTML = '<span style="color:#166534;">✓ Sufficient balance available</span>';
         }
         if (btnDeposit) btnDeposit.style.display = 'none';
         if (btnLaunch) btnLaunch.disabled = false;
@@ -1534,7 +1534,7 @@
         var data = await res.json();
         if (data.success && data.user) {
           var bal = parseFloat(data.user.balance || 0);
-          window._cheapest-smm_user_balance = bal;
+          window._boostbazaar_user_balance = bal;
           var formatted = 'Balance: Rs.' + bal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
           if (balanceBadge) balanceBadge.textContent = formatted;
           if (mobileMenuBal) mobileMenuBal.textContent = 'Rs.' + bal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1550,7 +1550,7 @@
     if (!campaignsTbody) return;
 
     if (!token) {
-      campaignsTbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#64748B;"><a href="login.html" style="color:#059669;font-weight:700;text-decoration:underline;">Login to CheapestSMM</a> to view your clipping campaigns history.</td></tr>';
+      campaignsTbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#78716C;"><a href="login.html" style="color:#166534;font-weight:700;text-decoration:underline;">Login to BoostBazaar</a> to view your clipping campaigns history.</td></tr>';
       return;
     }
 
@@ -1577,7 +1577,7 @@
     if (!campaignsTbody) return;
     campaignsTbody.innerHTML = '';
     if (!campaigns || campaigns.length === 0) {
-      campaignsTbody.innerHTML = '<tr class="campaign-empty-row"><td colspan="7" style="text-align:center;padding:24px;color:#94A3B8;">No campaigns yet. Launch your first organic campaign above!</td></tr>';
+      campaignsTbody.innerHTML = '<tr class="campaign-empty-row"><td colspan="7" style="text-align:center;padding:24px;color:#A8A29E;">No campaigns yet. Launch your first organic campaign above!</td></tr>';
       return;
     }
 
@@ -1588,12 +1588,12 @@
       var targetLink = c.target_link || '';
 
       tr.innerHTML =
-        '<td data-label="Campaign ID" style="font-weight:700;color:#0F172A;">#' + c.id + '</td>' +
-        '<td data-label="Target Link" class="campaign-target-cell" title="' + escapeHtml(targetLink) + '"><a href="' + escapeHtml(targetLink) + '" target="_blank" rel="noopener" style="color:#059669;">' + escapeHtml(targetLink) + '</a></td>' +
+        '<td data-label="Campaign ID" style="font-weight:700;color:#1C1917;">#' + c.id + '</td>' +
+        '<td data-label="Target Link" class="campaign-target-cell" title="' + escapeHtml(targetLink) + '"><a href="' + escapeHtml(targetLink) + '" target="_blank" rel="noopener" style="color:#166534;">' + escapeHtml(targetLink) + '</a></td>' +
         '<td data-label="Total Units" style="font-weight:800;">' + parseInt(c.total_quantity || 0, 10).toLocaleString('en-IN') + '</td>' +
         '<td data-label="Breakdown" class="campaign-breakdown-cell"><div class="breakdown-content">' + escapeHtml(breakdownText) + '</div></td>' +
         '<td data-label="Progress"><div style="font-size:0.8rem;font-weight:700;">' + parseInt(c.delivered_quantity || 0, 10).toLocaleString('en-IN') + ' / ' + parseInt(c.total_quantity || 0, 10).toLocaleString('en-IN') + '</div></td>' +
-        '<td data-label="Total Paid" style="font-weight:800;color:#059669;">₹' + parseFloat(c.total_charge || 0).toFixed(2) + '</td>' +
+        '<td data-label="Total Paid" style="font-weight:800;color:#166534;">₹' + parseFloat(c.total_charge || 0).toFixed(2) + '</td>' +
         '<td data-label="Status"><span class="badge-wave-pill ' + statusClass + '">' + escapeHtml(c.status || 'IN_PROGRESS') + '</span></td>';
 
       campaignsTbody.appendChild(tr);
@@ -1634,8 +1634,8 @@
         if (window.logoutUser) {
           window.logoutUser(e);
         } else {
-          localStorage.removeItem('cheapest-smm_auth_token');
-          localStorage.removeItem('cheapest-smm_user');
+          localStorage.removeItem('boostbazaar_auth_token');
+          localStorage.removeItem('boostbazaar_user');
           window.location.replace('login.html?logged_out=1');
         }
       });
